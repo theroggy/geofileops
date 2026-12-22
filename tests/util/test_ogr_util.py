@@ -185,7 +185,7 @@ def test_set_config_options():
 
 def test_StartTransaction_None():
     with pytest.raises(Exception, match="datasource is None"):
-        _ogr_util.StartTransaction(None)  # ty: ignore[invalid-argument-type]
+        _ogr_util.StartTransaction(None)
 
 
 def test_CommitTransaction_None():

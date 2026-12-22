@@ -247,11 +247,11 @@ def _get_disk_space_diagnostics(
     return diagnostics
 
 
-def StartTransaction(datasource: gdal.Dataset) -> bool:
+def StartTransaction(datasource: gdal.Dataset | None) -> bool:
     """Starts a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset): the datasource to start the transaction on.
+        datasource (gdal.Dataset | None): the datasource to start the transaction on.
 
     Raises:
         ValueError: if datasource is None.
