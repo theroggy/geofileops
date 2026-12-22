@@ -27,7 +27,9 @@
 - Prefer focused tests, for example
   `python -m pytest tests/util/test_io_util.py`. Run the configured hooks
   with `pre-commit run --files <changed-files>`; they apply Ruff formatting,
-  Ruff lint, and mypy. Hook configuration is in `.pre-commit-config.yaml`.
+  Ruff lint, and ty. Hook configuration is in `.pre-commit-config.yaml`. The
+  ty hook uses `language: system`, so it must run with geofileops-dev active
+  for ty to resolve the conda environment.
 
 ## Test Conventions
 - Follow nearby tests: use `tmp_path`, monkeypatch external commands and

@@ -13,7 +13,7 @@ from collections.abc import Callable
 from concurrent import futures
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import cloudpickle
 import pandas as pd
@@ -332,7 +332,7 @@ def _prepare_processing_params(
         # Now loop over all batch ranges to build up the necessary filters
         for batch_info in batch_info_df.itertuples():
             # The batch filter
-            if batch_info.batch_id < nb_batches - 1:
+            if cast("int", batch_info.batch_id) < nb_batches - 1:
                 batches.append(
                     f"({fid_column} >= {batch_info.start_fid} "
                     f"AND {fid_column} <= {batch_info.end_fid}) "
@@ -686,7 +686,7 @@ def _apply_geooperation_to_layer(
     input_path: Path,
     output_path: Path,
     operation: GeoOperation,
-    operation_params: dict,
+    operation_params: dict[str, Any],
     *,
     input_layer: str | LayerInfo | None,  # = None
     columns: list[str] | None,  # = None
@@ -994,7 +994,7 @@ def _apply_geooperation(
     input_path: Path,
     output_path: Path,
     operation: GeoOperation,
-    operation_params: dict,
+    operation_params: dict[str, Any],
     *,
     input_layer: LayerInfo,
     output_layer: str | None = None,
@@ -1031,30 +1031,36 @@ def _apply_geooperation(
     # Run operation if data read
     if len(data_gdf) > 0:
         if operation is GeoOperation.BUFFER:
-            data_gdf.geometry = shapely.buffer(
-                data_gdf.geometry.array,
-                distance=operation_params["distance"],
-                quad_segs=operation_params["quadrantsegments"],
-                cap_style=operation_params["endcap_style"].value,
-                join_style=operation_params["join_style"].value,
-                mitre_limit=operation_params["mitre_limit"],
-                single_sided=operation_params["single_sided"],
+            data_gdf.geometry = cast(
+                "Any",
+                shapely.buffer(
+                    cast("Any", data_gdf.geometry.array),
+                    distance=operation_params["distance"],
+                    quad_segs=operation_params["quadrantsegments"],
+                    cap_style=operation_params["endcap_style"].value,
+                    join_style=operation_params["join_style"].value,
+                    mitre_limit=operation_params["mitre_limit"],
+                    single_sided=operation_params["single_sided"],
+                ),
             )
         elif operation is GeoOperation.CONVEXHULL:
             data_gdf.geometry = data_gdf.geometry.convex_hull
         elif operation is GeoOperation.SIMPLIFY:
-            data_gdf.geometry = pygeoops.simplify(
-                data_gdf.geometry,
-                algorithm=operation_params["algorithm"].value,
-                tolerance=operation_params["tolerance"],
-                lookahead=operation_params["step"],
+            data_gdf.geometry = cast(
+                "Any",
+                pygeoops.simplify(
+                    data_gdf.geometry,
+                    algorithm=operation_params["algorithm"].value,
+                    tolerance=operation_params["tolerance"],
+                    lookahead=operation_params["step"],
+                ),
             )
         elif operation is GeoOperation.APPLY:
             func = pickle.loads(operation_params["pickled_func"])
             if operation_params["only_geom_input"] is True:
                 data_gdf.geometry = data_gdf.geometry.apply(func)
             else:
-                data_gdf.geometry = data_gdf.apply(func, axis=1)
+                data_gdf.geometry = cast("Any", data_gdf.apply(func, axis=1))
         elif operation is GeoOperation.APPLY_VECTORIZED:
             func = pickle.loads(operation_params["pickled_func"])
             data_gdf.geometry = func(data_gdf.geometry)
@@ -1072,8 +1078,11 @@ def _apply_geooperation(
                 data_gdf = data_gdf.rename(columns={fid_column: new_name})
 
     if gridsize != 0.0:
-        data_gdf.geometry = _geoseries_util.set_precision(
-            data_gdf.geometry, grid_size=gridsize, raise_on_topoerror=False
+        data_gdf.geometry = cast(
+            "Any",
+            _geoseries_util.set_precision(
+                data_gdf.geometry, grid_size=gridsize, raise_on_topoerror=False
+            ),
         )
 
     if explodecollections:

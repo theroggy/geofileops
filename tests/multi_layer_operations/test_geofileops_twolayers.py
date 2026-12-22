@@ -525,7 +525,7 @@ def test_export_by_distance(tmp_path, testfile, suffix):
     # Check if columns exist and have the same data type
     for col_name, col_infos in input_layerinfo.columns.items():
         assert col_name in output_layerinfo.columns
-        assert col_infos.gdal_type == output_layerinfo.columns.get(col_name).gdal_type
+        assert col_infos.gdal_type == output_layerinfo.columns[col_name].gdal_type
 
     # Compare attribute values of a selected column
     CHECK_COL = "OIDN"
@@ -1044,7 +1044,7 @@ def test_intersection_self(tmp_path, subdivide, include_duplicates, fid_column):
     if subdivide:
         input1_gdf = gfo.read_file(input1_path)
         max_coords = shapely.get_num_coordinates(input1_gdf.geometry).max().item()
-        subdivide_coords = max_coords / 3
+        subdivide_coords = max_coords // 3
     else:
         subdivide_coords = 7500
 
@@ -1180,13 +1180,13 @@ def test_intersection_subdivide(
     input2_max_coords = shapely.get_num_coordinates(input2_gdf.geometry).max().item()
 
     if subdivide1 and subdivide2:
-        subdivide_coords = min(input1_max_coords, input2_max_coords) / 3
+        subdivide_coords = min(input1_max_coords, input2_max_coords) // 3
     elif subdivide1:
-        subdivide_coords = input1_max_coords / 3
+        subdivide_coords = input1_max_coords // 3
         # Make sure subdivide_coords won't trigger subdividing input2 as well
         assert subdivide_coords > input2_max_coords
     elif subdivide2:
-        subdivide_coords = input2_max_coords / 3
+        subdivide_coords = input2_max_coords // 3
         # Make sure subdivide_coords won't trigger subdividing input1 as well
         assert subdivide_coords > input1_max_coords
 
@@ -1428,7 +1428,7 @@ def test_join_by_location(
             match="The spatial relation query specified evaluated to True for disjoint",
         )
     else:
-        handler = nullcontext()  # type: ignore[assignment]
+        handler = nullcontext()
 
     with handler:
         gfo.join_by_location(
@@ -1751,7 +1751,7 @@ def test_select_two_layers_input_without_geom(
         output_path=output_path,
         sql_stmt=sql_stmt,
         remove_slivers=remove_slivers,
-        batchsize=exp_featurecount / 2,
+        batchsize=exp_featurecount // 2,
     )
 
     # Check if the tmp file is correctly created
@@ -1775,6 +1775,7 @@ def test_select_two_layers_input_without_geom(
         assert output_layerinfo.featurecount == exp_featurecount
         assert len(output_layerinfo.columns) == exp_columns
         assert output_layerinfo.geometrytype == GeometryType.MULTIPOLYGON
+        assert output_layerinfo.crs is not None
         assert output_layerinfo.crs.to_epsg() == 31370
 
     # Check the contents of the result file

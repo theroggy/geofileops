@@ -1,6 +1,10 @@
 ci:
     autofix_prs: false
     autoupdate_schedule: quarterly
+    # The ty hook uses language: system (it needs the geofileops-dev conda
+    # env), which pre-commit.ci cannot run: ty runs on CI via
+    # .github/workflows/ty.yml in the same conda env.
+    skip: [ty]
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -11,7 +15,15 @@ repos:
       # Lint the code
       - id: ruff
         # args: [ --fix ]
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: "v2.4.0"
+  # ty needs the project's conda environment (geofileops-dev) for module
+  # resolution, so run the ty binary from the active environment instead of
+  # an isolated hook environment. Run pre-commit inside geofileops-dev.
+  # On CI this hook is skipped (pre-commit.ci can't run system hooks);
+  # ty runs there via .github/workflows/ty.yml in the same conda env.
+  - repo: local
     hooks:
-      - id: mypy
+      - id: ty
+        name: ty
+        entry: ty check
+        language: system
+        types: [python]

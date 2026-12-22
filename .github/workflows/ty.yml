@@ -1,0 +1,55 @@
+# This workflow runs the pre-commit ty hook in the geofileops-dev conda
+# environment, so CI type-checks against exactly the same environment as
+# locally. The ty hook uses language: system, so it needs the conda env
+# active; pre-commit.ci skips it via "ci: skip" in the config.
+
+name: ty
+
+on:
+  pull_request:
+    branches: [main, v0.**]
+    paths:
+      - "geofileops/**"
+      - "tests/**"
+      - "benchmark/**"
+      - "docs/code/**"
+      - "pyproject.toml"
+      - "environment-dev.yml"
+      - ".github/workflows/ty.yml"
+  push:
+    branches: [main, v0.**]
+    paths:
+      - "geofileops/**"
+      - "tests/**"
+      - "benchmark/**"
+      - "docs/code/**"
+      - "pyproject.toml"
+      - "environment-dev.yml"
+      - ".github/workflows/ty.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ty:
+    name: ty check
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -l {0}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup micromamba
+        uses: mamba-org/setup-micromamba@v3
+        with:
+          micromamba-version: "2.10.0-0"
+          environment-file: environment-dev.yml
+          create-args: >-
+            python=3.13
+
+      - name: Run pre-commit (ty hook)
+        run: pre-commit run ty --all-files

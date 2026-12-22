@@ -22,7 +22,7 @@ tmp_dir = Path(tempfile.gettempdir())
 # Just a single example
 # ---------------------
 poly1 = shapely.from_wkt(fancy_t_poly_wkt)
-poly2 = shapely.transform(poly1, lambda x, y: (x + 15, y), interleaved=False)
+poly2 = shapely.transform(poly1, lambda x, y: (x + 15, y), interleaved=False)  # ty: ignore[no-matching-overload]
 poly_gdf = gpd.GeoDataFrame(geometry=[poly1, poly2], crs="EPSG:31370")
 poly_path = tmp_dir / "fancy_t_polygons.gpkg"
 poly_gdf.to_file(poly_path)
@@ -34,7 +34,7 @@ gfo.apply_vectorized(
 centerlines_gdf = gpd.read_file(centerline_path)
 poly_gdf.plot(ax=ax, color=GRAY, alpha=0.3)
 centerlines_gdf.plot(ax=ax, color=BLUE, alpha=0.7)
-centerlines_gdf["geometry"].apply(
+centerlines_gdf["geometry"].apply(  # ty: ignore[no-matching-overload]
     lambda x: MultiPoint(shapely.get_coordinates(x))
 ).plot(ax=ax, color=BLUE, alpha=0.7)
 

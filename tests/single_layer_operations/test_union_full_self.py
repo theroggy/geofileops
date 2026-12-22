@@ -145,7 +145,7 @@ def test_union_full_self_circles(
     # should be the number of intersecting features in the input
     if intersections_as == "ROWS":
         assert (
-            output_gdf.groupby("union_fid")["name"].count().max().item()
+            output_gdf.groupby("union_fid")["name"].count().max().item()  # ty: ignore[missing-attribute]
             == nb_intersecting
         )
 
@@ -288,7 +288,7 @@ def test_union_full_self_boxes(
     # For intersections_as="ROWS", the maximum number of rows with equal union_fid
     # should be the number of intersecting features in the input
     if intersections_as == "ROWS":
-        assert output_gdf.groupby("union_fid")["name"].count().max().item() == nb_boxes
+        assert output_gdf.groupby("union_fid")["name"].count().max().item() == nb_boxes  # ty: ignore[missing-attribute]
 
 
 @pytest.mark.parametrize(

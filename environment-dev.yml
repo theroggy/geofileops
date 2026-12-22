@@ -28,7 +28,7 @@ dependencies:
   - pytest
   - pytest-cov
   # linting
-  - mypy ==2.4.0
+  - ty ==1.4.0
   - pandas-stubs
   - pre-commit
   - ruff ==0.16.10
@@ -36,3 +36,6 @@ dependencies:
   # docs
   - pydata-sphinx-theme
   - sphinx-automodapi
+  - pip:
+      # typeshed stub for geopandas, which is only available on PyPI
+      - types-geopandas

@@ -199,4 +199,6 @@ def validate_params_two_layers(
     if output_layer is None:
         output_layer = fileops.get_default_layer(output_path)
 
-    return input1_layer, input2_layer, output_layer  # type: ignore[return-value]
+    # input2_path is a required parameter for all two layer operations
+    assert isinstance(input2_layer, LayerInfo)
+    return input1_layer, input2_layer, output_layer

@@ -8,7 +8,7 @@ import time
 from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from types import TracebackType
-from typing import Any
+from typing import Any, cast
 
 logger = logging.getLogger(__name__)
 
@@ -225,8 +225,9 @@ def retry(
                         # No more retries... raise
                         raise ex
 
+                    func_name = cast("Any", func).__name__
                     logger.info(
-                        f"Retrying function {func.__name__} due to exception: {ex}. "
+                        f"Retrying function {func_name} due to exception: {ex}. "
                         f"Try {try_count + 1} of {max_tries}."
                     )
                     # Sleep if needed

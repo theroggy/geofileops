@@ -8,10 +8,11 @@ import sqlite3
 import time
 import uuid
 import warnings
-from collections.abc import Iterable
+from collections.abc import Hashable, Iterable
 from concurrent import futures
 from datetime import datetime
 from pathlib import Path
+from typing import Any, cast
 
 import geopandas as gpd
 import numpy as np
@@ -739,7 +740,9 @@ def dissolve(  # noqa: D417
         )
 
 
-def _dissolve_group_key(row: pd.Series, groupby_columns: list[str] | None) -> tuple:
+def _dissolve_group_key(
+    row: dict[Hashable, Any], groupby_columns: list[str] | None
+) -> tuple:
     key = []
     for column in groupby_columns or []:
         value = row[column]
@@ -982,9 +985,10 @@ def _dissolve_polygons_pass(
         future_to_batch_id = {}
         nb_rows_done = 0
         for batch_id, tile_row in enumerate(tiles_gdf.itertuples()):
+            tile_geom = cast("BaseGeometry", tile_row.geometry)
             batches[batch_id] = {}
             batches[batch_id]["layer"] = output_layer
-            batches[batch_id]["bounds"] = tile_row.geometry.bounds
+            batches[batch_id]["bounds"] = tile_geom.bounds
 
             # Output each batch to a seperate temporary file, otherwise there
             # are timeout issues when processing large files
@@ -1001,7 +1005,7 @@ def _dissolve_polygons_pass(
             )
 
             # Get tile_id if present
-            tile_id = tile_row.tile_id if "tile_id" in tile_row._fields else None
+            tile_id = getattr(tile_row, "tile_id", None)
 
             future = calculate_pool.submit(
                 _dissolve_polygons,
@@ -1013,7 +1017,7 @@ def _dissolve_polygons_pass(
                 input_geometrytype=input_layer.geometrytype,
                 input_layer=input_layer,
                 output_layer=output_layer,
-                bbox=tile_row.geometry.bounds,
+                bbox=tile_geom.bounds,
                 tile_id=tile_id,
                 gridsize=gridsize,
                 keep_empty_geoms=keep_empty_geoms,
@@ -1196,7 +1200,7 @@ def _dissolve_polygons(
                         input_path,
                         input_gdf[dissolved_id_column].dropna().astype(str).unique(),
                     )
-                    for _, row in input_gdf.iterrows():
+                    for _, row in input_gdf.to_dict("index").items():
                         group_key = _dissolve_group_key(row, groupby_columns)
                         source_fids = source_fids_by_dissolved_id.get(
                             str(row[dissolved_id_column]), set()
@@ -1205,10 +1209,10 @@ def _dissolve_polygons(
                             source_fids
                         )
                 else:
-                    for source_fid, row in input_gdf.iterrows():
+                    for source_fid, row in input_gdf.to_dict("index").items():
                         group_key = _dissolve_group_key(row, groupby_columns)
                         source_fids_by_group.setdefault(group_key, set()).add(
-                            int(source_fid)
+                            int(cast("Any", source_fid))
                         )
 
             break
@@ -1262,7 +1266,7 @@ def _dissolve_polygons(
     if dissolved_id_column is not None:
         dissolved_ids = [uuid.uuid4().hex for _ in range(len(diss_gdf))]
         diss_gdf[dissolved_id_column] = dissolved_ids
-        for _, row in diss_gdf.iterrows():
+        for _, row in diss_gdf.to_dict("index").items():
             dissolved_id = row[dissolved_id_column]
             group_key = _dissolve_group_key(row, groupby_columns)
             output_source_fids_by_dissolved_id[dissolved_id] = source_fids_by_group[
@@ -1299,8 +1303,11 @@ def _dissolve_polygons(
         diss_gdf = gpd.clip(diss_gdf, bbox_gdf)  # , keep_geom_type=True)
 
         # Only keep geometries of the primitive type specified after clip...
-        diss_gdf.geometry = pygeoops.collection_extract(
-            diss_gdf.geometry, primitivetype=input_geometrytype.to_primitivetype
+        diss_gdf.geometry = cast(
+            "Any",
+            pygeoops.collection_extract(
+                diss_gdf.geometry, primitivetype=input_geometrytype.to_primitivetype
+            ),
         )
 
         perfinfo["time_clip"] = (datetime.now() - start_clip).total_seconds()
@@ -1414,9 +1421,7 @@ def _dissolve_polygons(
         total_perf_time += perfvalue
         perfstring += f"{perfcode}: {perfvalue:.2f}, "
     return_info["total_time"] = (datetime.now() - start_time).total_seconds()
-    perfinfo["unaccounted"] = (
-        return_info["total_time"] - total_perf_time  # type: ignore[operator]
-    )
+    perfinfo["unaccounted"] = return_info["total_time"] - total_perf_time
     perfstring += f"unaccounted: {perfinfo['unaccounted']:.2f}"
 
     # Return
@@ -1503,11 +1508,11 @@ def _dissolve(
     GeoDataFrame.explode : explode multi-part geometries into single geometries
     """
     if by is None and level is None:
-        by_local = np.zeros(len(df), dtype="int64")
+        by_local: Any = np.zeros(len(df), dtype="int64")
     else:
-        by_local = by  # type: ignore[assignment]
+        by_local = cast("Any", by)
 
-    groupby_kwargs = {
+    groupby_kwargs: dict[str, Any] = {
         "by": by_local,
         "level": level,
         "sort": sort,
@@ -1525,7 +1530,7 @@ def _dissolve(
     # Process non-spatial component
     data = pd.DataFrame(df.drop(columns=df.geometry.name))
 
-    agg_data = data.groupby(**groupby_kwargs).agg(aggfunc)  # type: ignore[call-overload]
+    agg_data = data.groupby(**groupby_kwargs).agg(aggfunc)
     # Check if all columns were properly aggregated
     columns_to_agg = [column for column in data.columns if column not in by_local]
     if len(columns_to_agg) != len(agg_data.columns):
@@ -1540,9 +1545,9 @@ def _dissolve(
     def merge_geometries(block) -> BaseGeometry:  # noqa: ANN001
         return shapely.union_all(block, grid_size=grid_size)
 
-    g = df.groupby(group_keys=False, **groupby_kwargs)[df.geometry.name].agg(
-        merge_geometries
-    )
+    g = df.groupby(group_keys=False, **groupby_kwargs)[
+        cast("str", df.geometry.name)
+    ].agg(merge_geometries)
 
     # Aggregate
     aggregated_geometry = gpd.GeoDataFrame(

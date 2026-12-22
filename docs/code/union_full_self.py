@@ -33,13 +33,13 @@ union_full_gdf = gpd.read_file(union_full_path)
 
 ax1.set_title("a) input: 4 intersecting boxes")
 poly_gdf.plot(ax=ax1, color=GRAY, alpha=0.3, linewidth=3, edgecolor=GRAY)
-poly_gdf["geometry"].apply(lambda x: MultiPoint(shapely.get_coordinates(x))).plot(
+poly_gdf["geometry"].apply(lambda x: MultiPoint(shapely.get_coordinates(x))).plot(  # ty: ignore[no-matching-overload]
     ax=ax1, color=GRAY, alpha=0.7
 )
 
 ax2.set_title("b) output: cut at intersection borders")
 union_full_gdf.plot(ax=ax2, color=BLUE, alpha=0.5, linewidth=3, edgecolor=BLUE)
-union_full_gdf["geometry"].apply(lambda x: MultiPoint(shapely.get_coordinates(x))).plot(
+union_full_gdf["geometry"].apply(lambda x: MultiPoint(shapely.get_coordinates(x))).plot(  # ty: ignore[no-matching-overload]
     ax=ax2, color=BLUE, alpha=0.7
 )
 union_full_gdf.apply(

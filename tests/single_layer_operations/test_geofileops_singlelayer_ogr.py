@@ -109,7 +109,7 @@ def test_warp(tmp_path):
     input_bounds = input_gdf.total_bounds
     warped_min = 0
     warped_max = 10000
-    gcps = [
+    gcps: list[tuple[float, float, float, float, float | None]] = [
         (input_bounds[0], input_bounds[1], warped_min, warped_min, None),
         (input_bounds[0], input_bounds[3], warped_min, warped_max, None),
         (input_bounds[2], input_bounds[3], warped_max, warped_max, None),

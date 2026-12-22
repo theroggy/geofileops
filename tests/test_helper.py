@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from stat import S_IRGRP, S_IROTH, S_IRUSR, S_IRWXG, S_IRWXO, S_IRWXU
+from typing import Any, Literal, cast
 
 import geopandas as gpd
 import geopandas.testing as gpd_testing
@@ -29,8 +30,8 @@ try:
     import matplotlib.colors as mcolors
     from matplotlib import figure as mpl_figure
 except ImportError:
-    mcolors = None  # type: ignore[assignment]
-    mpl_figure = None  # type: ignore[assignment]
+    mcolors = None
+    mpl_figure = None
 
 RUNS_AS_ROOT = True if hasattr(os, "geteuid") and os.geteuid() == 0 else False
 
@@ -274,7 +275,7 @@ def _get_testfile(
                 tmp_path,
                 src_layer=src_layer,
                 dst_layer=dst_layer,
-                write_mode=write_mode,  # type: ignore[arg-type]
+                write_mode=write_mode,
                 where=where,
                 dst_crs=epsg,
                 reproject=True,
@@ -391,8 +392,8 @@ def assert_geodataframe_equal(
     left: gpd.GeoDataFrame,
     right: gpd.GeoDataFrame,
     check_dtype=True,
-    check_index_type: bool | str = "equiv",
-    check_column_type: bool | str = "equiv",
+    check_index_type: bool | Literal["equiv"] = "equiv",
+    check_column_type: bool | Literal["equiv"] = "equiv",
     check_frame_type=True,
     check_like=False,
     check_less_precise=False,
@@ -498,14 +499,18 @@ def assert_geodataframe_equal(
             raise AssertionError(
                 f"left and right have different lengths: {len(left)} != {len(right)}"
             )
-        symdiff = shapely.symmetric_difference(left.geometry, right.geometry)
+        symdiff = cast(
+            "gpd.GeoSeries", shapely.symmetric_difference(left.geometry, right.geometry)
+        )
         symdiff_tol = symdiff.buffer(-check_geom_tolerance / 2, join_style="mitre")
         symdiff_tol_diff = symdiff_tol[~symdiff_tol.is_empty]
 
         if not all(symdiff_tol_diff.is_empty):
             if output_dir is not None:
                 # Write the differences to file
-                gdf = gpd.GeoDataFrame(geometry=symdiff_tol_diff, crs=left.crs)
+                gdf = gpd.GeoDataFrame(
+                    data={"geometry": symdiff_tol_diff}, crs=left.crs
+                )
                 gdf.to_file(output_dir / "symdiff_tol_not-empty.geojson")
 
             raise AssertionError(
@@ -578,7 +583,7 @@ def plot(
     if title is not None:
         figure.suptitle(title)
 
-    colors = mcolors.TABLEAU_COLORS
+    colors: dict[str, Any] = mcolors.TABLEAU_COLORS
     for geofile_idx, geofile in enumerate(geofiles):
         # Read the geofile
         gdf = gfo.read_file(geofile)

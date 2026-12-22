@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from concurrent import futures
 from datetime import datetime
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 import numpy as np
 import pandas as pd
@@ -3484,15 +3484,16 @@ def _two_layer_vector_operation(
         # Prepare tmp files/batches
         # -------------------------
         logger.debug(f"Prepare input (params), {tmp_dir=}")
-        input1_path, input1_layer, input2_path, input2_layer = (
-            _convert_to_spatialite_based(  # type: ignore[assignment]
+        input1_path, input1_layer, input2_path, input2_layer = cast(
+            "tuple[Path, LayerInfo, Path, LayerInfo]",
+            _convert_to_spatialite_based(
                 input1_path=input1_path,
                 input1_layer=input1_layer,
                 tmp_dir=tmp_dir,
                 unzip_gpkg=True,
                 input2_path=input2_path,
                 input2_layer=input2_layer,
-            )
+            ),
         )
         assert input2_path is not None
         assert input2_layer is not None

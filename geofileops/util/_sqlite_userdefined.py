@@ -1,5 +1,6 @@
 # import datetime
 import logging
+from typing import Any, cast
 
 import pygeoops
 import shapely
@@ -94,7 +95,7 @@ def gfo_difference_collection(
         return None
 
 
-def gfo_reduceprecision(geom_wkb: bytes, gridsize: int) -> bytes | None:
+def gfo_reduceprecision(geom_wkb: bytes | None, gridsize: int) -> bytes | None:
     """Reduces the precision of the geometry to the gridsize specified.
 
     If reducing the precison leads to a topologyerror, retries after applying make_valid
@@ -156,8 +157,8 @@ def gfo_reduceprecision(geom_wkb: bytes, gridsize: int) -> bytes | None:
 
 
 def gfo_split(
-    geom_wkb: bytes,
-    blade_wkb: bytes,
+    geom_wkb: bytes | None,
+    blade_wkb: bytes | None,
 ) -> bytes | None:
     """Applies a split in the geom using the blade specified.
 
@@ -177,10 +178,10 @@ def gfo_split(
             return geom_wkb
 
         # Extract wkb's, and return if empty
-        geom = shapely.from_wkb(geom_wkb)
+        geom = cast("Any", shapely.from_wkb(geom_wkb))
         if geom.is_empty:
             return geom_wkb
-        blade = shapely.from_wkb(blade_wkb)
+        blade = cast("Any", shapely.from_wkb(blade_wkb))
         if blade.is_empty:
             return geom_wkb
         del geom_wkb
@@ -197,8 +198,12 @@ def gfo_split(
         output_primitivetype_id = int(pygeoops.get_primitivetype_id(geom))
         for blade_part in shapely.get_parts(blade):
             for blade_part2 in shapely.get_parts(blade_part):
-                result = shapely.ops.split(result, blade_part2)
-                result = pygeoops.collection_extract(result, output_primitivetype_id)
+                result = cast(
+                    "Any", shapely.ops.split(result, cast("Any", blade_part2))
+                )
+                result = cast(
+                    "Any", pygeoops.collection_extract(result, output_primitivetype_id)
+                )
 
         # If an empty result, return None
         # Remark: tried to return empty geometry an empty GeometryCollection, but
@@ -207,14 +212,14 @@ def gfo_split(
         if result is None or result.is_empty:
             return None
 
-        return shapely.to_wkb(result)
+        return result.wkb
     except Exception as ex:  # pragma: no cover
         # ex.with_traceback()
         logger.exception(f"Error in gfo_split: {ex}")
         return None
 
 
-def gfo_subdivide(geom_wkb: bytes, coords: int = 2000) -> bytes | None:
+def gfo_subdivide(geom_wkb: bytes | None, coords: int = 2000) -> bytes | None:
     """Divide the input geometry to smaller parts using rectilinear lines.
 
     Args:

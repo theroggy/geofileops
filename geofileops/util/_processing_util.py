@@ -79,8 +79,8 @@ class PooledExecutorFactory:
 
     def __exit__(
         self,
-        type: type,  # noqa: A002
-        value: Exception | None,
+        type: type[BaseException] | None,  # noqa: A002
+        value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
         if self.pool is not None:
@@ -188,31 +188,31 @@ def setprocessnice(nice_value: int) -> None:
 
 def process_nice_to_priorityclass(nice_value: int) -> int:  # pragma: no cover
     if nice_value == -20:
-        return psutil.REALTIME_PRIORITY_CLASS
+        return psutil.REALTIME_PRIORITY_CLASS  # ty: ignore[missing-attribute]
     elif nice_value <= -15:
-        return psutil.HIGH_PRIORITY_CLASS
+        return psutil.HIGH_PRIORITY_CLASS  # ty: ignore[missing-attribute]
     elif nice_value <= -10:
-        return psutil.ABOVE_NORMAL_PRIORITY_CLASS
+        return psutil.ABOVE_NORMAL_PRIORITY_CLASS  # ty: ignore[missing-attribute]
     elif nice_value <= 0:
-        return psutil.NORMAL_PRIORITY_CLASS
+        return psutil.NORMAL_PRIORITY_CLASS  # ty: ignore[missing-attribute]
     elif nice_value <= 10:
-        return psutil.BELOW_NORMAL_PRIORITY_CLASS
+        return psutil.BELOW_NORMAL_PRIORITY_CLASS  # ty: ignore[missing-attribute]
     else:
-        return psutil.IDLE_PRIORITY_CLASS
+        return psutil.IDLE_PRIORITY_CLASS  # ty: ignore[missing-attribute]
 
 
 def process_priorityclass_to_nice(priority_class: int) -> int:  # pragma: no cover
-    if priority_class == psutil.REALTIME_PRIORITY_CLASS:
+    if priority_class == psutil.REALTIME_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return -20
-    elif priority_class == psutil.HIGH_PRIORITY_CLASS:
+    elif priority_class == psutil.HIGH_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return -15
-    elif priority_class == psutil.ABOVE_NORMAL_PRIORITY_CLASS:
+    elif priority_class == psutil.ABOVE_NORMAL_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return -10
-    elif priority_class == psutil.NORMAL_PRIORITY_CLASS:
+    elif priority_class == psutil.NORMAL_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return 0
-    elif priority_class == psutil.BELOW_NORMAL_PRIORITY_CLASS:
+    elif priority_class == psutil.BELOW_NORMAL_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return 10
-    elif priority_class == psutil.IDLE_PRIORITY_CLASS:
+    elif priority_class == psutil.IDLE_PRIORITY_CLASS:  # ty: ignore[missing-attribute]
         return 19
     else:
         return 0

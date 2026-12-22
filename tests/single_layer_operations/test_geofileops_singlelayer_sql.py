@@ -672,7 +672,7 @@ def test_sliver_filtering(tmp_path, descr, geometry, sliver_tol, is_sliver):
     _sqlite_util.create_table_as_sql(
         input_databases={"input": test_path},
         output_path=output_path,
-        output_layer=None,
+        output_layer="output",
         output_geometrytype=None,
         output_crs=31370,
         sql_stmt=sql_stmt,

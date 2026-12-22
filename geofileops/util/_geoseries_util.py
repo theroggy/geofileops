@@ -2,6 +2,7 @@
 
 import logging
 import warnings
+from typing import Any, Literal, cast
 
 import geopandas as gpd
 import geopandas._compat as gpd_compat
@@ -9,7 +10,6 @@ import numpy as np
 import pandas as pd
 import pygeoops
 import shapely
-from numpy.typing import NDArray
 from pygeoops import GeometryType
 from pygeoops._general import _extract_0dim_ndarray
 from shapely.geometry.base import BaseGeometry
@@ -113,7 +113,7 @@ def _harmonize_to_multitype(
 ) -> gpd.GeoSeries:
     # Copy geoseries data to new array
     if hasattr(gpd_compat, "USE_PYGEOS") and gpd_compat.USE_PYGEOS:
-        geometries_arr = geoseries.array.data.copy()
+        geometries_arr = cast("Any", geoseries.array).data.copy()
     else:
         geometries_arr = geoseries.copy()
 
@@ -163,11 +163,11 @@ def _harmonize_to_multitype(
 
 
 def set_precision(
-    geometry,  # noqa: ANN001
+    geometry: Any,  # noqa: ANN401
     grid_size: float,
-    mode: str = "valid_output",
+    mode: Literal["valid_output", "pointwise"] = "valid_output",
     raise_on_topoerror: bool = True,
-) -> BaseGeometry | NDArray[BaseGeometry] | None:
+) -> BaseGeometry | np.ndarray | None:
     """Returns geometry with the precision set to a precision grid size.
 
     By default, geometries use double precision coordinates (grid_size = 0).
@@ -303,7 +303,7 @@ def subdivide(
             pygeoops.subdivide(geom, num_coords_max=num_coords_max)
         )
     else:
-        geom = shapely.get_parts(geom)
+        geom = cast("Any", shapely.get_parts(geom))
         if len(geom) == 1:
             # There was only one geometry in the multigeometry
             result = shapely.get_parts(
@@ -335,7 +335,7 @@ def subdivide(
     #   - they will be exploded anyway by spatialite.ST_Collect
     #   - spatialite.ST_AsBinary and/or spatialite.ST_GeomFromWkb don't seem
     #     to handle nested collections well.
-    return shapely.geometrycollections(result)
+    return cast("BaseGeometry", shapely.geometrycollections(result))
 
 
 def subdivide_vectorized(
@@ -353,7 +353,7 @@ def subdivide_vectorized(
     if geom is None:
         return None
 
-    if not hasattr(geom, "__len__"):
+    if not isinstance(geom, (np.ndarray, pd.Series)):
         return subdivide(geom, num_coords_max)
 
     to_subdivide = shapely.get_num_coordinates(geom) > num_coords_max

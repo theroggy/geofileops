@@ -18,3 +18,5 @@ docs/api
 geofileops.egg-info/
 htmlcov/
 local_ignore/
+.venv/
+uv.lock

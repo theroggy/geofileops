@@ -44,7 +44,7 @@ def clip_by_geometry(
         operation="clip_by_geometry",
         input_path=input_path,
         output_path=output_path,
-        spatial_filter=spatial_filter,  # type: ignore[arg-type]
+        spatial_filter=spatial_filter,
         clip_geometry=clip_geometry,
         input_layer=input_layer,
         output_layer=output_layer,

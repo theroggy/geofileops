@@ -16,7 +16,7 @@ import zipfile
 from collections.abc import Iterable
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Literal, Union
+from typing import Any, Literal, Union, cast
 
 import geopandas as gpd
 import numpy as np
@@ -103,7 +103,7 @@ FILE_LOCKED_ERRORS = [
     "file used by other process",
 ]
 
-RETRY_LOCKED_FILE_KWARGS = {
+RETRY_LOCKED_FILE_KWARGS: dict[str, Any] = {
     "max_tries": 5,
     "delay_incremental": 0.5,
     "exceptions": (RuntimeError,),
@@ -433,8 +433,8 @@ def get_layerinfo(
             return LayerInfo(
                 name=datasource_layer.GetName(),
                 featurecount=datasource_layer.GetFeatureCount(),
-                total_bounds=total_bounds,  # type: ignore[arg-type]
-                geometrycolumn=geometrycolumn,  # type: ignore[arg-type]
+                total_bounds=total_bounds,  # ty: ignore[invalid-argument-type]
+                geometrycolumn=geometrycolumn,  # ty: ignore[invalid-argument-type]
                 geometrytypename=geometrytypename,
                 columns=columns,
                 fid_column=datasource_layer.GetFIDColumn(),
@@ -574,7 +574,7 @@ def get_default_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
     return GeoPath(path).stem
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def execute_sql(
     path: Union[str, "os.PathLike[Any]"],
     sql_stmt: str,
@@ -618,7 +618,7 @@ def execute_sql(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def create_spatial_index(
     path: Union[str, "os.PathLike[Any]"],
     layer: str | LayerInfo | None = None,
@@ -781,7 +781,7 @@ def has_spatial_index(
             datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def remove_spatial_index(
     path: Union[str, "os.PathLike[Any]"],
     layer: str | LayerInfo | None = None,
@@ -845,7 +845,7 @@ def remove_spatial_index(
             datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def rename_layer(
     path: Union[str, "os.PathLike[Any]"], new_layer: str, layer: str | None = None
 ) -> None:
@@ -898,7 +898,7 @@ def rename_layer(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def rename_column(
     path: Union[str, "os.PathLike[Any]"],
     column_name: str,
@@ -998,7 +998,7 @@ class DataType(enum.Enum):
     """Column with numeric data: exact decimal data."""
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def add_column(
     path: Union[str, "os.PathLike[Any]"],
     name: str,
@@ -1168,7 +1168,7 @@ def add_column(
             logger.info(f"Ready, add_column of {name} took {took}")
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def add_columns(
     path: Union[str, "os.PathLike[Any]"],
     new_columns: list[
@@ -1317,14 +1317,14 @@ def add_columns(
             {"OGR_SQLITE_SYNCHRONOUS": "OFF", "OGR_SQLITE_JOURNAL": "OFF"}
         )
     else:
-        gdal_handler = contextlib.nullcontext()  # type: ignore[assignment]
+        gdal_handler = contextlib.nullcontext()
 
     # If columns are being updated or if there is an output_path, create a tmp_dir to
     # first make a local copy. If just adding columns, do it in place.
     if updates_needed or output_path is not None:
         tmp_dir_handler = _general_helper.create_gfo_tmp_dir("add_columns")
     else:
-        tmp_dir_handler = contextlib.nullcontext()  # type: ignore[assignment]
+        tmp_dir_handler = contextlib.nullcontext()
 
     # Add all columns one by one + update them all together in a transaction
     with tmp_dir_handler as tmp_dir, gdal_handler:
@@ -1334,7 +1334,7 @@ def add_columns(
             copy(path, output_tmp_path, keep_permissions=False)
         else:
             # Add columns in place
-            output_tmp_path = path  # type: ignore[assignment]
+            output_tmp_path = path
 
         # Get layerinfo and determine `layer` and `output_layer` if not specified
         # Remark: don't reuse the opened datasource here, because then the layer info
@@ -1407,6 +1407,8 @@ def add_columns(
             if is_multi_layer and output_path is not None and output_layer is None:
                 # If the input file contains a single spatial layer, the default
                 # layername should be used for output_layer.
+                # output_path is not None implies a tmp_dir was created.
+                assert tmp_dir is not None
                 if len(listlayers(path, only_spatial_layers=True)) == 1:
                     # Rename output_tmp_path to the output_path name so get_only_layer
                     # returns the correct layer name for e.g. shapefiles.
@@ -1478,7 +1480,7 @@ def _validate_datatype(datatype: str | DataType) -> str:
     return type_str
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def drop_column(
     path: Union[str, "os.PathLike[Any]"], column_name: str, layer: str | None = None
 ) -> None:
@@ -1521,7 +1523,7 @@ def drop_column(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # type: ignore[arg-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def update_column(
     path: Union[str, "os.PathLike[Any]"],
     name: str,
@@ -1633,7 +1635,7 @@ def read_file(
     sql_dialect: Literal["SQLITE", "OGRSQL"] | None = None,
     ignore_geometry: bool = False,
     fid_as_index: bool = False,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> gpd.GeoDataFrame:
     """Reads a file to a geopandas GeoDataframe.
 
@@ -1744,7 +1746,7 @@ def read_file(
     )
 
     # No assert to keep backwards compatibility
-    return result_gdf
+    return cast("gpd.GeoDataFrame", result_gdf)
 
 
 def read_file_nogeom(
@@ -1791,7 +1793,7 @@ def _read_file_base(
     sql_dialect: Literal["SQLITE", "OGRSQL"] | None = None,
     ignore_geometry: bool = False,
     fid_as_index: bool = False,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> pd.DataFrame | gpd.GeoDataFrame:
     """Reads a file to a pandas Dataframe."""
     # Check if the fid column needs to be read as column via the columns parameter
@@ -1862,7 +1864,7 @@ def _read_file_base_fiona(
     sql_dialect: Literal["SQLITE", "OGRSQL"] | None = None,
     ignore_geometry: bool = False,
     fid_as_index: bool = False,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> pd.DataFrame | gpd.GeoDataFrame:
     """Reads a file to a pandas Dataframe using fiona.
 
@@ -2003,7 +2005,7 @@ def _read_file_base_pyogrio(
     ignore_geometry: bool = False,
     fid_as_index: bool = False,
     use_arrow: bool = True,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> pd.DataFrame | gpd.GeoDataFrame:
     """Reads a file to a pandas Dataframe using pyogrio."""
     # Init
@@ -2246,7 +2248,7 @@ def to_file(
     append_timeout_s: int = 600,
     index: bool | None = None,
     create_spatial_index: bool | None = None,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> None:
     """Writes a pandas dataframe to file.
 
@@ -2319,7 +2321,7 @@ def to_file(
             raise ValueError(
                 f"Unsupported force_output_geometrytype: {force_output_geometrytype}"
             ) from None
-    if force_output_geometrytype is not None and force_output_geometrytype.is_multitype:  # type: ignore[union-attr]
+    if force_output_geometrytype is not None and force_output_geometrytype.is_multitype:
         force_multitype = True
 
     engine = ConfigOptions.get_io_engine
@@ -2371,7 +2373,7 @@ def _to_file_fiona(
     append_timeout_s: int = 600,
     index: bool | None = None,
     create_spatial_index: bool | None = None,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> None:
     """Writes a pandas dataframe to file using fiona.
 
@@ -2410,7 +2412,9 @@ def _to_file_fiona(
         # With older versions of pandas and/or geopandas, without the copy the actual
         # gdf is changed and returned which isn't OK.
         # This caused test_to_file with .csv to fail for the "minimal" CI env.
-        gdf = gpd.GeoDataFrame(gdf.copy(), geometry=[None for i in gdf.index])
+        gdf = gpd.GeoDataFrame(
+            gdf.copy(), geometry=pd.Series([None] * len(gdf), index=gdf.index)
+        )
 
         schema = gpd_io_file.infer_schema(gdf)
         schema["geometry"] = "None"
@@ -2445,7 +2449,7 @@ def _to_file_fiona(
         append: bool = False,
         schema: dict | None = None,
         create_spatial_index: bool | None = None,
-        **kwargs: object,
+        **kwargs: Any,  # noqa: ANN401
     ) -> None:
         # Prepare args for to_file
         mode = "a" if append else "w"
@@ -2485,7 +2489,7 @@ def _to_file_fiona(
             force_output_geometrytype=force_output_geometrytype,
             force_multitype=force_multitype,
             append=append,
-            schema=schema,
+            schema=cast("dict[Any, Any] | None", schema),
             create_spatial_index=create_spatial_index,
             **kwargs,
         )
@@ -2508,7 +2512,7 @@ def _to_file_fiona(
                         force_output_geometrytype=force_output_geometrytype,
                         force_multitype=force_multitype,
                         append=True,
-                        schema=schema,
+                        schema=cast("dict[Any, Any] | None", schema),
                         create_spatial_index=create_spatial_index,
                         **kwargs,
                     )
@@ -2535,7 +2539,7 @@ def _to_file_fiona(
 
 
 def _to_file_pyogrio(
-    gdf: gpd.GeoDataFrame,
+    gdf: gpd.GeoDataFrame | pd.DataFrame,
     path: Union[str, "os.PathLike[Any]"],
     layer: str,
     *,
@@ -2545,7 +2549,7 @@ def _to_file_pyogrio(
     index: bool | None = None,
     create_spatial_index: bool | None = None,
     use_arrow: bool = True,
-    **kwargs: object,
+    **kwargs: Any,  # noqa: ANN401
 ) -> None:
     """Writes a pandas dataframe to file using pyogrio."""
     # Check upfront if append is going to work to give nice error
@@ -2609,15 +2613,13 @@ def _to_file_pyogrio(
 
     # Now we can write
     # If there is no geometry column in the input, never create a spatial index.
-    if isinstance(gdf, gpd.GeoDataFrame) is False or (
-        isinstance(gdf, gpd.GeoDataFrame) and "geometry" not in gdf.columns
-    ):
+    if isinstance(gdf, gpd.GeoDataFrame) and "geometry" in gdf.columns:
+        kwargs["engine"] = "pyogrio"
+        gdf.to_file(str(path), **kwargs)
+    else:
         # If geometry column should be written, specifying SPATIAL INDEX is not allowed.
         kwargs.pop("SPATIAL_INDEX", None)
         pyogrio.write_dataframe(gdf, str(path), **kwargs)
-    else:
-        kwargs["engine"] = "pyogrio"
-        gdf.to_file(str(path), **kwargs)
 
 
 def get_crs(

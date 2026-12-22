@@ -92,7 +92,7 @@ def generate_reports(results_path: Path, output_dir: Path) -> None:
     benchmark_df["version_suffix"] = benchmark_df["package_version"].apply(
         lambda x: x.split("-")[1] if len(x.split("-")) > 1 else ""
     )
-    benchmark_df["version"] = benchmark_df["package_version"].apply(
+    benchmark_df["version"] = benchmark_df["package_version"].apply(  # ty: ignore[no-matching-overload]
         lambda x: Version(x.split("-")[0])
     )
     benchmark_maxversions_df = (
@@ -494,8 +494,8 @@ def save_chart(
         lines += secondary_lines
         labels += secondary_labels
     fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
-    axes_right = max(axis.get_tightbbox(renderer).x1 for axis in fig.axes)
+    renderer = fig.canvas.get_renderer()  # ty: ignore[missing-attribute]
+    axes_right = max(axis.get_tightbbox(renderer).x1 for axis in fig.axes)  # ty: ignore[missing-union-attribute]
     legend_left = fig.transFigure.inverted().transform((axes_right + 12, 0))[0]
     axs.legend(
         lines,

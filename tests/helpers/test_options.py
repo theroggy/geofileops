@@ -53,7 +53,7 @@ def test_get_bool_invalidvalue():
         gfo.TempEnv({test_key: "INVALID"}),
         pytest.raises(ValueError, match="invalid value for bool configoption"),
     ):
-        _ = _options._get_bool(test_key, default="")
+        _ = _options._get_bool(test_key, default="")  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize(

@@ -130,7 +130,7 @@ def test_ColumnFormatter_invalidcolumn():
 
 def test_get_unique_fid_aliases():
     # Use some different casings to check case-insensitivity
-    existing_aliases = {"Fid", "fiD_1", "fid_2"}
+    existing_aliases = ["Fid", "fiD_1", "fid_2"]
     fid_alias = _ogr_sql_util.get_unique_fid_alias("Fid", existing_aliases)
     assert fid_alias == "Fid_3"
 

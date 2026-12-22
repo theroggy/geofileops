@@ -217,7 +217,7 @@ def test_apply_geooperation_invalid_operation(tmp_path):
         geoops_gpd._apply_geooperation(
             input_path=input_path,
             output_path=tmp_path / "output.gpkg",
-            operation="INVALID",
+            operation="INVALID",  # ty: ignore[invalid-argument-type]
             operation_params={},
             input_layer=layerinfo,
         )

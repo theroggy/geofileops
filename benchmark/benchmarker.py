@@ -15,7 +15,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any
 
 import psutil
-import reporter
+import reporter  # ty: ignore[import-not-found]
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -23,6 +23,13 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _MEMORY_SAMPLE_INTERVAL_SECONDS = 0.1
+
+
+def current_function_name() -> str:
+    """Return the name of the function this is called in."""
+    frame = inspect.currentframe()
+    assert frame is not None and frame.f_back is not None
+    return frame.f_back.f_code.co_name
 
 
 def run_benchmarks(

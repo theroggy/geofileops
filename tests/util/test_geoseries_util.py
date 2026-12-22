@@ -17,7 +17,7 @@ from tests import test_helper
 
 def test_get_geometrytypes():
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.Point(),
             sh_geom.LineString(),
@@ -35,7 +35,7 @@ def test_get_geometrytypes():
     assert len(test_geometrytypes) == 5
 
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.Point(),
             sh_geom.LineString(),
@@ -50,7 +50,7 @@ def test_get_geometrytypes():
 
     # Empty geometries are counted with ignore_empty_geometries=False.
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.Point(),
             sh_geom.LineString(),
@@ -76,7 +76,7 @@ def test_get_geometrytypes():
 def test_harmonize_geometrytypes():
     # Test for gdf with None + point + multipoint -> all multipoint
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.Point(),
             test_helper.TestData.point,
@@ -105,7 +105,7 @@ def test_harmonize_geometrytypes():
 
     # Test for gdf with linestring + multilinestring -> all multilinestring
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.LineString(),
             test_helper.TestData.linestring,
@@ -134,7 +134,7 @@ def test_harmonize_geometrytypes():
 
     # Test for gdf with polygon + multipolygon -> all multipolygon
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             test_helper.TestData.polygon_with_island,
             None,
             sh_geom.Polygon(),
@@ -164,7 +164,7 @@ def test_harmonize_geometrytypes():
 
     # Test for gdf with all types of geometrytypes -> no harmonization possible
     test_gdf = gpd.GeoDataFrame(
-        geometry=[
+        geometry=[  # ty: ignore[invalid-argument-type]
             None,
             sh_geom.Polygon(),
             test_helper.TestData.point,
@@ -225,7 +225,7 @@ def test_is_valid_reason():
 
     # Test with None
     # --------------
-    test_gdf = gpd.GeoDataFrame(geometry=[None])
+    test_gdf = gpd.GeoDataFrame(geometry=[None])  # ty: ignore[invalid-argument-type]
     result = _geoseries_util.is_valid_reason(test_gdf.geometry)
 
     # is_valid_reason returns None for None geometries
@@ -285,7 +285,7 @@ def test_set_precision(geometry, exp_geometry, raise_on_topoerror):
 
     # Check result
     if hasattr(geometry, "__len__"):
-        assert result.tolist() == exp_geometry
+        assert result.tolist() == exp_geometry  # ty: ignore[missing-union-attribute]
     else:
         assert result == exp_geometry
 

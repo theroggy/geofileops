@@ -1,6 +1,5 @@
 """Module to benchmark geofileops operations."""
 
-import inspect
 import logging
 import multiprocessing
 from datetime import datetime
@@ -9,7 +8,7 @@ from pathlib import Path
 import shapely
 
 import geofileops as gfo
-from benchmark.benchmarker import RunResult
+from benchmark.benchmarker import RunResult, current_function_name
 from benchmark.benchmarks import testdata
 from geofileops.util import _geoops_gpd, _geoops_sql
 
@@ -210,7 +209,7 @@ def dissolve_groupby(tmp_dir: Path) -> RunResult:
 
 def clip(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -241,7 +240,7 @@ def clip(tmp_dir: Path) -> RunResult:
 
 def clip_agri_complexpoly(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     info1 = gfo.get_layerinfo(input1_path)
@@ -282,7 +281,7 @@ def clip_agri_complexpoly(tmp_dir: Path) -> RunResult:
 
 def export_by_location_intersects(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -318,7 +317,7 @@ def export_by_location_intersects(tmp_dir: Path) -> RunResult:
 
 def export_by_location_intersects_complexpoly(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     info1 = gfo.get_layerinfo(input1_path)
@@ -364,7 +363,7 @@ def export_by_location_intersects_complexpoly(tmp_dir: Path) -> RunResult:
 
 def intersection(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -395,7 +394,7 @@ def intersection(tmp_dir: Path) -> RunResult:
 
 def intersection_complexpoly_agri(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     info1 = gfo.get_layerinfo(input1_path)
@@ -436,7 +435,7 @@ def intersection_complexpoly_agri(tmp_dir: Path) -> RunResult:
 
 def intersection_complexpoly_complexpoly(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     bbox = (30_000.123, 170_000.123, 250_000, 250_000)
     crs = 31370
@@ -484,7 +483,7 @@ def intersection_complexpoly_complexpoly(tmp_dir: Path) -> RunResult:
 
 def intersection_gridsize(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -518,7 +517,7 @@ def intersection_gridsize(tmp_dir: Path) -> RunResult:
 
 def join_by_location_intersects(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -554,7 +553,7 @@ def join_by_location_intersects(tmp_dir: Path) -> RunResult:
 
 def makevalid_gridsize_gpd(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
     input_path, input_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
 
     # Go!
@@ -579,7 +578,7 @@ def makevalid_gridsize_gpd(tmp_dir: Path) -> RunResult:
 
 def makevalid_gridsize_spatialite(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
     input_path, input_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
 
     # Go!
@@ -604,7 +603,7 @@ def makevalid_gridsize_spatialite(tmp_dir: Path) -> RunResult:
 
 def makevalid_gpd(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
     input_path, input_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
 
     # Go!
@@ -627,7 +626,7 @@ def makevalid_gpd(tmp_dir: Path) -> RunResult:
 
 def makevalid_spatialite(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
     input_path, input_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
 
     # Go!
@@ -650,7 +649,7 @@ def makevalid_spatialite(tmp_dir: Path) -> RunResult:
 
 def symmetric_difference_complexpolys_agri(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     info2 = gfo.get_layerinfo(input2_path)
@@ -691,7 +690,7 @@ def symmetric_difference_complexpolys_agri(tmp_dir: Path) -> RunResult:
 
 def union(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input1_path, input1_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
     input2_path, input2_descr = testdata.TestFile.AGRIPRC_2019.get_file(tmp_dir)
@@ -722,7 +721,7 @@ def union(tmp_dir: Path) -> RunResult:
 
 def union_full_self_attr_cols(tmp_dir: Path) -> RunResult:
     # Init
-    function_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
+    function_name = current_function_name()
 
     input_path, input_descr = testdata.TestFile.AGRIPRC_2018.get_file(tmp_dir)
 

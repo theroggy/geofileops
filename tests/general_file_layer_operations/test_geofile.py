@@ -6,6 +6,7 @@ import shutil
 from contextlib import nullcontext
 from itertools import product
 from pathlib import Path
+from typing import Any
 
 import geopandas as gpd
 import numpy as np
@@ -1474,7 +1475,7 @@ def test_copy_layer_write_mode_force(tmp_path, write_mode, force):
     """Test if force parameter is properly handled."""
     src = test_helper.get_testfile("polygon-parcel")
     dst = test_helper.get_testfile("polygon-parcel", dst_dir=tmp_path)
-    kwargs = {}
+    kwargs: dict[str, Any] = {}
     if write_mode is not None:
         kwargs["write_mode"] = write_mode
     dst_layer = gfo.get_only_layer(dst)
@@ -1572,6 +1573,7 @@ def test_drop_column(tmp_path, suffix):
 def test_get_crs(suffix):
     src = test_helper.get_testfile("polygon-parcel", suffix=suffix)
     crs = gfo.get_crs(str(src))
+    assert crs is not None
     assert crs.to_epsg() == 31370
 
 
@@ -1603,6 +1605,7 @@ def test_get_crs_vsi():
 
     # Test
     crs = gfo.get_crs(src)
+    assert crs is not None
     assert crs.to_epsg() == 27700
 
 
@@ -2572,7 +2575,7 @@ def test_to_file(request, tmp_path, suffix, dimensions, engine_setter):
     output_path = tmp_path / f"{GeoPath(src).stem}-output{suffix}"
     gfo.to_file(read_gdf, str(output_path))
 
-    kwargs = {}
+    kwargs: dict[str, Any] = {}
     if suffix == ".csv":
         kwargs["AUTODETECT_TYPE"] = True
     written_gdf = gfo.read_file(output_path, **kwargs)
@@ -2961,7 +2964,8 @@ def test_to_file_geomempty(tmp_path, suffix, engine_setter):  # noqa: ARG001
 def test_to_file_geomnone(tmp_path, suffix, engine_setter):  # noqa: ARG001
     # Test for gdf with a None geometry + a polygon
     test_gdf = gpd.GeoDataFrame(
-        geometry=[None, test_helper.TestData.polygon_with_island], crs=31370
+        geometry=[None, test_helper.TestData.polygon_with_island],  # ty: ignore[invalid-argument-type]
+        crs=31370,
     )
     test_geometrytypes = _geoseries_util.get_geometrytypes(test_gdf.geometry)
     assert len(test_geometrytypes) == 1
@@ -3049,7 +3053,7 @@ def test_to_file_index(tmp_path, points_gdf, suffix, engine_setter):  # noqa: AR
         expected_cols = driver_col[:] if len(other_cols) == 0 else []
 
         if index_is_used:
-            expected_cols += index_cols
+            expected_cols += [str(col) for col in index_cols]
         expected_cols += [*other_cols, "geometry"]
         assert list(df_check.columns) == expected_cols
 

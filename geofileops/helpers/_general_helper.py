@@ -3,7 +3,7 @@
 import os
 import shutil
 import warnings
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -16,7 +16,7 @@ from geofileops.util import _general_util, _io_util
 @contextmanager
 def create_gfo_tmp_dir(
     base_dirname: str, parent_dir: Path | None = None
-) -> Iterator[Path]:
+) -> Generator[Path, None, None]:
     """Context manager that creates a temporary directory for geofileops operations.
 
     The directory and its contents are removed when the context is exited, unless

@@ -17,6 +17,7 @@ class classproperty(property):
     """Decorator to create class-level properties."""
 
     def __get__(self, owner_self, owner_cls):  # noqa: ANN001, ANN204
+        assert self.fget is not None
         return self.fget(owner_cls)
 
 

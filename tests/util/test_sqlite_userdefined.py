@@ -58,18 +58,22 @@ def test_gfo_difference_collection_invalid_params():
     # geom_to_subtract is not a wkb
     with pytest.raises(TypeError, match="Expected bytes or string, got Point"):
         _sqlite_userdefined.gfo_difference_collection(
-            shapely.Point(1, 1).wkb, shapely.Point(1, 1)
+            shapely.Point(1, 1).wkb,
+            shapely.Point(1, 1),  # ty: ignore[invalid-argument-type]
         )
     # geom is not a wkb
     with pytest.raises(TypeError, match="Expected bytes or string, got Point"):
         _sqlite_userdefined.gfo_difference_collection(
-            shapely.Point(1, 1), shapely.Point(1, 1).wkb
+            shapely.Point(1, 1),  # ty: ignore[invalid-argument-type]
+            shapely.Point(1, 1).wkb,
         )
 
     # keep_geom_type should be int (0 or 1)
     with pytest.raises(TypeError, match="keep_geom_type must be int"):
         _sqlite_userdefined.gfo_difference_collection(
-            shapely.Point(1, 1).wkb, shapely.Point(1, 1).wkb, keep_geom_type="TRUE"
+            shapely.Point(1, 1).wkb,
+            shapely.Point(1, 1).wkb,
+            keep_geom_type="TRUE",  # ty: ignore[invalid-argument-type]
         )
     with pytest.raises(ValueError, match="keep_geom_type has invalid value"):
         _sqlite_userdefined.gfo_difference_collection(
@@ -146,7 +150,7 @@ def test_gfo_split(test):
 
     elif test == "None":
         # Result of splitting None is None.
-        assert _sqlite_userdefined.gfo_split(None, blade) is None
+        assert _sqlite_userdefined.gfo_split(None, blade) is None  # ty: ignore[invalid-argument-type]
 
     else:
         raise ValueError(f"test not implemented: {test}")

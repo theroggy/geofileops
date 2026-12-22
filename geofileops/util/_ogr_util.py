@@ -1011,8 +1011,8 @@ class set_config_options:
 
     def __exit__(
         self,
-        type: type,  # noqa: A002
-        value: Exception | None,
+        type: type[BaseException] | None,  # noqa: A002
+        value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
         # Remove config options that were set

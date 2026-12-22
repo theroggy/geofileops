@@ -8,6 +8,7 @@ import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import cast
 
 import geopandas as gpd
 import pyproj
@@ -62,7 +63,7 @@ class TestFile(enum.Enum):
 
     def __init__(
         self,
-        value: tuple[int, str, str, str],
+        value: int,
         url: str,
         filename: str,
         descr: str | None,
@@ -368,7 +369,7 @@ def _create_complex_poly(
     )
     assert len(shapely.get_parts(poly_complex)) == 1
 
-    return poly_complex
+    return cast("shapely.Polygon", poly_complex)
 
 
 def _download_samplefile(url: str, dst_name: str, dst_dir: Path | None = None) -> Path:
