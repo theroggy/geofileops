@@ -1,29 +1,18 @@
 """Library to make spatial operations on large geo files fast(er) and easy."""
 
 import multiprocessing
-import os
 import warnings
 from pathlib import Path
 
-# Import geopandas here so the warning about pygeos <> shapely2 is given, but set
-# USE_PYGEOS to avoid further warnings
-import geopandas._compat as gpd_compat
 import pyogrio
 import pyproj  # noqa: F401
 
 from geofileops import _compat
-from geofileops.util import _ogr_util
-
-if hasattr(gpd_compat, "USE_PYGEOS"):
-    if gpd_compat.USE_PYGEOS:
-        os.environ["USE_PYGEOS"] = "1"
-    else:
-        os.environ["USE_PYGEOS"] = "0"
-
 from geofileops.fileops import *  # noqa: F403
 from geofileops.geoops import *  # noqa: F403
 from geofileops.helpers._options import ConfigOptions as options  # noqa: F401
 from geofileops.helpers.layerstyles import *  # noqa: F403
+from geofileops.util import _ogr_util
 from geofileops.util._general_util import TempEnv  # noqa: F401
 from geofileops.util._geofileinfo import get_driver  # noqa: F401
 

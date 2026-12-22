@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.13.0 (UNRELEASED)
+
+### Deprecations and compatibility notes
+
+- Removed support for pygeos. Only shapely >= 2 is supported now.
+
 ## 0.12.0 (2026-10-14)
 
 ### Deprecations and compatibility notes

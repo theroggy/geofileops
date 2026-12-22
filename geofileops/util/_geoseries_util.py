@@ -5,7 +5,6 @@ import warnings
 from typing import Any, Literal, cast
 
 import geopandas as gpd
-import geopandas._compat as gpd_compat
 import numpy as np
 import pandas as pd
 import pygeoops
@@ -13,11 +12,6 @@ import shapely
 from pygeoops import GeometryType
 from pygeoops._general import _extract_0dim_ndarray
 from shapely.geometry.base import BaseGeometry
-
-if hasattr(gpd_compat, "USE_PYGEOS") and gpd_compat.USE_PYGEOS:
-    import pygeos as shapely2_or_pygeos
-else:
-    import shapely as shapely2_or_pygeos
 
 # Get a logger...
 logger = logging.getLogger(__name__)
@@ -112,13 +106,10 @@ def _harmonize_to_multitype(
     geoseries: gpd.GeoSeries, dest_geometrytype: GeometryType
 ) -> gpd.GeoSeries:
     # Copy geoseries data to new array
-    if hasattr(gpd_compat, "USE_PYGEOS") and gpd_compat.USE_PYGEOS:
-        geometries_arr = cast("Any", geoseries.array).data.copy()
-    else:
-        geometries_arr = geoseries.copy()
+    geometries_arr = geoseries.copy()
 
     # Set empty geometries to None
-    empty_idxs = shapely2_or_pygeos.is_empty(geometries_arr)
+    empty_idxs = shapely.is_empty(geometries_arr)
     if empty_idxs.sum():
         geometries_arr[empty_idxs] = None
 
@@ -127,27 +118,27 @@ def _harmonize_to_multitype(
     # returned geoseries
     if dest_geometrytype is GeometryType.MULTIPOLYGON:
         # Convert polygons to multipolygons
-        single_idxs = shapely2_or_pygeos.get_type_id(geometries_arr) == 3
+        single_idxs = shapely.get_type_id(geometries_arr) == 3
         if single_idxs.sum():
             geometries_arr[single_idxs] = np.apply_along_axis(
-                shapely2_or_pygeos.multipolygons,
+                shapely.multipolygons,
                 arr=(np.expand_dims(geometries_arr[single_idxs], 1)),
                 axis=1,
             )
     elif dest_geometrytype is GeometryType.MULTILINESTRING:
         # Convert linestrings to multilinestrings
-        single_idxs = shapely2_or_pygeos.get_type_id(geometries_arr) == 1
+        single_idxs = shapely.get_type_id(geometries_arr) == 1
         if single_idxs.sum():
             geometries_arr[single_idxs] = np.apply_along_axis(
-                shapely2_or_pygeos.multilinestrings,
+                shapely.multilinestrings,
                 arr=(np.expand_dims(geometries_arr[single_idxs], 1)),
                 axis=1,
             )
     elif dest_geometrytype is GeometryType.MULTIPOINT:
-        single_idxs = shapely2_or_pygeos.get_type_id(geometries_arr) == 0
+        single_idxs = shapely.get_type_id(geometries_arr) == 0
         if single_idxs.sum():
             geometries_arr[single_idxs] = np.apply_along_axis(
-                shapely2_or_pygeos.multipoints,
+                shapely.multipoints,
                 arr=(np.expand_dims(geometries_arr[single_idxs], 1)),
                 axis=1,
             )
