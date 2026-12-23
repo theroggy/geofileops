@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in _general_util.
-"""
+"""Tests for functionalities in _general_util."""
 
 import datetime
 import os

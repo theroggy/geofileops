@@ -361,13 +361,13 @@ class RunResult:
         """Constructor for a RunResult.
 
         Args:
-            package (str): Package being benchmarked.
-            package_version (str): Version of the package.
-            operation (str): Operation name.
-            operation_descr (str): Description of the operation.
-            secs_taken (float): Seconds the operation took.
-            run_details (dict, optional): (Important) details of this specific
-                run with impact on performance, including the operating system.
+            package: Package being benchmarked.
+            package_version: Version of the package.
+            operation: Operation name.
+            operation_descr: Description of the operation.
+            secs_taken: Seconds the operation took.
+            run_details: (Important) details of this specific run with impact on
+                performance, including the operating system.
         """
         self.run_datetime = datetime.datetime.now()
         self.package = package

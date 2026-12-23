@@ -1,4 +1,4 @@
-"""Module to save layer styles in Geopackage files."""
+"""Module to save layer styles in GeoPackage files."""
 
 import sqlite3
 from dataclasses import dataclass
@@ -57,18 +57,18 @@ def get_layerstyles(
 ) -> list[LayerStyle]:
     """Get the layer styles saved in the geofile.
 
-    Only styles saved according to the QGIS Geopackage styling extension are read:
+    Only styles saved according to the QGIS GeoPackage styling extension are read:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path (Path): path to the geofile.
-        layer (str, optional): the layer to get the styles for. If None, all styles
-            regardless of the layer they belong to are returned. Defaults to None.
-        name (str, optional): the name of the style to get. If None, all styles
-            regardless of their name are returned. Defaults to None.
+        path: Path to the geofile.
+        layer: The layer to get the styles for. If None, all styles regardless of the
+            layer they belong to are returned. Defaults to None.
+        name: The name of the style to get. If None, all styles regardless of their name
+            are returned. Defaults to None.
 
     Returns:
-        list[LayerStyle]: the styles found.
+        The styles found.
     """
     if not _has_layerstyles_table(path):
         return []
@@ -121,21 +121,20 @@ def add_layerstyle(
     Remark: at the time of writing, QGIS only uses the qml field to interprete the
     style, so this field is mandatory and sld is not.
 
-    The style is saved according to the QGIS Geopackage styling extension:
+    The style is saved according to the QGIS GeoPackage styling extension:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path (Path): path to the geofile.
-        layer (str): the layer the style is meant for.
-        name (str): the name of the style.
-        qml (str): the styling in qml format.
-        sld (str, optional): the styling in sld format. Defaults to "" as it is not used
-            by QGIS at the time of writing.
-        use_as_default(bool, optional): True to use the style by default when opening
-            the layer in QGIS.
-        description (str, optional): description of the style, Defaults to "".
-        owner (str, optional): owner of the style, Defaults to "".
-        ui (str, optional): ui specification in ui format, Defaults to "".
+        path: Path to the geofile.
+        layer: The layer the style is meant for.
+        name: The name of the style.
+        qml: The styling in qml format.
+        sld: The styling in sld format. Defaults to "" as it is not used by QGIS at the
+            time of writing.
+        use_as_default: True to use the style by default when opening the layer in QGIS.
+        description: Description of the style, Defaults to "".
+        owner: Owner of the style, Defaults to "".
+        ui: Ui specification in ui format, Defaults to "".
     """
     # Make sure the layer_styles table exists
     _init_layerstyles(path, exist_ok=True)
@@ -182,12 +181,12 @@ def add_layerstyle(
 def remove_layerstyle(path: Path, id: int) -> None:  # noqa: A002
     """Remove a layer style.
 
-    Only styles saved according to the QGIS Geopackage styling extension are removed:
+    Only styles saved according to the QGIS GeoPackage styling extension are removed:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path (Path): path to the geo file.
-        id (int): the id of the layer style to remove.
+        path: Path to the geo file.
+        id: The id of the layer style to remove.
     """
     if not _has_layerstyles_table(path):
         return
@@ -207,10 +206,10 @@ def _has_layerstyles_table(path: Path) -> bool:
     """Check if the layer_styles table exists for the geo file specified.
 
     Args:
-        path (Path): the path to the geofile.
+        path: The path to the geofile.
 
     Returns:
-        bool: True of the layer_styles table exists, False if not.
+        True of the layer_styles table exists, False if not.
     """
     try:
         datasource = gdal.OpenEx(str(path))
@@ -231,13 +230,12 @@ def _has_layerstyles_table(path: Path) -> bool:
 def _init_layerstyles(path: Path, exist_ok: bool = False) -> None:
     """Create a layer_styles attribute table to store style information in the QGIS way.
 
-    The table is created according to the QGIS Geopackage styling extension:
+    The table is created according to the QGIS GeoPackage styling extension:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path (Path): the file to create the table in.
-        exist_ok (bool, options): If True and the index already exists, don't
-            throw an error.
+        path: The file to create the table in.
+        exist_ok: If True and the index already exists, don't throw an error.
     """
     try:
         # First check if it already exists

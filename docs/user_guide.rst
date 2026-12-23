@@ -8,7 +8,7 @@ The main objective of geofileops is to provide a simple to use but powerful API 
 fast spatial operations on large vector GIS files.
 
 
-General  
+General
 -------
 
 To speed up processing, geofileops uses multiprocessing under the hood. Because of that,
@@ -24,43 +24,46 @@ Combining both, a basic script using geofileops can look like this:
 
     import logging
     import geofileops as gfo
-    
+
     if __name__ == "__main__":
         logging.basicConfig(level=logging.INFO)
         gfo.buffer(input_path="input.gpkg", output_path="output.gpkg", distance=2)
 
 
-Finally, for the spatial tools, only geopackage (".gpkg", ".gpkg.zip") and shapefile
+Finally, for the spatial tools, only GeoPackage (".gpkg", ".gpkg.zip") and shapefile
 (".shp", ".shp.zip") files are supported as input and output formats.
-However, (unzipped) geopackage files (".gpkg") are **very** recommended because they
+However, (unzipped) GeoPackage files (".gpkg") are **very** recommended because they
 will lead to significantly better performance because no conversions will be needed
 under the hood. There are also :ref:`many other reasons <FAQ-supported-file-formats>`
-to use Geopackage files.
+to use GeoPackage files.
 
 Most general file/layer operations like :meth:`~get_layerinfo`, :meth:`~read_file`,...
 can be used on any file format supported by GDAL as well as on paths using
 `GDAL VSI handlers <https://gdal.org/en/stable/user/virtual_file_systems.html>`_.
 
 
-Geometry tools  
+Geometry tools
 --------------
 
 The typical :ref:`geometry tools <reference-geometry-tools>` are directly
-supported, eg. :meth:`~buffer`, :meth:`~simplify`, :meth:`~convexhull`,
+supported, e.g. :meth:`~buffer`, :meth:`~simplify`, :meth:`~convexhull`,
 :meth:`~dissolve`, ...
 
 .. code-block:: python
 
     gfo.simplify(
-        input_path="input.gpkg", output_path="output.gpkg", algorythm="vw", tolerance=1
+        input_path="input.gpkg",
+        output_path="output.gpkg",
+        algorithm="vw",
+        tolerance=1,
     )
 
 
 Some more exotic ones are e.g. :meth:`dissolve_within_distance` and :meth:`warp`.
 
-For more advanced uses, you can execute any sqlite SQL statement on an input file using
-:meth:`~select`. Because 
-`spatialite functions <https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html>`_ 
+For more advanced uses, you can execute any SQLite SQL statement on an input file using
+:meth:`~select`. Because
+`SpatiaLite functions <https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html>`_
 are also supported, this is quite powerful. To simplify the SQL statements, there are
 some placeholders you can use that will be filled out by geofileops:
 
@@ -83,7 +86,7 @@ some placeholders you can use that will be filled out by geofileops:
         sql_stmt=sql_stmt,
     )
 
-Finally, you can apply any python function on the geometry column using :meth:`~apply`.
+Finally, you can apply any Python function on the geometry column using :meth:`~apply`.
 
 .. code-block:: python
 
@@ -102,18 +105,18 @@ Finally, you can apply any python function on the geometry column using :meth:`~
 Most functions in geofileops have some similar optional parameters. These are the
 most interesting ones:
 
-* **columns**: if not specified, all standard attribute columns will be retained in the
-  output file. If you don't need all columns, specify the ones you want to keep. 
-  You can retain a copy of the special "fid" column in the output file by specifing
+* **columns**: If not specified, all standard attribute columns will be retained in the
+  output file. If you don't need all columns, specify the ones you want to keep.
+  You can retain a copy of the special "fid" column in the output file by specifying
   "fid" in addition to the standard attribute columns you want to retain.
-* **explodecollections**: the output features will be "exploded", so multipart
+* **explodecollections**: The output features will be "exploded", so multipart
   features will be converted to single parts.
-* **gridsize**: the size of the grid the coordinates of the ouput will be rounded to.
-  Eg. 0.001 to keep 3 decimals. If eg. a polygon is narrower than the ``gridsize``, it
+* **gridsize**: The size of the grid the coordinates of the output will be rounded to.
+  E.g. 0.001 to keep 3 decimals. If e.g. a polygon is narrower than the ``gridsize``, it
   will be removed. Value 0.0, the default, doesn't change the precision.
-* **force**: by default, if the ``output_path`` already exists, geofileops will just log
+* **force**: By default, if the ``output_path`` already exists, geofileops will just log
   this and return. To overwrite the existing ``output_path``, specify ``force=True``.
-    
+
 
 Spatial overlays
 ----------------
@@ -139,9 +142,9 @@ with itself is omitted.
 For all spatial overlays, **sliver polygons** are removed from the output by default
 starting from geofileops 0.11.0.
 Polygons are considered slivers if they are narrower than a certain tolerance. By
-default tolerance is 0.001 CRS units if the CRS of the input layers is a projected CRS,
-1e-7 if it is a geographic CRS. More information + information how to change this
-default tolerance can be found here:
+default, the tolerance is 0.001 CRS units if the CRS of the input layers is a projected
+CRS, 1e-7 if it is a geographic CRS. More information on how to change this default
+tolerance can be found here:
 :func:`options.set_sliver_tolerance <options.set_sliver_tolerance>`.
 
 Spatial joins
@@ -170,13 +173,13 @@ inspiration.
 General file/layer operations
 -----------------------------
 
-Finally there are also some :ref:`general functions <reference-general-layer-ops>`
-available to manipulate geo files or layers. Eg. :meth:`~copy`, :meth:`~move`,
+Finally, there are also some :ref:`general functions <reference-general-layer-ops>`
+available to manipulate geo files or layers. E.g. :meth:`~copy`, :meth:`~move`,
 :meth:`~get_layerinfo`, :meth:`~add_column`, ...
 
-A common need is to get general information about a layer, like the number of features,
-the columns,... , without reading the entire file. If there is only one layer in the
-file, the `layer` doesn't need to be specified:
+A common need is to get general information about a layer, like the number of features
+and the columns, without reading the entire file. If there is only one layer in the
+file, the ``layer`` doesn't need to be specified:
 
 .. code-block:: python
 
@@ -186,12 +189,11 @@ file, the `layer` doesn't need to be specified:
 
 You can also add, update, ... columns directly to a file layer using
 :meth:`~add_column`, :meth:`~update_column`, ... The values can be filled out using a
-SQL expression. The SQLexpression should use the SQLite dialect and you can also use
-spatialite function 
-(`spatialite functions <https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html>`_).
+SQL expression. The SQL expression should use the SQLite dialect and you can also use
+the `SpatiaLite functions <https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html>`_.
 
-A typical example is to add a column with the area of the geometry to the layer. 
-This uses the `ST_Area` spatialite function. Note that such an "area" column won't be
+A typical example is to add a column with the area of the geometry to the layer.
+This uses the ``ST_Area`` SpatiaLite function. Note that such an "area" column won't be
 updated automatically if you change the geometry of the features in the layer, e.g. by
 applying a buffer. You can use :meth:`~update_column` to update the area if needed after
 such operations:
@@ -247,9 +249,10 @@ dataset like this:
     stats_df.to_excel("stats.xlsx", index=False)
 
 
-Runtime Options
+Runtime options
 ---------------
-Geofileops has several runtime options that can be used to tune its behavior. These can
+
+Geofileops has several runtime options that can be used to tune its behaviour. These can
 be set using the :mod:`geofileops.options` module.
 
 Some options can help with debugging, like disabling the removal of temporary files,
@@ -257,4 +260,4 @@ others can help improve performance depending on the use case, like setting the
 type of workers to use.
 
 Information about all runtime options and how to use them can be found here:
-:ref:`Runtime Options<reference-runtime-options>`.
+:ref:`Runtime options<reference-runtime-options>`.

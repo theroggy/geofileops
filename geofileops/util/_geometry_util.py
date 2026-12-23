@@ -30,7 +30,7 @@ class BufferEndCapStyle(enum.Enum):
 
 
 class SimplifyAlgorithm(enum.Enum):
-    """Enumeration of the supported simplification algorythms."""
+    """Enumeration of the supported simplification algorithms."""
 
     RAMER_DOUGLAS_PEUCKER = "rdp"
     LANG = "lang"

@@ -23,10 +23,10 @@ def sort_values(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     For the geometry column, it is first converted to it's WKT.
 
     Args:
-        gdf (gpd.GeoDataFrame): the input GeoDataFrame.
+        gdf: The input GeoDataFrame.
 
     Returns:
-        gpd.GeoDataFrame: the result with sorted values.
+        The result with sorted values.
     """
     result_gdf = gdf.copy()
     result_gdf["tmp_sort_geometry_wkt"] = result_gdf.geometry.to_wkt()

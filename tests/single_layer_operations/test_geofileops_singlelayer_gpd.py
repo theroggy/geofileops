@@ -1,6 +1,4 @@
-"""
-Tests for single layer operations using GeoPandas.
-"""
+"""Tests for single layer operations using GeoPandas."""
 
 import math
 

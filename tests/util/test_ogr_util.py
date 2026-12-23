@@ -428,7 +428,7 @@ def test_vector_translate_sql_input_empty(tmp_path, input_suffix, output_suffix)
 @pytest.mark.parametrize("input_suffix", test_helper.SUFFIXES_GEOOPS)
 @pytest.mark.parametrize("output_suffix", test_helper.SUFFIXES_GEOOPS)
 def test_vector_translate_sql_invalid_new_output(tmp_path, input_suffix, output_suffix):
-    """When an invalid sql query is used, the output file should not be created.
+    """When an invalid SQL query is used, the output file should not be created.
 
     Note: GDAL does create an output file without any layers in it, but apparently this
     is not trivial and/or riskful to change, so this won't be changed:
@@ -465,7 +465,7 @@ def test_vector_translate_sql_invalid_existing_output(
     """Run an invalid query that tries to add a layer to an existing file (update).
 
     If access_mode is None, the existing output file will be overwritten.
-    In this case, if the sql query is invalid, the output file will effectively be
+    In this case, if the SQL query is invalid, the output file will effectively be
     removed.
     """
     input_path = test_helper.get_testfile(

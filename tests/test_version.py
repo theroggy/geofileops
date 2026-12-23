@@ -1,6 +1,4 @@
-"""
-Test if backwards compatibility for old API still works.
-"""
+"""Test gfo version properties and functions."""
 
 import geofileops as gfo
 

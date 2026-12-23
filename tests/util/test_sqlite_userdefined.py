@@ -1,3 +1,5 @@
+"""Tests for functionalities in _sqlite_userdefined."""
+
 import pytest
 import shapely
 import shapely.ops

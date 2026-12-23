@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in ogr_util.
-"""
+"""Tests for functionalities in ogr_util."""
 
 import pytest
 import shapely.geometry as sh_geom
@@ -37,7 +35,7 @@ from tests import test_helper
     ],
 )
 def test_geos_functions(descr, sql):  # noqa: ARG001
-    """Test some geos functions available via spatialite."""
+    """Test some geos functions available via SpatiaLite."""
     test_path = test_helper.get_testfile(testfile="polygon-parcel")
     gfo.read_file(test_path, sql_stmt=sql)
 
@@ -76,7 +74,7 @@ def test_st_difference_null(tmp_path):
 @pytest.mark.parametrize("ogr_type", ["WKB", "WKT"])
 def test_nested_collections(ogr_type):
     """
-    A multi-geometry in a GeometryCollection is "flattened" by spatialite, which should
+    A multi-geometry in a GeometryCollection is "flattened" by SpatiaLite, which should
     not happen. For wkb's in some cases the result is even
 
     Bug report: https://groups.google.com/g/spatialite-users/c/GW-Ed0SL81Y
@@ -95,11 +93,11 @@ def test_nested_collections(ogr_type):
 
     test_gdf = gfo.read_file(input_path, sql_stmt=sql_stmt)
     if ogr_type == "WKT":
-        # Due to a bug in spatialite this isn't equal even though it should be equal.
-        pytest.xfail("Spatialite: Multi-geom in WKT GeometryCollection is flattened")
+        # Due to a bug in SpatiaLite this isn't equal even though it should be equal.
+        pytest.xfail("SpatiaLite: Multi-geom in WKT GeometryCollection is flattened")
         assert test_gdf.geometry[0].wkt == collection.wkt
     elif ogr_type == "WKB":
-        # Due to a worse bug in spatialite the wkb version is parsed to a POINT.
-        pytest.xfail("Spatialite: Multi-geom in WKB GeometryCollection becomes Point")
+        # Due to a worse bug in SpatiaLite the wkb version is parsed to a POINT.
+        pytest.xfail("SpatiaLite: Multi-geom in WKB GeometryCollection becomes Point")
         assert test_gdf.geometry[0].wkt == "GEOMETRYCOLLECTION (POINT (0 0))"
         assert test_gdf.geometry[0].wkt == collection.wkt

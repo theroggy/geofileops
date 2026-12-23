@@ -1,4 +1,4 @@
-"""Module containing utilities regarding the usage of ogr/gdal functionalities."""
+"""Module containing utilities regarding the usage of OGR/GDAL functionalities."""
 
 import logging
 import os
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 class GDALError(Exception):
-    """Error with extra gdal info."""
+    """Error with extra GDAL info."""
 
     def __init__(
         self,
@@ -64,15 +64,15 @@ class GDALError(Exception):
 
 
 def spatialite_version_info() -> dict[str, str]:
-    """Returns the versions of the spatialite module used in gdal.
+    """Returns the versions of the SpatiaLite module used in GDAL.
 
     Versions returned: spatialite_version, geos_version.
 
     Raises:
-        RuntimeError: if a runtime dependency is not available.
+        RuntimeError: If a runtime dependency is not available.
 
     Returns:
-        Dict[str, str]: a dict with the version of the runtime dependencies.
+        A dict with the version of the runtime dependencies.
     """
     datasource = None
     try:
@@ -93,14 +93,14 @@ def spatialite_version_info() -> dict[str, str]:
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
-            "empty gdal spatialite version: probably a geofileops dependency was "
+            "empty GDAL SpatiaLite version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
         )
     if not geos_version:  # pragma: no cover
         warnings.warn(
-            "empty gdal spatialite GEOS version: probably a geofileops dependency was "
+            "empty GDAL SpatiaLite GEOS version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
@@ -148,11 +148,10 @@ def read_cpl_log(path: Path) -> tuple[list[str], list[str]]:
     """Reads a cpl_log file and returns a list with log lines and errors.
 
     Args:
-        path (Path): the file path to the cpl_log file.
+        path: The file path to the cpl_log file.
 
     Returns:
-        Tuple[List[str], List[str]]: tuple with a list of all log lines and a list of
-            errors.
+        Tuple with a list of all log lines and a list of errors.
     """
     if not path.exists() or path.stat().st_size == 0:
         return ([], [])
@@ -251,13 +250,13 @@ def StartTransaction(datasource: gdal.Dataset | None) -> bool:
     """Starts a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset | None): the datasource to start the transaction on.
+        datasource: The datasource to start the transaction on.
 
     Raises:
-        ValueError: if datasource is None.
+        ValueError: If datasource is None.
 
     Returns:
-        bool: True if the transaction was started successfully.
+        True if the transaction was started successfully.
     """
     if datasource is None:
         raise ValueError("datasource is None")
@@ -272,11 +271,11 @@ def CommitTransaction(datasource: gdal.Dataset | None) -> bool:
     """Commits a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset): the datasource to commit the transaction on. If None,
-            no commit is executed.
+        datasource: The datasource to commit the transaction on. If None, no commit is
+            executed.
 
     Returns:
-        bool: True if the transaction was committed successfully.
+        True if the transaction was committed successfully.
     """
     if datasource is None:
         return False
@@ -291,11 +290,11 @@ def RollbackTransaction(datasource: gdal.Dataset | None) -> bool:
     """Rolls back a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset): the datasource to roll back the transaction on. If
-            None, no rollback is executed.
+        datasource: The datasource to roll back the transaction on. If None, no rollback
+            is executed.
 
     Returns:
-        bool: True if the transaction was rolled back successfully.
+        True if the transaction was rolled back successfully.
     """
     if datasource is None:
         return False
@@ -429,7 +428,7 @@ def vector_translate(
         # For shapefiles, having input_layers not None gives issues
         input_layers = None
     elif sql_stmt is not None:
-        # If a sql statement is passed, the input layers are not relevant,
+        # If a SQL statement is passed, the input layers are not relevant,
         # and ogr2ogr will give a warning, so clear it.
         input_layers = None
     if isinstance(input_layers, str):
@@ -441,7 +440,7 @@ def vector_translate(
     if input_srs is not None and isinstance(input_srs, int):
         input_srs = f"EPSG:{input_srs}"
 
-    # Sql'ing, Filtering, clipping
+    # SQL'ing, Filtering, clipping
     if sql_stmt is not None:
         # If sql_stmt starts with "\n" or "\t" for gpkg or with " " for a shp,
         # VectorTranslate outputs no or an invalid file if the statement doesn't return
@@ -487,7 +486,7 @@ def vector_translate(
     datasetCreationOptions = []
     if access_mode is None:
         dataset_creation_options = gdal_options["DATASET_CREATION"]
-        # If SQLite file, use the spatialite type of sqlite by default
+        # If SQLite file, use the SpatiaLite type of SQLite by default
         if (
             output_info.driver == "SQLite"
             and "SPATIALITE" not in dataset_creation_options
@@ -540,23 +539,23 @@ def vector_translate(
     # runtime config options later on (using a context manager).
     config_options = dict(gdal_options["CONFIG"])
 
-    # If spatialite based file, increase SQLITE cache size by default
+    # If SpatiaLite based file, increase SQLITE cache size by default
     if (
         input_info.is_spatialite_based or output_info.is_spatialite_based
     ) and "OGR_SQLITE_CACHE" not in config_options:
         config_options["OGR_SQLITE_CACHE"] = "128"
 
-    # Have gdal throw exception on error
+    # Have GDAL throw exception on error
     gdal.UseExceptions()
 
-    # In some cases gdal only raises the last exception instead of the stack in
+    # In some cases GDAL only raises the last exception instead of the stack in
     # VectorTranslate, so you then you would lose necessary details!
-    # Solution: have gdal log everything to a file using the CPL_LOG config setting,
+    # Solution: have GDAL log everything to a file using the CPL_LOG config setting,
     # and if an error occurs, add the contents of the log file to the exception.
-    # I also tried using gdal.ConfigurePythonLogging, but with enable_debug=True all
-    # gdal debug logging is always logged, which is quite verbose and messy, and
+    # I also tried using `gdal.ConfigurePythonLogging`, but with enable_debug=True all
+    # GDAL debug logging is always logged, which is quite verbose and messy, and
     # with enable_debug=True nothing is logged. In addition, after
-    # gdal.ConfigurePythonLogging is called, the CPL_LOG config setting is ignored.
+    # `gdal.ConfigurePythonLogging` is called, the CPL_LOG config setting is ignored.
     if "CPL_LOG" not in config_options:
         gdal_cpl_log_dir = ConfigOptions.get_tmp_dir / "gdal_cpl_log"
         gdal_cpl_log_dir.mkdir(parents=True, exist_ok=True)
@@ -577,9 +576,9 @@ def vector_translate(
     input_has_geometry_attribute = False
     try:
         # Disable arrow API in following situations:
-        #   - for gdal < 3.11 datetime columns can be interpreted wrong with arrow.
-        #   - for gdal < 3.11.4 using arrow leads to (rare) random crashes.
-        #   - if columns=[], this is ignored by gdal when using arrow.
+        #   - for GDAL < 3.11 datetime columns can be interpreted wrong with arrow.
+        #   - for GDAL < 3.11.4 using arrow leads to (rare) random crashes.
+        #   - if columns=[], this is ignored by GDAL when using arrow.
         #       -> reference: https://github.com/OSGeo/gdal/issues/13401
         if not GDAL_GTE_3114 or (columns is not None and len(list(columns)) == 0):
             use_arrow_key = "OGR2OGR_USE_ARROW_API"
@@ -635,7 +634,7 @@ def vector_translate(
                             f"{input_path}#{input_layers[0]}"
                         )
 
-            # If output_srs is not specified and the result has 0 rows, gdal creates the
+            # If output_srs is not specified and the result has 0 rows, GDAL creates the
             # output file without srs.
             # documented in https://github.com/geofileops/geofileops/issues/313
             if output_srs is None:
@@ -653,7 +652,7 @@ def vector_translate(
                         raise ValueError(f"no layers found in {input_path}")
                     else:
                         # If multiple layers and not explicitly specified, it is in the
-                        # sql statement so difficult to determine... so pass
+                        # SQL statement so difficult to determine... so pass
                         set_output_srs = False
 
                 if set_output_srs:
@@ -666,7 +665,7 @@ def vector_translate(
                     if spatialref is not None:
                         output_srs = spatialref.ExportToWkt()
 
-            # If the output is a shapefile and the input geometries are NULL, gdal
+            # If the output is a shapefile and the input geometries are NULL, GDAL
             # creates an attribute column "geometry" in the output file. To be able to
             # detect this case later on, check here if the input file already has an
             # attribute column "geometry".
@@ -686,7 +685,7 @@ def vector_translate(
             datasource_layer = None
 
             # Consolidate all parameters
-            # First take copy of args, because gdal.VectorTranslateOptions adds all
+            # First take copy of args, because `gdal.VectorTranslateOptions` adds all
             # other parameters to the list passed (by ref)!!!
             args_copy = list(args)
             options = gdal.VectorTranslateOptions(
@@ -803,12 +802,11 @@ def _validate_file(
         is sometimes present.
 
     Args:
-        path (PathLike): the file to check.
-        layer (Optional[str]): the output layer name.
-        input_has_geometry_attribute (bool): True if the input file has a geometry
-            attribute column.
-        input_has_geom_attribute (bool): True if the input file has a geom attribute
+        path: The file to check.
+        layer: The output layer name.
+        input_has_geometry_attribute: True if the input file has a geometry attribute
             column.
+        input_has_geom_attribute: True if the input file has a geom attribute column.
 
     Returns:
         Returns True if the file is valid (now), False if it is not valid and could not
@@ -862,7 +860,7 @@ def _validate_file(
         if result_layer is not None and not GDAL_GTE_3101:
             result_layer.GetFeatureCount()
 
-        # If the (first) output row contains NULL as geom/geometry, gdal will
+        # If the (first) output row contains NULL as geom/geometry, GDAL will
         # add an attribute column with the name of the (alias of) the geometry
         # column: so "geometry" or "geom".
         # To fix this, delete the "geom" or "geometry" attribute column if
@@ -898,7 +896,7 @@ def _validate_file(
                 )
 
     except Exception as ex:  # pragma: no cover
-        # In gdal 3.10, invalid gpkg files are still written when an invalid sql
+        # In GDAL 3.10, invalid gpkg files are still written when an invalid SQL
         # is used if a new file is created or an existing one is overwritten.
         logger.warning(
             "Opening output file gave error, so remove it. Probably the input file was "
@@ -916,7 +914,7 @@ def _validate_file(
 
 
 def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> dict:
-    """Prepares the options so they are ready to pass on to gdal.
+    """Prepares the options so they are ready to pass on to GDAL.
 
         - Uppercase the option key
         - Check if the option types are one of the supported ones:
@@ -931,13 +929,13 @@ def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> 
             - convert all values to str
 
     Args:
-        options (dict): options to pass to gdal.
-        split_by_option_type (optional, bool): True to split the options in a
-            seperate dict per option type. Defaults to False.
+        options: Options to pass to GDAL.
+        split_by_option_type: True to split the options in a seperate dict per option
+            type. Defaults to False.
 
     Returns:
-        dict: prepared options. If split_by_option_type: a dict of dicts for each
-            occuring option type.
+        Prepared options. If split_by_option_type: a dict of dicts for each occurring
+            option type.
     """
     # Init prepared options with all existing option types
     option_types = [
@@ -989,8 +987,8 @@ class set_config_options:
     """Context manager to set config options.
 
     Args:
-        config_options (dict): dict with config options to set.
-            `Eg. { "OGR_SQLITE_CACHE", 128 }`
+        config_options: Dict with config options to set.
+            `Eg. { "OGR_SQLITE_CACHE", 128 }`.
     """
 
     def __init__(self, config_options: dict) -> None:

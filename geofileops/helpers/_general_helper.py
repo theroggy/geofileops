@@ -33,15 +33,15 @@ def create_gfo_tmp_dir(
     setting the SQLITE_TMPDIR environment variable.
 
     Args:
-        base_dirname (str): The base name of the temporary directory to create. The
-            following characters are replaced to "_": "/", " ".
-        parent_dir (Path | None, optional): The parent directory to create the
-            temporary directory in. If None, the directory specified in the environment
-            variable `GFO_TMPDIR` is used. If `GFO_TMPDIR` is not set, a "geofileops"
-            subdirectory in :func:`tempfile.gettempdir` is used. Defaults to None.
+        base_dirname: The base name of the temporary directory to create. The following
+            characters are replaced to "_": "/", " ".
+        parent_dir: The parent directory to create the temporary directory in. If None,
+            the directory specified in the environment variable `GFO_TMPDIR` is used. If
+            `GFO_TMPDIR` is not set, a "geofileops" subdirectory in
+            :func:`tempfile.gettempdir` is used. Defaults to None.
 
     Returns:
-        Path: The path to the created temporary directory.
+        The path to the created temporary directory.
     """
     sqlite_tmpdir_orig = os.environ.get("SQLITE_TMPDIR")
     if sqlite_tmpdir_orig is not None and not Path(sqlite_tmpdir_orig).exists():
@@ -92,11 +92,11 @@ def worker_type_to_use(input_layer_featurecount: int) -> str:
 
 
 def warn_if_low_mem(called_from: str | None = None) -> None:
-    """Warning if the low memory thresshold is reached.
+    """Warning if the low memory threshold is reached.
 
-    Returns:
-        called_from (str | None): String added in the warning that gives an indication
-            where the low memory warning was triggered. Defaults to None.
+    Args:
+        called_from: String added in the warning that gives an indication where the low
+            memory warning was triggered. Defaults to None.
     """
     min_memory_available = ConfigOptions.get_low_mem_available_warn_threshold
     virtual_available = psutil.virtual_memory().available

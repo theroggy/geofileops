@@ -16,14 +16,13 @@ class PooledExecutorFactory:
     """Context manager to create a pooled executor.
 
     Args:
-        worker_type (str, optional): type of executor pool to create.
-            "threads" for a ThreadPoolExecutor, "processes" for a ProcessPoolExecutor.
-        max_workers (int, optional): Maximum number of workers.
-            Defaults to None to get automatic determination.
-        initializer (function, optional): Function that does initialisations.
-        mp_context (BaseContext, optional): multiprocessing context if processes are
-            used. If None, "forkserver" will be used on linux to avoid risks on getting
-            deadlocks. Defaults to None.
+        worker_type: Type of executor pool to create. "threads" for a
+            ThreadPoolExecutor, "processes" for a ProcessPoolExecutor.
+        max_workers: Maximum number of workers. Defaults to None to get automatic
+            determination.
+        initializer: Function that does initialisations.
+        mp_context: Multiprocessing context if processes are used. If None, "forkserver"
+            will be used on linux to avoid risks on getting deadlocks. Defaults to None.
 
     """
 
@@ -97,11 +96,11 @@ def initialize_worker(worker_type: str, nice_value: int = 15) -> None:
       the number of threads using the environment variable `GFO_WORKER_OMP_NUM_THREADS`.
 
     Args:
-        worker_type (str): The type of worker to initialize.
-            "threads" for thread pool, "processes" for process pool.
-        nice_value (int, optional): The niceness value to set for the worker. 19 is the
-            maximum niceness (lowest priority), and -20 is the minimum
-            (highest priority). Defaults to 15.
+        worker_type: The type of worker to initialize. "threads" for thread pool,
+            "processes" for process pool.
+        nice_value: The niceness value to set for the worker. 19 is the maximum niceness
+            (lowest priority), and -20 is the minimum (highest priority). Defaults to
+            15.
     """
     worker_type = worker_type.lower()
     if worker_type not in WORKER_TYPES:
@@ -164,7 +163,7 @@ def setprocessnice(nice_value: int) -> None:
           results only to HIGH priority.
 
     Args:
-        nice_value (int): the niceness to be set.
+        nice_value: The niceness to be set.
     """
     if nice_value < -20 or nice_value > 19:
         raise ValueError(

@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in _processing_util.
-"""
+"""Tests for functionalities in _processing_util."""
 
 import re
 

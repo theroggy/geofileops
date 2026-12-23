@@ -1,6 +1,4 @@
-"""
-Tests for operations that are executed using a sql statement on one layer.
-"""
+"""Tests for operations that are executed using a SQL statement on one layer."""
 
 import logging
 import math
@@ -215,7 +213,7 @@ def test_buffer_basic(
     dimensions,
     fid_column,
 ):
-    """Buffer basics are available both in the gpd and sql implementations."""
+    """Buffer basics are available both in the gpd and SQL implementations."""
     if (
         not GDAL_GTE_39
         and dimensions == "XYZ"
@@ -316,7 +314,7 @@ def test_buffer_basic(
 def test_buffer_columns_fid(
     tmp_path, suffix, geoops_module, testfile, columns, exp_columns
 ):
-    """Buffer basics are available both in the gpd and sql implementations."""
+    """Buffer basics are available both in the gpd and SQL implementations."""
     # Prepare test data
     input_path = test_helper.get_testfile(testfile, suffix=suffix)
 
@@ -506,7 +504,7 @@ def test_buffer_negative(
     dimensions,  # noqa: ARG001
     fid_column,
 ):
-    """Buffer basics are available both in the gpd and sql implementations."""
+    """Buffer basics are available both in the gpd and SQL implementations."""
     input_path = test_helper.get_testfile(
         testfile, suffix=suffix, fid_column=fid_column
     )
@@ -582,7 +580,7 @@ def test_buffer_negative(
 
 @pytest.mark.parametrize("geoops_module", GEOOPS_MODULES)
 def test_buffer_negative_explode(tmp_path, geoops_module):
-    """Buffer basics are available both in the gpd and sql implementations."""
+    """Buffer basics are available both in the gpd and SQL implementations."""
     suffix = ".gpkg"
     input_path = test_helper.get_testfile("polygon-parcel")
 
@@ -643,7 +641,7 @@ def test_buffer_negative_explode(tmp_path, geoops_module):
 def test_buffer_negative_where_explode(
     tmp_path, suffix, geoops_module, keep_empty_geoms, where_post, explodecollections
 ):
-    """Buffer basics are available both in the gpd and sql implementations."""
+    """Buffer basics are available both in the gpd and SQL implementations."""
     # Prepare test data/environment
     input_path = test_helper.get_testfile("polygon-parcel", suffix=suffix)
     set_geoops_module(geoops_module)
@@ -698,7 +696,7 @@ def test_buffer_preserve_fid_gpkg(tmp_path, geoops_module):
     """
     Buffer test to check if fid is properly preserved.
 
-    Only relevant for e.g. Geopackage as it saves the fid as a value. For e.g.
+    Only relevant for e.g. GeoPackage as it saves the fid as a value. For e.g.
     shapefiles the fid is not retained, but always a sequence from 0 in the file.
     """
     # Prepare test data: remove 2 fid's from file to check if the fid's are preserved
@@ -1106,7 +1104,7 @@ def test_makevalid_gridsize_extra(
 @pytest.mark.parametrize("geoops_module", GEOOPS_MODULES)
 def test_makevalid_gridsize_topoerror(tmp_path, geoops_module):
     """Test a specific valid polygon that gives a topologyerror when gridsize is set."""
-    # The only currently known test case only works with geos 3.12. sql implementation
+    # The only currently known test case only works with geos 3.12. SQL implementation
     # doesn't handle this case properly.
     if (
         shapely.geos_version != (3, 12, 0)

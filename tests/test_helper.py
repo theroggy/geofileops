@@ -128,14 +128,14 @@ def get_testfile(
     """Get a testfile, possibly converting it to another CRS, filetype, etc.
 
     Args:
-        testfile: Name of the testfile (without extension)
+        testfile: Name of the testfile (without extension).
         dst_dir: Destination directory where the prepared testfile should be stored.
             If None, the path to the readonly cached version of the file is returned.
-        suffix: Suffix of the prepared testfile (e.g. .gpkg, .shp, .csv, etc)
+        suffix: Suffix of the prepared testfile (e.g. .gpkg, .shp, .csv, etc).
         epsg: EPSG code of the prepared testfile. If None, the crs is set to None.
-        empty: If True, prepare an empty testfile (no features)
+        empty: If True, prepare an empty testfile (no features).
         dimensions: If not None, prepare the testfile with the given dimensions
-            (e.g. 'XYZ')
+            (e.g. 'XYZ').
         explodecollections: If True, explode geometry collections in the prepared
             testfile.
         read_only: If True, set the prepared testfile to read-only. If False,

@@ -73,12 +73,11 @@ def create_file_atomic_wait(
     Returns once the file is created.
 
     Args:
-        path (PathLike): path of the file to create.
-        time_between_attempts (float, optional): time to wait between attempts.
-            Defaults to 1.
-        timeout (float, optional): maximum time in seconds to wait to create the file.
-            Once the timeout has been reached, a RunTimeError is raised. If 0, there is
-            no timeout. Defaults to 0.
+        path: Path of the file to create.
+        time_between_attempts: Time to wait between attempts. Defaults to 1.
+        timeout: Maximum time in seconds to wait to create the file. Once the timeout
+            has been reached, a RunTimeError is raised. If 0, there is no timeout.
+            Defaults to 0.
     """
     start_time = datetime.now()
     while True:
@@ -106,19 +105,18 @@ def create_tempdir(base_dirname: str, parent_dir: Path | None = None) -> Path:
         - base_dirname="foo/bar" -> /tmp/foo/bar_000001
 
     Args:
-        base_dirname (str): The name the tempdir will start with. The name will be
-            suffixed with a number to make the directory name unique. If a "/" is part
-            of the base_dirname a subdirectory will be created: e.g. "foo/bar".
-        parent_dir (Path, optional): The directory to create the tempdir in. If None,
-            the directory returned by :func:`tempfile.gettempdir` is used.
-            Defaults to None.
+        base_dirname: The name the tempdir will start with. The name will be suffixed
+            with a number to make the directory name unique. If a "/" is part of the
+            base_dirname a subdirectory will be created: e.g. "foo/bar".
+        parent_dir: The directory to create the tempdir in. If None, the directory
+            returned by :func:`tempfile.gettempdir` is used. Defaults to None.
 
     Raises:
-        RuntimeError: if it wasn't possible to create the temp dir because there
+        RuntimeError: If it wasn't possible to create the temp dir because there
             wasn't found a unique directory name.
 
     Returns:
-        Path: the path to the temp dir created.
+        The path to the temp dir created.
     """
     if parent_dir is None:
         parent_dir = Path(tempfile.gettempdir())
@@ -147,15 +145,14 @@ def enable_directory_compression(
     ``zstd`` algorithms; ``True`` selects ``zstd`` and ``False`` disables compression.
 
     Args:
-        path (Path): The directory to configure for compression.
-        compression (bool | str | None): Whether to enable or disable compression, a
-            Btrfs algorithm, or None to leave the directory unchanged. Defaults to
-            True.
+        path: The directory to configure for compression.
+        compression: Whether to enable or disable compression, a Btrfs algorithm, or
+            None to leave the directory unchanged. Defaults to True.
 
     Raises:
-        ValueError: if a string algorithm is used on Windows or an unsupported
+        ValueError: If a string algorithm is used on Windows or an unsupported
             algorithm is specified.
-        OSError or subprocess.CalledProcessError: if Windows compression setup fails.
+        OSError or subprocess.CalledProcessError: If Windows compression setup fails.
     """
     if compression is None:
         return True
@@ -225,23 +222,20 @@ def get_tempfile_locked(
     This way you can treat it immediately as being locked.
 
     Args:
-        base_filename (str): The base filename to use. A numeric suffix will be
-            appended to make the filename unique.
-        suffix (str, optional): The suffix/extension of the tempfile.
-            Defaults to '.tmp'.
-        dirname (str, optional): Name of the subdir to put the tempfile in.
-            Defaults to None, then the tempfile created is put directly in the
-            root of the tempdir.
-        tempdir (Path, optional): Root temp dir to create the file in. If no
-            tempdir is specified, the default temp dir will be used.
-            Defaults to None.
+        base_filename: The base filename to use. A numeric suffix will be appended to
+            make the filename unique.
+        suffix: The suffix/extension of the tempfile. Defaults to '.tmp'.
+        dirname: Name of the subdir to put the tempfile in. Defaults to None, then the
+            tempfile created is put directly in the root of the tempdir.
+        tempdir: Root temp dir to create the file in. If no tempdir is specified, the
+            default temp dir will be used. Defaults to None.
 
     Raises:
-        Exception: if it wasn't possible to create the temp dir because there
+        Exception: If it wasn't possible to create the temp dir because there
             wasn't found a unique file name.
 
     Returns:
-        Tuple[Path, Path]: First path is the temp file, second one is the lock file.
+        First path is the temp file, second one is the lock file.
     """
     # If no dir specified, use default temp dir
     if tempdir is None:
@@ -294,16 +288,15 @@ def output_exists(path: Path, remove_if_exists: bool) -> bool:
     If remove_if_exists is True, the file is removed and False is returned.
 
     Args:
-        path (Path): Output file path to check.
-        remove_if_exists (bool): If True, remove the output file if it exists.
+        path: Output file path to check.
+        remove_if_exists: If True, remove the output file if it exists.
 
     Raises:
-        ValueError: raised when the output directory does not exist.
+        ValueError: Raised when the output directory does not exist.
 
     Returns:
-        bool: True if the output file exists.
-              False if the file didn't exist or if it was removed
-              because `remove_if_exists` is True.
+        True if the output file exists. False if the file didn't exist or if it was
+              removed because `remove_if_exists` is True.
     """
     if not path.parent.exists():
         raise ValueError(f"Output directory does not exist: {path.parent}")

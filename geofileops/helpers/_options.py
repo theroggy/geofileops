@@ -62,7 +62,7 @@ class ConfigOptions:
 
         It is only applied if several conditions are met:
 
-            - only used for Geopackage files
+            - only used for GeoPackage files
             - only `write_mode="append"`
             - only if `explodecollections=False`
             - only if `reprojection=False`
@@ -78,8 +78,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            enable (bool | None): If True, this option is enabled. If None, the option
-                is unset (so the default behavior is used).
+            enable: If True, this option is enabled. If None, the option is unset (so
+                the default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -110,10 +110,10 @@ class ConfigOptions:
 
     @classproperty
     def get_copy_layer_sqlite_direct(cls) -> bool:
-        """Should copy_layer use sqlite directly when possible.
+        """Should copy_layer use SQLite directly when possible.
 
         Returns:
-            bool: True to use sqlite directly to copy layers. Defaults to True.
+            True to use SQLite directly to copy layers. Defaults to True.
         """
         return _get_bool("GFO_COPY_LAYER_SQLITE_DIRECT", default=True)
 
@@ -142,8 +142,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            engine (Literal["pyogrio-arrow", "pyogrio", "fiona"] | None): The IO engine
-                to use. If None, the option is unset (so the default behavior is used).
+            engine: The IO engine to use. If None, the option is unset (so the default
+                behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -177,7 +177,7 @@ class ConfigOptions:
         """The IO engine to use.
 
         Returns:
-            str: the IO engine to use. Possible values (lowercase):
+            The IO engine to use. Possible values (lowercase):
 
                 - "pyogrio-arrow" (default if not set): use the pyogrio library via the
                   arrow batch interface.
@@ -222,9 +222,9 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            min_bytes_available (int | None): The minimum amount of memory (in bytes)
-                that should be available before giving warnings. If None, the option
-                is unset (so the default behavior is used).
+            min_bytes_available: The minimum amount of memory (in bytes) that should be
+                available before giving warnings. If None, the option is unset (so the
+                default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -258,8 +258,8 @@ class ConfigOptions:
         """Get the threshold to start warning for low available memory.
 
         Returns:
-            float | None: The minimum amount of memory (in bytes) that should be
-                available before giving warnings. Defaults to None.
+            The minimum amount of memory (in bytes) that should be available before
+                giving warnings. Defaults to None.
         """
         fraction_str = os.environ.get("GFO_LOW_MEM_AVAILABLE_WARN_THRESHOLD")
         if fraction_str is None:
@@ -292,8 +292,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            nb_parallel (int | None): The preferred number of workers. If None, the
-                option is unset (so the default behavior will be used).
+            nb_parallel: The preferred number of workers. If None, the option is unset
+                (so the default behavior will be used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -329,13 +329,13 @@ class ConfigOptions:
         """Get the preferred number of workers to use for processing.
 
         Args:
-            nb_parallel_overrule (int | None): If not None, the value specified
-                overrules the configuration option.
-            nb_cpu_cores (int | None): The number of CPU cores available. If None, this
-                is determined automatically.
+            nb_parallel_overrule: If not None, the value specified overrules the
+                configuration option.
+            nb_cpu_cores: The number of CPU cores available. If None, this is determined
+                automatically.
 
         Returns:
-            int: The preferred number of workers to use for processing.
+            The preferred number of workers to use for processing.
         """
         if nb_parallel_overrule is not None:
             nb_parallel = nb_parallel_overrule
@@ -381,8 +381,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            action (Literal["raise", "warn"] | None): The action to take on data error.
-                If None, the option is unset (so the default behavior is used).
+            action: The action to take on data error. If None, the option is unset (so
+                the default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -416,7 +416,7 @@ class ConfigOptions:
         """The preferred action when a data error occurs.
 
         Returns:
-            str: the preferred action when a data error occurs. Possible values
+            The preferred action when a data error occurs. Possible values
                 (lowercase):
 
                 - "raise" (default if not set): raise an exception.
@@ -454,9 +454,9 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            enable (bool | None): If True, temporary files will be removed after
-                operations. If False, temporary files will be kept. If None, the option
-                is unset (so the default behavior is used).
+            enable: If True, temporary files will be removed after operations. If False,
+                temporary files will be kept. If None, the option is unset (so the
+                default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -490,7 +490,7 @@ class ConfigOptions:
         """Should temporary files be removed or not.
 
         Returns:
-            bool: True to remove temp files. Defaults to True.
+            True to remove temp files. Defaults to True.
         """
         return _get_bool("GFO_REMOVE_TEMP_FILES", default=True)
 
@@ -556,8 +556,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            tolerance (float | None): The sliver tolerance value. If None, the option is
-                unset (so the default behavior is used).
+            tolerance: The sliver tolerance value. If None, the option is unset (so the
+                default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -590,20 +590,18 @@ class ConfigOptions:
         """Tolerance to use to filter out slivers from overlay operations.
 
         Args:
-            crs (CRS): The CRS of the geometries being processed. Used to determine
-                the sliver tolerance. For projected CRSes, the tolerance is in the units
-                of the CRS (e.g. meters). For geographic CRSes, the tolerance is in
-                degrees.
+            crs: The CRS of the geometries being processed. Used to determine the sliver
+                tolerance. For projected CRSes, the tolerance is in the units of the CRS
+                (e.g. meters). For geographic CRSes, the tolerance is in degrees.
 
         Returns:
-            float: the sliver tolerance to be used. If 0.0, no sliver filtering should
-                be done. If negative, only slivers with tolerance abs(value) should be
-                retained in the output instead of filtering them out.
-                If not set, the default depends on the ``crs``. If ``crs`` is a
-                projected CRS, the default tolerance is 0.001 meters. If it is a
-                geographic CRS, the default tolerance is 1etolerance 1e-7 degrees.
-                If ``crs`` is None or invalid, the default tolerance is 0.0, so no
-                sliver filtering is done.
+            The sliver tolerance to be used. If 0.0, no sliver filtering should be done.
+                If negative, only slivers with tolerance abs(value) should be retained
+                in the output instead of filtering them out. If not set, the default
+                depends on the ``crs``. If ``crs`` is a projected CRS, the default
+                tolerance is 0.001 meters. If it is a geographic CRS, the default
+                tolerance is 1etolerance 1e-7 degrees. If ``crs`` is None or invalid,
+                the default tolerance is 0.0, so no sliver filtering is done.
         """
         try:
             tol_str = os.environ.get("GFO_SLIVER_TOLERANCE", None)
@@ -647,8 +645,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            fraction (int | None): The fraction of features to check for subdivision.
-                If None, the option is unset (so the default behavior is used).
+            fraction: The fraction of features to check for subdivision. If None, the
+                option is unset (so the default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -682,7 +680,7 @@ class ConfigOptions:
         """For a file being checked in parallel, the fraction of features to check.
 
         Returns:
-            int: The fraction of features to check for subdivision. Defaults to 5.
+            The fraction of features to check for subdivision. Defaults to 5.
         """
         fraction_str = os.environ.get(
             "GFO_SUBDIVIDE_CHECK_PARALLEL_FRACTION", default="5"
@@ -717,9 +715,9 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            rows (int | None): The minimum number of rows a file must have to check for
-                subdivision in parallel. If None, the option is unset (so the default
-                behavior is used).
+            rows: The minimum number of rows a file must have to check for subdivision
+                in parallel. If None, the option is unset (so the default behavior is
+                used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -753,7 +751,7 @@ class ConfigOptions:
         """If a file has more rows, check if subdivide is needed in parallel.
 
         Returns:
-            int: The minimum number of rows a file must have to check for subdivision in
+            The minimum number of rows a file must have to check for subdivision in
                 parallel. Defaults to 500000.
         """
         rows_str = os.environ.get("GFO_SUBDIVIDE_CHECK_PARALLEL_ROWS", default="500000")
@@ -770,7 +768,7 @@ class ConfigOptions:
 
     @staticmethod
     def set_tmp_dir_compress(compress: bool | str | None) -> _RestoreOriginalHandler:
-        """Set compression for newly created files in the temporary directory.
+        """Set compression for files created in the geofileops temporary directory.
 
         If unset or set to an empty string, the filesystem's compression setting is
         left unchanged. Boolean True enables compression and False disables it.
@@ -779,12 +777,18 @@ class ConfigOptions:
         ``zstd``. On Windows, algorithm strings are not supported and True enables
         default NTFS compression.
 
+        When benchmarked on windows, enabling NTFS compression reduced the size of
+        temporary files by approximately 50%. For I/O bound operations like ``buffer``,
+        processing time increased by up to 70%. For CPU-bound operations like
+        ``intersection`` or ``dissolve`` the increase in processing time was less than
+        5%.
+
         The value can also be set directly through the ``GFO_TMPDIR_COMPRESS``
         environment variable. If unset, compression is not changed.
 
         Args:
-            compress (bool | str | None): Whether to enable or disable compression, a
-                Btrfs algorithm on Linux, or None to unset the option.
+            compress: Whether to enable or disable compression, a Btrfs algorithm on
+                Linux, or None to unset the option.
         """
         key = "GFO_TMPDIR_COMPRESS"
         original_value = os.environ.get(key)
@@ -802,11 +806,11 @@ class ConfigOptions:
         """Get the compression setting for the temporary directory.
 
         Returns:
-            bool | str | None: None if unset or empty, False to disable, True for
-                platform-default compression, or a Btrfs algorithm on Linux.
+            None if unset or empty, False to disable, True for platform-default
+                compression, or a Btrfs algorithm on Linux.
 
         Raises:
-            ValueError: if the configured value is not a supported boolean or Linux
+            ValueError: If the configured value is not a supported boolean or Linux
                 Btrfs algorithm.
         """
         key = "GFO_TMPDIR_COMPRESS"
@@ -854,8 +858,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            path (PathLike | str | None): The temporary directory path. If None, the
-                option is unset (so the default behavior is used).
+            path: The temporary directory path. If None, the option is unset (so the
+                default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -891,7 +895,7 @@ class ConfigOptions:
         """The directory to use for temporary files created during processing.
 
         Returns:
-            Path: The directory to use for temporary files. Defaults to a "geofileops"
+            The directory to use for temporary files. Defaults to a "geofileops"
                 subdirectory in the system temp directory.
         """
         compression = cls.get_tmp_dir_compress
@@ -942,9 +946,8 @@ class ConfigOptions:
         .. versionadded:: 0.11.0
 
         Args:
-            worker_type (Literal["processes", "threads", "auto"] | None): The type of
-                worker to use. If None, the option is unset (so the default behavior is
-                used).
+            worker_type: The type of worker to use. If None, the option is unset (so the
+                default behavior is used).
 
         Examples:
             If you want to change the default value of the option in general, you can
@@ -978,7 +981,7 @@ class ConfigOptions:
         """The type of workers to use for parallel processing.
 
         Returns:
-            str: the type of workers to use. Possible values (lowercase):
+            The type of workers to use. Possible values (lowercase):
 
                 - "threads": use threads when processing in parallel.
                 - "processes": use processes when processing in parallel.
@@ -1004,15 +1007,15 @@ def _get_bool(key: str, default: bool) -> bool:
        - False: "0", "NO", "FALSE"
 
     Args:
-        key (str): the environement variable to read.
-        default (bool): the value to return if the environement variable does not exist
-            or if it is "".
+        key: The environment variable to read.
+        default: The value to return if the environment variable does not exist or if
+            it is "".
 
     Raises:
-        ValueError: if an invalid value is present in the environment variable.
+        ValueError: If an invalid value is present in the environment variable.
 
     Returns:
-        bool: True or False.
+        True or False.
     """
     value = os.environ.get(key, default="")
     value_cleaned = value.strip().lower()

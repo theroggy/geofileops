@@ -23,12 +23,11 @@ def get_geometrytypes(
     """Determine the geometry types in the GeoDataFrame.
 
     Args:
-        geoseries (gpd.GeoSeries): input geoseries.
-        ignore_empty_geometries (bool, optional): True to ignore empty geometries.
-            Defaults to True.
+        geoseries: Input geoseries.
+        ignore_empty_geometries: True to ignore empty geometries. Defaults to True.
 
     Returns:
-        List[GeometryType]: [description]
+        The geometry types in the geoseries.
     """
     if ignore_empty_geometries is True:
         input_geoseries = geoseries[~geoseries.is_empty]
@@ -60,13 +59,12 @@ def harmonize_geometrytypes(
     If they cannot be harmonized, the original series is returned...
 
     Args:
-        geoseries (gpd.GeoSeries): The geoseries to harmonize.
-        force_multitype (bool, optional): True to force all geometries to the
-            corresponding multitype. Defaults to False.
+        geoseries: The geoseries to harmonize.
+        force_multitype: True to force all geometries to the corresponding multitype.
+            Defaults to False.
 
     Returns:
-        gpd.GeoSeries: the harmonized geoseries if possible, otherwise the
-            original one.
+        The harmonized geoseries if possible, otherwise the original one.
     """
     # Get unique list of geometrytypes in gdf
     geometrytypes = get_geometrytypes(geoseries)
@@ -177,12 +175,11 @@ def set_precision(
     occur if input geometries are not.
 
     Args:
-        geometry: Geometry or array_like
-        grid_size (float): Precision grid size. If 0, will use double precision (will
-            not modify geometry if precision grid size was not previously set). If this
-            value is more precise than input geometry, the input geometry will not be
-            modified.
-        mode (str, optional): This parameter determines how to handle invalid output
+        geometry: Geometry or array_like.
+        grid_size: Precision grid size. If 0, will use double precision (will not modify
+            geometry if precision grid size was not previously set). If this value is
+            more precise than input geometry, the input geometry will not be modified.
+        mode: This parameter determines how to handle invalid output
             geometries. There are three modes:
 
             1. 'valid_output' (default):  The output is always valid. Collapsed
@@ -194,13 +191,12 @@ def set_precision(
             3. 'keep_collapsed': Like the default mode, except that collapsed linear
                 geometry elements are preserved. Collapsed polygonal input elements are
                 removed. Duplicate vertices are removed.
-        raise_on_topoerror (bool, optional): If False, instead of raising an error on a
-            topology error, retries after applying make_valid and returns the input if
-            it still fails. Defaults to True.
+        raise_on_topoerror: If False, instead of raising an error on a topology error,
+            retries after applying make_valid and returns the input if it still fails.
+            Defaults to True.
 
     Returns:
-        geometry or array_like: The input with the precision applied. Returns None if
-            geometry is None.
+        The input with the precision applied. Returns None if geometry is None.
     """
     if raise_on_topoerror:
         return shapely.set_precision(geometry, grid_size=grid_size, mode=mode)
@@ -274,16 +270,15 @@ def subdivide(
 ) -> shapely.geometry.base.BaseGeometry | None:
     """Subdivide a geometry into smaller parts.
 
-    Does the subdivide in python, because all spatialite options didn't seem to work.
+    Does the subdivide in python, because all SpatiaLite options didn't seem to work.
     Check out commits in https://github.com/geofileops/geofileops/pull/433
 
     Args:
-        geom (geometry): the geometry to subdivide
-        num_coords_max (int): the maximum number of coordinates per geometry
+        geom: The geometry to subdivide.
+        num_coords_max: The maximum number of coordinates per geometry.
 
     Returns:
-        geometry: the subdivided geometry as a GeometryCollection or None if the input
-            was None.
+        The subdivided geometry as a GeometryCollection or None if the input was None.
     """
     if geom is None or geom.is_empty:
         return geom
@@ -323,8 +318,8 @@ def subdivide(
         return result[0]
 
     # Explode because
-    #   - they will be exploded anyway by spatialite.ST_Collect
-    #   - spatialite.ST_AsBinary and/or spatialite.ST_GeomFromWkb don't seem
+    #   - they will be exploded anyway by `spatialite.ST_Collect`
+    #   - `spatialite.ST_AsBinary` and/or `spatialite.ST_GeomFromWkb` don't seem
     #     to handle nested collections well.
     return cast("BaseGeometry", shapely.geometrycollections(result))
 
@@ -335,11 +330,11 @@ def subdivide_vectorized(
     """Subdivide the input geometries into smaller parts.
 
     Args:
-        geom (arraylike): the geometries to subdivide
-        num_coords_max (int): maximum number of coordinates per geometry
+        geom: The geometries to subdivide.
+        num_coords_max: Maximum number of coordinates per geometry.
 
     Returns:
-        arraylike: the subdivided geometries as GeometryCollections
+        The subdivided geometries as GeometryCollections.
     """
     if geom is None:
         return None

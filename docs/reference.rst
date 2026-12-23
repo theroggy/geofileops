@@ -1,11 +1,11 @@
 .. currentmodule:: geofileops
 
 =============
-API Reference
+API reference
 =============
 
-The API Reference provides an overview of all public objects, functions and 
-methods implemented in GeofileOps.
+The API reference provides an overview of all public objects, functions and
+methods implemented in Geofileops.
 
 .. _reference-geometry-tools:
 
@@ -116,10 +116,10 @@ Classes
 
 .. _reference-runtime-options:
 
-Runtime Options
+Runtime options
 ---------------
 
-Geofileps has several runtime options that can be used to tune its behavior. These can
+Geofileops has several runtime options that can be used to tune its behaviour. These can
 be set using the helper functions below. The runtime options are saved to and read from
 environment variables, so setting the environment variables directly is also possible.
 

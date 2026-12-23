@@ -97,11 +97,10 @@ def dissolve(  # noqa: D417
     For the other arguments, check out the corresponding function in geoops.py.
 
     Args:
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-            Defaults to None.
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory. Defaults to None.
     """
     # Init and validate input parameters
     # ----------------------------------
@@ -413,7 +412,7 @@ def dissolve(  # noqa: D417
             # If there is a result...
             if output_tmp_path.exists():
                 # If aggregation columns are specified, copy them to the temp output
-                # geopackage for easy joining later
+                # GeoPackage for easy joining later
                 if agg_columns is not None:
                     _copy_aggregation_attributes(
                         input_path=input_path,
@@ -651,7 +650,7 @@ def dissolve(  # noqa: D417
                     # where_post has been applied already so set to None.
                     where_post = None
 
-                # Execute the prepared sql statement
+                # Execute the prepared SQL statement
                 output_geometrytype = (
                     input_layer.geometrytype.to_singletype
                     if explodecollections

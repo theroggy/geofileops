@@ -54,6 +54,9 @@ extensions = [
 
 autosummary_generate = True
 autodoc_member_order = "bysource"
+# Render type annotations in the parameter/return descriptions instead of the
+# signature; docstring types were removed so annotations are the single source.
+autodoc_typehints = "description"
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]

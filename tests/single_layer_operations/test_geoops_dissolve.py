@@ -801,7 +801,7 @@ def test_dissolve_polygons_tiles_empty(tmp_path, suffix, nb_parallel):
     if suffix == ".shp":
         # Shapefile always has an FID field
         # but only if there is no other column???
-        # TODO: think about whether this should also be the case for geopackage???
+        # TODO: think about whether this should also be the case for GeoPackage???
         assert len(output_layerinfo.columns) == 1
     else:
         assert len(output_layerinfo.columns) == 1
@@ -928,7 +928,7 @@ def test_dissolve_polygons_aggcolumns_columns(tmp_path, suffix):
 def test_dissolve_polygons_aggcolumns_json(tmp_path, agg_columns):
     """Test dissolce polygons with agg_columns to json.
 
-    Remark: only geopackage is used as output format for this test as the length of
+    Remark: only GeoPackage is used as output format for this test as the length of
     string columns in shapefiles is very limited, so the json test would fail.
     """
     # Prepare test data

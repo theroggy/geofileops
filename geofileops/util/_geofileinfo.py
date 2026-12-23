@@ -86,14 +86,14 @@ class GeofileType(enum.Enum):
         """Expand options in the GeofileType() constructor.
 
         Args:
-            value (Union[str, int, Driver, Path]):
+            value:
                 * case insensitive lookup based on suffix
                 * case insensitive lookup based on path
                 * case insensitive lookup based on driver name
                 * GeofileType: create the same GeometryType as the one passed in
 
         Returns:
-            [GeofileType]: The corresponding GeometryType.
+            The corresponding GeometryType.
         """
 
         def get_geofiletype_for_suffix(suffix: str) -> GeofileType:
@@ -108,7 +108,7 @@ class GeofileType(enum.Enum):
                 driver = geofiletype_info.ogrdriver
                 if driver is not None and driver == ogrdriver:
                     return GeofileType[geofiletype]
-            raise ValueError(f"Unknown ogr driver {ogrdriver}")
+            raise ValueError(f"Unknown OGR driver {ogrdriver}")
 
         if value is None:
             return None
@@ -120,7 +120,7 @@ class GeofileType(enum.Enum):
                 # If it start with a point, it is a suffix
                 return get_geofiletype_for_suffix(value)
             else:
-                # it's probably an ogr driver
+                # it's probably an OGR driver
                 return get_geofiletype_for_ogrdriver(value)
         elif isinstance(value, GeofileType):
             # If a GeofileType is passed in, return same GeofileType.
@@ -136,12 +136,12 @@ class GeofileType(enum.Enum):
 
     @property
     def is_spatialite_based(self) -> bool:
-        """Returns True if this GeofileType is based on spatialite."""
+        """Returns True if this GeofileType is based on SpatiaLite."""
         return geofiletypes[self.name].is_spatialite_based
 
     @property
     def ogrdriver(self) -> str:
-        """Returns the ogr driver for this GeofileType."""
+        """Returns the OGR driver for this GeofileType."""
         return geofiletypes[self.name].ogrdriver
 
     @property
@@ -163,14 +163,14 @@ class GeofileInfo:
     """A data object containing meta-information about a geofile.
 
     Attributes:
-        driver (str): the relevant gdal driver for the file.
+        driver: The relevant GDAL driver for the file.
     """
 
     def __init__(self, path: Union[str, "os.PathLike[Any]"]) -> None:
         """Constructor of Layerinfo.
 
         Args:
-            path (Path): the path to the file.
+            path: The path to the file.
         """
         self.path = path
         self.driver = get_driver(path=path)
@@ -191,7 +191,7 @@ class GeofileInfo:
 
     @property
     def is_spatialite_based(self) -> bool:
-        """Returns True if file driver is based on spatialite."""
+        """Returns True if file driver is based on SpatiaLite."""
         if self.geofiletype_info is not None:
             return self.geofiletype_info.is_spatialite_based
         else:
@@ -226,20 +226,20 @@ class GeofileInfo:
 
 
 def get_driver(path: Union[str, "os.PathLike[Any]"]) -> str:
-    """Get the gdal driver name for the file specified.
+    """Get the GDAL driver name for the file specified.
 
     Args:
-        path (PathLike): The file path. |GDAL_vsi| paths are also supported.
+        path: The file path. |GDAL_vsi| paths are also supported.
 
     Returns:
-        str: The OGR driver name.
+        The OGR driver name.
 
     .. |GDAL_vsi| raw:: html
 
         <a href="https://gdal.org/en/stable/user/virtual_file_systems.html" target="_blank">GDAL vsi</a>
 
     """  # noqa: E501
-    # gdal.OpenEx is relatively slow on windows, so for straightforward cases, avoid it.
+    # `gdal.OpenEx` is relatively slow on Windows, so avoid it for simple cases.
     suffix = GeoPath(path).suffix_full.lower()
     if suffix in (".gpkg", ".gpkg.zip"):
         return "GPKG"
@@ -321,9 +321,9 @@ def get_geofileinfo(path: Union[str, "os.PathLike[Any]"]) -> GeofileInfo:
     the future.
 
     Args:
-        path (Union[str, PathLike): the path to the file.
+        path: The path to the file.
 
     Returns:
-        GeofileInfo: _description_
+        The information about the geofile.
     """
     return GeofileInfo(path=path)

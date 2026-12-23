@@ -1,3 +1,5 @@
+"""Tests on dissolve_within_distance."""
+
 import shutil
 
 import pytest

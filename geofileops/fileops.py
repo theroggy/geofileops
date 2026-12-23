@@ -117,17 +117,15 @@ def listlayers(
     """Get the list of layers in a geofile.
 
     Args:
-        path (PathLike): path to the file to get info about. |GDAL_vsi| paths are also
-            supported.
-        only_spatial_layers (bool, optional): True to only list spatial layers.
-            False to list all tables.
+        path: Path to the file to get info about. |GDAL_vsi| paths are also supported.
+        only_spatial_layers: True to only list spatial layers. False to list all tables.
 
     Raises:
-        FileNotFoundError: if the file is not found.
-        Exception: an error occured opening or reading the file.
+        FileNotFoundError: If the file is not found.
+        Exception: An error occurred opening or reading the file.
 
     Returns:
-        List[str]: the list of layers
+        The list of layers.
 
     .. |GDAL_vsi| raw:: html
 
@@ -163,11 +161,11 @@ def _listlayers(datasource: gdal.Dataset, only_spatial_layers: bool) -> list[str
     responsibility of the calling function!
 
     Args:
-        datasource (gdal.Dataset): the gdal DataSet to get the layers from.
-        only_spatial_layers (bool): True to only list spatial layers.
+        datasource: The GDAL DataSet to get the layers from.
+        only_spatial_layers: True to only list spatial layers.
 
     Returns:
-        list[str]: the layers found.
+        The layers found.
     """
     nb_layers = datasource.GetLayerCount()
     layers = []
@@ -183,9 +181,9 @@ class ColumnInfo:
     """A data object containing meta-information about a column.
 
     Attributes:
-        name (str): the name of the column.
-        gdal_type (str): the type of the column according to gdal.
-        width (int): the width of the column, if specified.
+        name: The name of the column.
+        gdal_type: The type of the column according to GDAL.
+        width: The width of the column, if specified.
     """
 
     def __init__(
@@ -198,10 +196,10 @@ class ColumnInfo:
         """Constructor of ColumnInfo.
 
         Args:
-            name (str): the column name.
-            gdal_type (str): the gdal type of the column.
-            width (Optional[int]): the width of the column, if applicable.
-            precision (Optional[int]): the precision of the column, if applicable.
+            name: The column name.
+            gdal_type: The GDAL type of the column.
+            width: The width of the column, if applicable.
+            precision: The precision of the column, if applicable.
         """
         self.name = name
         self.gdal_type = gdal_type
@@ -217,23 +215,20 @@ class LayerInfo:
     """A data object containing meta-information about a layer.
 
     Attributes:
-        name (str): the name of the layer.
-        featurecount (int): the number of features (rows) in the layer.
-        total_bounds (Tuple[float, float, float, float]): the bounding box of
-            the layer: (minx, miny, maxx, maxy).
-        geometrycolumn (str): name of the column that contains the
-            primary geometry.
-        geometrytypename (str): the geometry type name of the geometrycolumn.
-            The type name returned is one of the following: POINT, MULTIPOINT,
-            LINESTRING, MULTILINESTRING, POLYGON, MULTIPOLYGON, COLLECTION.
-        geometrytype (GeometryType): the geometry type of the geometrycolumn.
-        columns (dict): the columns (other than the geometry column) that
-            are available on the layer with their properties as a dict.
-        fid_column (str): column name of the FID column. Is "" for file types that don't
+        name: The name of the layer.
+        featurecount: The number of features (rows) in the layer.
+        total_bounds: The bounding box of the layer: (minx, miny, maxx, maxy).
+        geometrycolumn: Name of the column that contains the primary geometry.
+        geometrytypename: The geometry type name of the geometrycolumn. The type name
+            returned is one of the following: POINT, MULTIPOINT, LINESTRING,
+            MULTILINESTRING, POLYGON, MULTIPOLYGON, COLLECTION.
+        geometrytype: The geometry type of the geometrycolumn.
+        columns: The columns (other than the geometry column) that are available on the
+            layer with their properties as a dict.
+        fid_column: Column name of the FID column. Is "" for file types that don't
             explicitly store an FID, like shapefile.
-        crs (pyproj.CRS): the spatial reference of the layer.
-        errors (List[str]): list of errors in the layer, eg. invalid column
-            names,...
+        crs: The spatial reference of the layer.
+        errors: List of errors in the layer, eg. invalid column names,...
     """
 
     def __init__(
@@ -252,15 +247,15 @@ class LayerInfo:
         """Constructor of Layerinfo.
 
         Args:
-            name (str): name of the layer.
-            featurecount (int): number of features in the layer.
-            total_bounds (Tuple[float, float, float, float]): the bounds of the layer.
-            geometrycolumn (str): the name of the geometry column.
-            geometrytypename (str): the name of the geometry column type.
-            columns (Dict[str, ColumnInfo]): the attribute columns of the layer.
-            fid_column (str): the name of the fid column.
-            crs (Optional[pyproj.CRS]): the crs of the layer.
-            errors (List[str]): errors encountered reading the layer info.
+            name: Name of the layer.
+            featurecount: Number of features in the layer.
+            total_bounds: The bounds of the layer.
+            geometrycolumn: The name of the geometry column.
+            geometrytypename: The name of the geometry column type.
+            columns: The attribute columns of the layer.
+            fid_column: The name of the fid column.
+            crs: The crs of the layer.
+            errors: Errors encountered reading the layer info.
         """
         self.name = name
         self.featurecount = featurecount
@@ -294,13 +289,12 @@ def get_layer_geometrytypes(
     :meth:`~get_layerinfo`.
 
     Args:
-        path (PathLike): path to the file to get info about. |GDAL_vsi| paths are also
-            supported.
-        layer (str): the layer you want info about. Doesn't need to be
-            specified if there is only one layer in the geofile.
+        path: Path to the file to get info about. |GDAL_vsi| paths are also supported.
+        layer: The layer you want info about. Doesn't need to be specified if there is
+            only one layer in the geofile.
 
     Returns:
-        List[str]: the geometry types in the layer.
+        The geometry types in the layer.
 
     .. |GDAL_vsi| raw:: html
 
@@ -329,22 +323,20 @@ def get_layerinfo(
     """Get information about a layer in a geofile.
 
     Args:
-        path (PathLike): path to the file to get info about. |GDAL_vsi| paths are also
-            supported.
-        layer (str, optional): the layer you want info about. Doesn't need to be
-            specified if there is only one layer in the geofile.
-        raise_on_nogeom (bool, optional): True to raise if the layer doesn't have a
-            geometry column. If False, the returned LayerInfo.geometrycolumn will be
-            None. Defaults to True.
-        datasource (gdal.Dataset, optional): the already opened gdal dataset found on
-            `path`. This can be used to avoid opening and closing the file many times.
-            If specified, the datasource will not be closed! Defaults to None.
+        path: Path to the file to get info about. |GDAL_vsi| paths are also supported.
+        layer: The layer you want info about. Doesn't need to be specified if there is
+            only one layer in the geofile.
+        raise_on_nogeom: True to raise if the layer doesn't have a geometry column. If
+            False, the returned LayerInfo.geometrycolumn will be None. Defaults to True.
+        datasource: The already opened GDAL dataset found on `path`. This can be used to
+            avoid opening and closing the file many times. If specified, the datasource
+            will not be closed! Defaults to None.
 
     Raises:
         ValueError if the layer definition has errors like invalid column names,...
 
     Returns:
-        LayerInfo: the information about the layer.
+        The information about the layer.
 
     .. |GDAL_vsi| raw:: html
 
@@ -466,13 +458,13 @@ def get_only_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
     If the file contains multiple layers, an exception is thrown.
 
     Args:
-        path (PathLike): the file. |GDAL_vsi| paths are also supported.
+        path: The file. |GDAL_vsi| paths are also supported.
 
     Raises:
-        ValueError: an invalid parameter value was passed.
+        ValueError: An invalid parameter value was passed.
 
     Returns:
-        str: the layer name
+        The layer name.
 
     .. |GDAL_vsi| raw:: html
 
@@ -497,7 +489,7 @@ def get_only_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
 
 
 def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.Layer:
-    """Get the gdal layer specified in the datasource.
+    """Get the GDAL layer specified in the datasource.
 
     If layer is None and there is only one layer in the datasource, this layer is
     returned. If there are multiple layers, an exception is thrown.
@@ -506,17 +498,16 @@ def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.L
     responsibility of the calling function!
 
     Args:
-        datasource (gdal.Dataset): the gdal DataSet to get the only layer from.
-        layer (str or LayerInfo, optional): the layer to get. If not specified, and
-            there is only one layer in the file, this layer is used. Otherwise
-            exception.
+        datasource: The GDAL DataSet to get the only layer from.
+        layer: The layer to get. If not specified, and there is only one layer in the
+            file, this layer is used. Otherwise exception.
 
     Raises:
-        ValueError: if the layer specified is not found, or if no or > 1 layers are
+        ValueError: If the layer specified is not found, or if no or > 1 layers are
             found in the datasource.
 
     Returns:
-        ogr.Layer: the layer.
+        The layer.
     """
     layername = layer.name if isinstance(layer, LayerInfo) else layer
     if layername is not None:
@@ -530,19 +521,19 @@ def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.L
 
 
 def _get_only_layer(datasource: gdal.Dataset) -> ogr.Layer:
-    """Get the gdal layer for datasource that only contains one layer.
+    """Get the GDAL layer for datasource that only contains one layer.
 
     Remark: the datasource won't be opened nor closed in this function, this is the
     responsibility of the calling function!
 
     Args:
-        datasource (gdal.Dataset): the gdal DataSet to get the only layer from.
+        datasource: The GDAL DataSet to get the only layer from.
 
     Raises:
-        ValueError: if no or > 1 layers are found in the datasource.
+        ValueError: If no or > 1 layers are found in the datasource.
 
     Returns:
-        ogr.Layer: the only layer found in the datasource.
+        The only layer found in the datasource.
     """
     nb_layers = datasource.GetLayerCount()
     if nb_layers == 1:
@@ -566,10 +557,10 @@ def get_default_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
     This is the stem of the filepath.
 
     Args:
-        path (Union[str,): The path to the file.
+        path: The path to the file.
 
     Returns:
-        str: The default layer name.
+        The default layer name.
     """
     return GeoPath(path).stem
 
@@ -587,9 +578,9 @@ def execute_sql(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): The path to the file.
-        sql_stmt (str): The SQL statement to execute.
-        sql_dialect (str): The SQL dialect to use:
+        path: The path to the file.
+        sql_stmt: The SQL statement to execute.
+        sql_dialect: The SQL dialect to use:
             * None: use the native SQL dialect of the geofile.
             * 'OGRSQL': force the use of the OGR SQL dialect.
             * 'SQLITE': force the use of the SQLITE dialect.
@@ -633,18 +624,18 @@ def create_spatial_index(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): The file path.
-        layer (str or LayerInfo, optional): The layer. If not specified, and there is
-            only one layer in the file, this layer is used. Otherwise exception.
-        cache_size_mb (int, optional): cache memory in MB that can be used while
-            creating spatial index for spatialite files (.gpkg or .sqlite). If None,
-            the default cache_size from sqlite is used. Defaults to 128.
-        exist_ok (bool, optional): If True and the index already exists, don't
-            throw an error. Defaults to False.
-        force_rebuild (bool, options): True to force rebuild even if index
-            already exists. Defaults to False.
-        no_geom_ok (bool, options): If True and the file doesn't have a geometry column,
-            don't throw an error. Defaults to False.
+        path: The file path.
+        layer: The layer. If not specified, and there is only one layer in the file,
+            this layer is used. Otherwise exception.
+        cache_size_mb: Cache memory in MB that can be used while creating spatial index
+            for SpatiaLite files (.gpkg or .sqlite). If None, the default cache_size
+            from SQLite is used. Defaults to 128.
+        exist_ok: If True and the index already exists, don't throw an error. Defaults
+            to False.
+        force_rebuild: True to force rebuild even if index already exists. Defaults to
+            False.
+        no_geom_ok: If True and the file doesn't have a geometry column, don't throw an
+            error. Defaults to False.
 
     See Also:
         * :func:`has_spatial_index`: check if the layer has a spatial index
@@ -718,19 +709,19 @@ def has_spatial_index(
     """Check if the layer/column has a spatial index.
 
     Args:
-        path (PathLike): The path to the datasource.
-        layer (str, optional): The layer. Defaults to None.
-        no_geom_ok (bool, options): If True and the file doesn't have a geometry column,
-            don't throw an error. Defaults to False.
-        datasource (gdal.Dataset, optional): the already opened gdal dataset found on
-            `path`. This can be used to avoid opening and closing the file many times.
-            If specified, the datasource will not be closed! Defaults to None.
+        path: The path to the datasource.
+        layer: The layer. Defaults to None.
+        no_geom_ok: If True and the file doesn't have a geometry column, don't throw an
+            error. Defaults to False.
+        datasource: The already opened GDAL dataset found on `path`. This can be used to
+            avoid opening and closing the file many times. If specified, the datasource
+            will not be closed! Defaults to None.
 
     Raises:
-        ValueError: an invalid parameter value was passed.
+        ValueError: An invalid parameter value was passed.
 
     Returns:
-        bool: True if a spatial index exists, False if it doesn't exist.
+        True if a spatial index exists, False if it doesn't exist.
     """
     datasource_specified = datasource is not None
     try:
@@ -792,13 +783,12 @@ def remove_spatial_index(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): The file path.
-        layer (str or LayerInfo, optional): The layer. If not specified, and there is
-            only one layer in the file, this layer is used. Otherwise exception.
-        datasource (gdal.Dataset, optional): the already opened gdal dataset (in update
-            mode!) found on `path`. This can be used to avoid opening and closing the
-            file many times. If specified, the datasource will not be closed! Defaults
-            to None.
+        path: The file path.
+        layer: The layer. If not specified, and there is only one layer in the file,
+            this layer is used. Otherwise exception.
+        datasource: The already opened GDAL dataset (in update mode!) found on `path`.
+            This can be used to avoid opening and closing the file many times. If
+            specified, the datasource will not be closed! Defaults to None.
 
     See Also:
         * :func:`create_spatial_index`: create a spatial index on the layer
@@ -857,11 +847,11 @@ def rename_layer(
     If the rename fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): The file path.
-        layer (Optional[str]): The layer name. If not specified, and there is only
-            one layer in the file, this layer is used. Otherwise exception.
-        new_layer (str): The new layer name. If not specified, and there is only
-            one layer in the file, this layer is used. Otherwise exception.
+        path: The file path.
+        layer: The layer name. If not specified, and there is only one layer in the
+            file, this layer is used. Otherwise exception.
+        new_layer: The new layer name. If not specified, and there is only one layer in
+            the file, this layer is used. Otherwise exception.
     """
     # Rename
     try:
@@ -910,11 +900,11 @@ def rename_column(
     If the rename fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): the file path.
-        column_name (str): current column name.
-        new_column_name (str): new column name.
-        layer (Optional[str]): layer name. If not specified, and there is only
-            one layer in the file, this layer is used. Otherwise exception.
+        path: The file path.
+        column_name: Current column name.
+        new_column_name: New column name.
+        layer: Layer name. If not specified, and there is only one layer in the file,
+            this layer is used. Otherwise exception.
 
     See Also:
         * :func:`add_column`: add a column to the layer
@@ -1023,20 +1013,20 @@ def add_column(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): Path to the geofile.
-        name (str): Name for the new column.
-        type (str): Column type of the new column. For GPKG, the supported data types
-            can be found in the |gpkg_specs_datatypes|.
-        expression (str; int or float, optional): SQL expression to use to fill out the
-            column value. It should be in SQLite syntax and |spatialite_reference_link|
-            functions can be used. Defaults to None.
-        expression_dialect (str, optional): SQL dialect used for the expression.
-            Deprecated: is ignored. Defaults to None.
-        layer (str, optional): The layer name. If None and the geofile
-            has only one layer, that layer is used. Defaults to None.
-        force_update (bool, optional): If the column already exists, execute
-            the update anyway. Defaults to False.
-        width (int, optional): the width of the field.
+        path: Path to the geofile.
+        name: Name for the new column.
+        type: Column type of the new column. For GPKG, the supported data types can be
+            found in the |gpkg_specs_datatypes|.
+        expression: SQL expression to use to fill out the column value. It should be in
+            SQLite syntax and |spatialite_reference_link| functions can be used.
+            Defaults to None.
+        expression_dialect: SQL dialect used for the expression. Deprecated: is ignored.
+            Defaults to None.
+        layer: The layer name. If None and the geofile has only one layer, that layer is
+            used. Defaults to None.
+        force_update: If the column already exists, execute the update anyway. Defaults
+            to False.
+        width: The width of the field.
 
     See Also:
         * :func:`add_columns`: add one or more columns to the layer in one go
@@ -1048,7 +1038,7 @@ def add_column(
 
     Examples:
         A typical example is to add a column with the area of the geometry to the layer.
-        This uses the `ST_Area` function from spatialite (|spatialite_reference_link|):
+        This uses the `ST_Area` function from SpatiaLite (|spatialite_reference_link|):
 
         .. code-block:: python
 
@@ -1083,11 +1073,11 @@ def add_column(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |gpkg_specs_datatypes| raw:: html
 
-        <a href="https://www.geopackage.org/spec/#:~:text=Table%201.%20GeoPackage%20Data%20Types" target="_blank">Geopackage specification</a>
+        <a href="https://www.geopackage.org/spec/#:~:text=Table%201.%20GeoPackage%20Data%20Types" target="_blank">GeoPackage specification</a>
 
     """  # noqa: E501
     # Init
@@ -1205,27 +1195,25 @@ def add_columns(
     .. versionadded:: 0.11.0
 
     Args:
-        path (PathLike): Path to the geofile.
-        new_columns (list of tuples): list of new columns to add. Each tuple should
-            contain 2 or 3 elements: (name, type, optional expression). The `type` can
-            be a string or a DataType enum value. The optional `expression` is a SQL
-            expression to use to fill out the column value. It should be in SQLite
-            syntax and |spatialite_reference_link| functions can be used. If no
-            expression is provided or if it is None, the column will be created with
-            NULL values.
-        layer (str, optional): The layer name. If None and the geofile
-            has only one layer, that layer is used. Defaults to None.
-        output_path (PathLike, optional): If specified, the modified file is written
-            to this location. If not specified, the original file is overwritten or the
-            columns are added in place.
-        output_layer (str, optional): the layer name to use if `output_path` is
-            specified. For single-layer file types `output_layer` is ignored. If None,
+        path: Path to the geofile.
+        new_columns: List of new columns to add. Each tuple should contain 2 or 3
+            elements: (name, type, optional expression). The `type` can be a string or a
+            DataType enum value. The optional `expression` is a SQL expression to use to
+            fill out the column value. It should be in SQLite syntax and
+            |spatialite_reference_link| functions can be used. If no expression is
+            provided or if it is None, the column will be created with NULL values.
+        layer: The layer name. If None and the geofile has only one layer, that layer is
+            used. Defaults to None.
+        output_path: If specified, the modified file is written to this location. If not
+            specified, the original file is overwritten or the columns are added in
+            place.
+        output_layer: The layer name to use if `output_path` is specified. For
+            single-layer file types `output_layer` is ignored. If None,
             :func:`get_default_layer` of `output_path` is used if the input contains a
             single spatial layer. If the input contains multiple spatial layers, the
             input layer name is used/retained. Defaults to None.
-        force_update (bool, optional): If a column already exists, execute
-            the update expression even if it means overwriting existing data.
-            Defaults to False.
+        force_update: If a column already exists, execute the update expression even if
+            it means overwriting existing data. Defaults to False.
 
     See Also:
         * :func:`add_column`: add a single column to the layer
@@ -1266,7 +1254,7 @@ def add_columns(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Validate input parameters
@@ -1456,10 +1444,10 @@ def _validate_datatype(datatype: str | DataType) -> str:
     """Validate the datatype specified for a column.
 
     Args:
-        datatype (str or DataType): the datatype.
+        datatype: The datatype.
 
     Returns:
-        str: the validated datatype.
+        The validated datatype.
     """
     if isinstance(datatype, DataType):
         type_str = datatype.value
@@ -1489,11 +1477,10 @@ def drop_column(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): The file path.
-        column_name (str): the column name.
-        layer (Optional[str]): The layer name. If not specified, and there is only
-            one layer in the file, this layer is used. Otherwise a ValueError is
-            raised.
+        path: The file path.
+        column_name: The column name.
+        layer: The layer name. If not specified, and there is only one layer in the
+            file, this layer is used. Otherwise a ValueError is raised.
 
     See Also:
         * :func:`add_column`: add a column to the layer
@@ -1536,15 +1523,15 @@ def update_column(
     If the function fails due to the file being locked, it will retry a number of times.
 
     Args:
-        path (PathLike): Path to the geofile.
-        name (str): Name for the new column
-        expression (str): SQL expression to use to update the column value. It should be
-            in SQLite syntax and |spatialite_reference_link| functions can be used.
+        path: Path to the geofile.
+        name: Name for the new column.
+        expression: SQL expression to use to update the column value. It should be in
+            SQLite syntax and |spatialite_reference_link| functions can be used.
             Defaults to None.
-        layer (str, optional): The layer name. If None and the geofile
-            has only one layer, that layer is used. Defaults to None.
-        where (str, optional): SQL where clause to restrict the rows that will
-            be updated. Defaults to None.
+        layer: The layer name. If None and the geofile has only one layer, that layer is
+            used. Defaults to None.
+        where: SQL where clause to restrict the rows that will be updated. Defaults to
+            None.
 
     See Also:
         * :func:`add_column`: add a column to the layer
@@ -1555,7 +1542,7 @@ def update_column(
 
     Examples:
         A typical example is to update an "area" column after doing an operation on the
-        geometry. This uses the `ST_Area` function from spatialite
+        geometry. This uses the `ST_Area` function from SpatiaLite
         (|spatialite_reference_link|):
 
         .. code-block:: python
@@ -1587,7 +1574,7 @@ def update_column(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -1641,7 +1628,7 @@ def read_file(
 
     The file format is detected based on the filepath extension.
 
-    If ``sql_stmt`` is specified, the sqlite query can contain following placeholders
+    If ``sql_stmt`` is specified, the SQLite query can contain following placeholders
     that will be automatically replaced for you:
 
       * {geometrycolumn}: the column where the primary geometry is stored.
@@ -1676,47 +1663,45 @@ def read_file(
 
 
     Args:
-        path (file path): path to the file to read from. |GDAL_vsi| paths are also
-            supported.
-        layer (str, optional): The layer to read. If None and there is only one layer in
-            the file it is read, otherwise an error is thrown. Defaults to None.
-        columns (Iterable[str], optional): The (non-geometry) columns to read will
-            be returned in the order specified. If None, all standard columns are read.
-            In addition to standard columns, it is also possible
-            to specify "fid", a unique index available in all input files. Note that the
-            "fid" will be aliased eg. to "fid_1". Defaults to None.
-        bbox (Tuple, optional): return only geometries intersecting this bbox.
-            Defaults to None, then all rows are read.
-        rows (slice, optional): return only the rows specified. For many file formats
-            (e.g. Geopackage) this is slow, so using e.g. a where filter instead is
-            recommended. Defaults to None, then all rows are returned.
-        where (str, optional): where clause to filter features in layer by attribute
-            values. If the datasource natively supports sql, its specific SQL dialect
-            should be used (eg. SQLite and GeoPackage: "SQLITE", PostgreSQL). If it
-            doesn't, the |OGRSQL WHERE| syntax should be used. Note that it is not
-            possible to overrule the SQL dialect, this is only possible when you use the
-            SQL parameter. Examples: ``"ISO_A3 = 'CAN'"``,
+        path: Path to the file to read from. |GDAL_vsi| paths are also supported.
+        layer: The layer to read. If None and there is only one layer in the file it is
+            read, otherwise an error is thrown. Defaults to None.
+        columns: The (non-geometry) columns to read will be returned in the order
+            specified. If None, all standard columns are read. In addition to standard
+            columns, it is also possible to specify "fid", a unique index available in
+            all input files. Note that the "fid" will be aliased eg. to "fid_1".
+            Defaults to None.
+        bbox: Return only geometries intersecting this bbox. Defaults to None, then all
+            rows are read.
+        rows: Return only the rows specified. For many file formats (e.g. GeoPackage)
+            this is slow, so using e.g. a where filter instead is recommended. Defaults
+            to None, then all rows are returned.
+        where: Where clause to filter features in layer by attribute values. If the
+            datasource natively supports SQL, its specific SQL dialect should be used
+            (eg. SQLite and GeoPackage: "SQLITE", PostgreSQL). If it doesn't, the
+            |OGRSQL WHERE| syntax should be used. Note that it is not possible to
+            overrule the SQL dialect, this is only possible when you use the SQL
+            parameter. Examples: ``"ISO_A3 = 'CAN'"``,
             ``"POP_EST > 10000000 AND POP_EST < 100000000"``. Defaults to None.
-        sql_stmt (str): SQL statement to use. Only supported with "pyogrio" engine.
-        sql_dialect (str, optional): SQL dialect used. Options are None, "SQLITE" or
-            "OGRSQL". If None, for data sources with explicit SQL support the statement
-            is processed by the default SQL engine (e.g. for Geopackage and Spatialite
-            this is "SQLITE"). For data sources without native SQL support (e.g. .shp),
-            the "OGRSQL" dialect is the default. If the "SQLITE" dialect is specified,
+        sql_stmt: SQL statement to use. Only supported with "pyogrio" engine.
+        sql_dialect: SQL dialect used. Options are None, "SQLITE" or "OGRSQL". If None,
+            for data sources with explicit SQL support the statement is processed by the
+            default SQL engine (e.g. for GeoPackage and SpatiaLite this is "SQLITE").
+            For data sources without native SQL support (e.g. .shp), the "OGRSQL"
+            dialect is the default. If the "SQLITE" dialect is specified,
             |spatialite_reference_link| functions can also be used. Defaults to None.
-        ignore_geometry (bool, optional): True not to read/return the geometry.
+        ignore_geometry: True not to read/return the geometry. Defaults to False.
+        fid_as_index: If True, will use the FIDs of the features that were read as the
+            index of the GeoDataFrame. May start at 0 or 1 depending on the driver.
             Defaults to False.
-        fid_as_index (bool, optional): If True, will use the FIDs of the features that
-            were read as the index of the GeoDataFrame. May start at 0 or 1 depending on
-            the driver. Defaults to False.
         **kwargs: All additional parameters will be passed on to the io-engine used
             ("pyogrio" or "fiona").
 
     Raises:
-        ValueError: an invalid parameter value was passed.
+        ValueError: An invalid parameter value was passed.
 
     Returns:
-        gpd.GeoDataFrame: the data read.
+        The data read.
 
     .. |OGRSQL WHERE| raw:: html
 
@@ -1724,7 +1709,7 @@ def read_file(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |GDAL_vsi| raw:: html
 
@@ -1891,8 +1876,8 @@ def _read_file_base_fiona(
     tmp_fid_path = None
     try:
         if fid_as_index:
-            # Make a copy/copy input file to geopackage,
-            # as we will add an fid/rowd column
+            # Make a copy/copy input file to GeoPackage,
+            # as we will add an fid/rowid column
             tmp_fid_path = Path(tempfile.mkdtemp()) / f"{Path(path).stem}.gpkg"
             path_info = _geofileinfo.get_geofileinfo(path)
             if path_info.driver == "GPKG":
@@ -2046,7 +2031,7 @@ def _read_file_base_pyogrio(
                 if column.upper() in columns_upper_lookup
             }
 
-        # If no sql + no layer specified, there should be only one layer in the file.
+        # If no SQL + no layer specified, there should be only one layer in the file.
         if layer is None:
             layer = get_only_layer(path)
 
@@ -2209,16 +2194,15 @@ def read_file_sql(
     """DEPRECATED: Reads a file using an SQL statement.
 
     Args:
-        path (file path): path to the file to read from
-        sql_stmt (str): SQL statement to use
-        sql_dialect (str, optional): SQL dialect used. Defaults to 'SQLITE'.
-        layer (str, optional): The layer to read. If no layer is specified,
-            reads the only layer in the file or throws an Exception.
-        ignore_geometry (bool, optional): True not to read/return the geomatry.
-            Defaults to False.
+        path: Path to the file to read from.
+        sql_stmt: SQL statement to use.
+        sql_dialect: SQL dialect used. Defaults to 'SQLITE'.
+        layer: The layer to read. If no layer is specified, reads the only layer in the
+            file or throws an Exception.
+        ignore_geometry: True not to read/return the geomatry. Defaults to False.
 
     Returns:
-        Union[pd.DataFrame, gpd.GeoDataFrame]: The data read.
+        The data read.
     """
     warnings.warn(
         'read_file_sql is deprecated: use read_file! Mind: sql_dialect is not "SQLITE" '
@@ -2260,14 +2244,14 @@ def to_file(
     arrow by passing e.g. `use_arrow=True`.
 
     Args:
-        gdf (gpd.GeoDataFrame): The GeoDataFrame to export to file.
-        path (Union[str,): The file path to write to. |GDAL_vsi| paths can be used for
-            handlers with write support.
-        layer (str, optional): The layer to read. If no layer is specified,
-            reads the only layer in the file or throws an Exception.
-        force_output_geometrytype (Union[GeometryType, str], optional): Geometry type
-            to (try to) force the output to. Defaults to None.
-            Mark: compared to other functions in gfo with this parameter, the behaviour
+        gdf: The GeoDataFrame to export to file.
+        path: The file path to write to. |GDAL_vsi| paths can be used for handlers with
+            write support.
+        layer: The layer to read. If no layer is specified, reads the only layer in the
+            file or throws an Exception.
+        force_output_geometrytype: Geometry type to (try to) force the output to.
+            Defaults to None. Mark: compared to other functions in gfo with this
+            parameter, the behaviour
             here is limited to the following:
 
                 - for empty input gdf's, a standard geometry type (eg. Polygon,...) can
@@ -2275,25 +2259,23 @@ def to_file(
                 - if force_output_geometrytype is a MULTI type, parameter
                   force_multitype becomes True.
 
-        force_multitype (bool, optional): force the geometry type to a multitype
-            for file types that require one geometrytype per layer.
-            Defaults to False.
-        append (bool, optional): True to append to the file/layer if it already exists.
-            If it doesn't exist yet, it is created. Defaults to False.
-        append_timeout_s (int, optional): This parameter is deprecated and is ignored.
-        index (bool, optional): If True, write index into one or more columns (for
-            MultiIndex). None writes the index into one or more columns only if the
-            index is named, is a MultiIndex, or has a non-integer data type.
-            If False, no index is written. Defaults to None.
-        create_spatial_index (bool, optional): True to force creation of spatial index,
-            False to avoid creation. None leads to the default behaviour of gdal.
+        force_multitype: Force the geometry type to a multitype for file types that
+            require one geometrytype per layer. Defaults to False.
+        append: True to append to the file/layer if it already exists. If it doesn't
+            exist yet, it is created. Defaults to False.
+        append_timeout_s: This parameter is deprecated and is ignored.
+        index: If True, write index into one or more columns (for MultiIndex). None
+            writes the index into one or more columns only if the index is named, is a
+            MultiIndex, or has a non-integer data type. If False, no index is written.
             Defaults to None.
+        create_spatial_index: True to force creation of spatial index, False to avoid
+            creation. None leads to the default behaviour of GDAL. Defaults to None.
         **kwargs: All additional parameters will be passed on to the io-engine used
             ("pyogrio" or "fiona").
 
     Raises:
-        ValueError: an invalid parameter value was passed.
-        RuntimeError: timeout was reached while trying to append data to path.
+        ValueError: An invalid parameter value was passed.
+        RuntimeError: Timeout was reached while trying to append data to path.
 
     .. |GDAL_vsi| raw:: html
 
@@ -2436,7 +2418,7 @@ def _to_file_fiona(
 
     # No the file can actually be written
     # -----------------------------------
-    # Fiona doesn't support the output geometrytype parameter as used in gdal, so as a
+    # Fiona doesn't support the output geometrytype parameter as used in GDAL, so as a
     # lightweight implementation just set force
     def write_to_file(
         gdf: gpd.GeoDataFrame,
@@ -2517,7 +2499,7 @@ def _to_file_fiona(
                         **kwargs,
                     )
                 except Exception as ex:
-                    # If sqlite output file locked, also retry
+                    # If SQLite output file locked, also retry
                     if path_info.is_spatialite_based and str(ex) not in [
                         "database is locked",
                         "attempt to write a readonly database",
@@ -2630,15 +2612,14 @@ def get_crs(
     """Get the CRS (projection) of the file.
 
     Args:
-        path (PathLike): path to the file. |GDAL_vsi| paths are supported.
-        layer (Optional[str]): layer name. If not specified, and there is only
-            one layer in the file, this layer is used. Otherwise exception.
-        min_confidence (int): a value between 0-100 where 100 is the most confident.
-            It is used to match the crs info found in the file to a crs defined by
-            EPSG.
+        path: Path to the file. |GDAL_vsi| paths are supported.
+        layer: Layer name. If not specified, and there is only one layer in the file,
+            this layer is used. Otherwise exception.
+        min_confidence: A value between 0-100 where 100 is the most confident. It is
+            used to match the crs info found in the file to a crs defined by EPSG.
 
     Returns:
-        pyproj.CRS: The projection of the file.
+        The projection of the file.
 
     .. |GDAL_vsi| raw:: html
 
@@ -2682,12 +2663,12 @@ def _crs_custom_match(
     replaced by a conforming .prj file if a match is found.
 
     Args:
-        crs (pyproj.CRS): the crs to find a match for.
-        path_to_fix (Optional[Path]): path to the geofile. If the file is a shapefile
-            and a crs is found, the prj file will be replaced by one of the crs found.
+        crs: The crs to find a match for.
+        path_to_fix: Path to the geofile. If the file is a shapefile and a crs is found,
+            the prj file will be replaced by one of the crs found.
 
     Returns:
-        pyproj.CRS: the crs found.
+        The crs found.
     """
     if crs.name in [
         "Belge 1972 / Belgian Lambert 72",
@@ -2723,10 +2704,10 @@ def is_geofile(path: Union[str, "os.PathLike[Any]"]) -> bool:
     DEPRECATED.
 
     Args:
-        path (PathLike): The file path.
+        path: The file path.
 
     Returns:
-        bool: True if it is a geo file.
+        True if it is a geo file.
     """
     warnings.warn(
         "is_geofile is deprecated and will be removed in a future version",
@@ -2742,10 +2723,10 @@ def is_geofile_ext(file_ext: str) -> bool:
     DEPRECATED.
 
     Args:
-        file_ext (str): the extension.
+        file_ext: The extension.
 
     Returns:
-        bool: True if it is a geofile.
+        True if it is a geofile.
     """
     warnings.warn(
         "is_geofile_ext is deprecated and will be removed in a future version",
@@ -2769,11 +2750,11 @@ def cmp(
     Eg. for shapefiles, the .shp, .shx and .dbf file must be identical.
 
     Args:
-        path1 (PathLike): path to the first file. |GDAL_vsi| paths are not supported.
-        path2 (PathLike): path to the second file. |GDAL_vsi| paths are not supported.
+        path1: Path to the first file. |GDAL_vsi| paths are not supported.
+        path2: Path to the second file. |GDAL_vsi| paths are not supported.
 
     Returns:
-        bool: True if the files are identical
+        True if the files are identical.
 
     .. |GDAL_vsi| raw:: html
 
@@ -2810,10 +2791,10 @@ def copy(
     are copied.
 
     Args:
-        src (PathLike): the file to copy. |GDAL_vsi| paths are not supported.
-        dst (PathLike): the location to copy the file(s) to.
-        keep_permissions (bool, optional): True to keep the file permissions of the
-            source file. Defaults to False.
+        src: The file to copy. |GDAL_vsi| paths are not supported.
+        dst: The location to copy the file(s) to.
+        keep_permissions: True to keep the file permissions of the source file. Defaults
+            to False.
 
     .. |GDAL_vsi| raw:: html
 
@@ -2868,9 +2849,9 @@ def move(
     it fails, behaviour depends on the value of `on_keep_permissions_error`.
 
     Args:
-        src (PathLike): the file to move
-        dst (PathLike): the location to move the file(s) to
-        on_keep_permissions_error (str): What to do if keeping permissions fails.
+        src: The file to move.
+        dst: The location to move the file(s) to.
+        on_keep_permissions_error: What to do if keeping permissions fails.
             Options are:
 
                 - "ignore" (default): silently try to move without retaining permissions
@@ -2938,9 +2919,9 @@ def remove(path: Union[str, "os.PathLike[Any]"], missing_ok: bool = False) -> No
     If .lock files are present, they are removed as well.
 
     Args:
-        path (PathLike): the file to remove
-        missing_ok (bool, optional): True not to give an error if the file to be removed
-            doesn't exist. Defaults to False.
+        path: The file to remove.
+        missing_ok: True not to give an error if the file to be removed doesn't exist.
+            Defaults to False.
     """
     # Check input parameters
     path = Path(path)
@@ -3131,7 +3112,7 @@ def copy_layer(
         - add a layer to an existing file as a new layer (`write_mode="add_layer"`)
         - append a layer to an existing layer (`write_mode="append"`)
 
-    If an `sql_stmt` is specified, the sqlite query can contain following placeholders
+    If an `sql_stmt` is specified, the SQLite query can contain following placeholders
     that will be automatically replaced for you:
 
       * {geometrycolumn}: the column where the primary geometry is stored.
@@ -3163,16 +3144,15 @@ def copy_layer(
     The options can be found in the |GDAL_vector_driver_documentation|.
 
     Args:
-        src (PathLike): The source path. |GDAL_vsi| paths are also supported.
-        dst (PathLike): The destination path. |GDAL_vsi| paths can be used for handlers
-            with write support.
-        src_layer (str, optional): The source layer. If the source contains a single
-            layer, that layer will be taken if `src_layer` is None. If it contains
-            multiple layers, `src_layer` is mandatory unless `sql_stmt` is specified.
-            Defaults to None.
-        dst_layer (str, optional): The destination layer. If None, the destination file
-            stem is taken as layer name. Defaults to None.
-        write_mode (str, optional): The write mode. Defaults to "create". Valid values:
+        src: The source path. |GDAL_vsi| paths are also supported.
+        dst: The destination path. |GDAL_vsi| paths can be used for handlers with write
+            support.
+        src_layer: The source layer. If the source contains a single layer, that layer
+            will be taken if `src_layer` is None. If it contains multiple layers,
+            `src_layer` is mandatory unless `sql_stmt` is specified. Defaults to None.
+        dst_layer: The destination layer. If None, the destination file stem is taken as
+            layer name. Defaults to None.
+        write_mode: The write mode. Defaults to "create". Valid values:
 
             - **"create"**: create a new destination file. If the file already exists
                 and `force=True` the function just returns, if `force=False` the file is
@@ -3194,67 +3174,62 @@ def copy_layer(
             .. versionadded:: 0.10.0
             .. versionchanged:: 0.11.0
                Added "append_add_fields" write mode.
-        src_crs (Union[str, int], optional): an epsg int or anything supported
-            by the OGRSpatialReference.SetFromUserInput() call, which includes
-            an EPSG string (eg. "EPSG:4326"), a well known text (WKT) CRS
-            definition,... Defaults to None.
-        dst_crs (Union[str, int], optional): an epsg int or anything supported
-            by the OGRSpatialReference.SetFromUserInput() call, which includes
-            an EPSG string (eg. "EPSG:4326"), a well known text (WKT) CRS
-            definition,... Defaults to None.
-        columns (Iterable[str], optional): The (non-geometry) columns to read will
-            be returned in the order specified. If None, all standard columns are read.
-            In addition to standard columns, it is also possible
-            to specify "fid", a unique index available in all input files. Note that the
-            "fid" will be aliased eg. to "fid_1". Defaults to None.
-        where (str, optional): only append the rows from src that comply to the filter
-            specified. Applied before ``explodecollections``. Filter should be in sqlite
-            SQL WHERE syntax and |spatialite_reference_link| functions can be used. If
-            where contains the {geometrycolumn} placeholder, it is filled out with the
+        src_crs: An epsg int or anything supported by the
+            OGRSpatialReference.SetFromUserInput() call, which includes an EPSG string
+            (eg. "EPSG:4326"), a well known text (WKT) CRS definition,... Defaults to
+            None.
+        dst_crs: An epsg int or anything supported by the
+            OGRSpatialReference.SetFromUserInput() call, which includes an EPSG string
+            (eg. "EPSG:4326"), a well known text (WKT) CRS definition,... Defaults to
+            None.
+        columns: The (non-geometry) columns to read will be returned in the order
+            specified. If None, all standard columns are read. In addition to standard
+            columns, it is also possible to specify "fid", a unique index available in
+            all input files. Note that the "fid" will be aliased eg. to "fid_1".
+            Defaults to None.
+        where: Only append the rows from src that comply to the filter specified.
+            Applied before ``explodecollections``. Filter should be in SQLite SQL WHERE
+            syntax and |spatialite_reference_link| functions can be used. If where
+            contains the {geometrycolumn} placeholder, it is filled out with the
             geometry column name of the src file. Defaults to None.
-        sql_stmt (str): SQL statement to use. Only supported with "pyogrio" engine.
-        sql_dialect (str, optional): SQL dialect used. Options are None, "SQLITE" or
-            "OGRSQL". If None, for data sources with explicit SQL support the statement
-            is processed by the default SQL engine (e.g. for Geopackage and Spatialite
-            this is "SQLITE"). For data sources without native SQL support (e.g. .shp),
-            the "OGRSQL" dialect is the default. If the "SQLITE" dialect is specified,
+        sql_stmt: SQL statement to use. Only supported with "pyogrio" engine.
+        sql_dialect: SQL dialect used. Options are None, "SQLITE" or "OGRSQL". If None,
+            for data sources with explicit SQL support the statement is processed by the
+            default SQL engine (e.g. for GeoPackage and SpatiaLite this is "SQLITE").
+            For data sources without native SQL support (e.g. .shp), the "OGRSQL"
+            dialect is the default. If the "SQLITE" dialect is specified,
             |spatialite_reference_link| functions can also be used. Defaults to None.
-        reproject (bool, optional): True to reproject while converting the
-            file. Defaults to False.
-        explodecollections (bool, optional): True to output only simple
-            geometries. Defaults to False.
-        force_output_geometrytype (Union[GeometryType, str], optional): Geometry type.
-            to (try to) force the output to. In addition to geometry types, it is also
-            possible to specify PROMOTE_TO_MULTI to convert all geometries to
-            multigeometries or CONVERT_TO_LINEAR to convert CURVE geometries to linear.
-            Defaults to None.
-        create_spatial_index (bool, optional): True to create a spatial index
-            on the destination file/layer. If None, the default behaviour by gdal for
-            that file type is respected. If the LAYER_CREATION.SPATIAL_INDEX
-            parameter is specified in options, create_spatial_index is ignored.
-            Defaults to None.
-        transaction_size (int, optional): Transaction size. Defaults to 50000.
-        preserve_fid (bool, optional): True to make an extra effort to preserve fid's of
-            the source layer to the destination layer. False not to do any effort. None
-            to use the default behaviour of gdal, that already preserves in some cases.
-            Some file formats don't explicitly store the fid (e.g. shapefile), so they
-            will never be able to preserve fids. Defaults to None.
-        dst_dimensions (str, optional): Force the dimensions of the destination layer to
-            the value specified. Valid values: "XY", "XYZ", "XYM" or "XYZM".
-            Defaults to None.
-        options (dict, optional): options to pass to gdal. Defaults to None.
-        append (bool, optional): True to append to the destination layer if it already
-            exists. Defaults to False.
+        reproject: True to reproject while converting the file. Defaults to False.
+        explodecollections: True to output only simple geometries. Defaults to False.
+        force_output_geometrytype: Geometry type. to (try to) force the output to. In
+            addition to geometry types, it is also possible to specify PROMOTE_TO_MULTI
+            to convert all geometries to multigeometries or CONVERT_TO_LINEAR to convert
+            CURVE geometries to linear. Defaults to None.
+        create_spatial_index: True to create a spatial index on the destination
+            file/layer. If None, the default behaviour by GDAL for that file type is
+            respected. If the LAYER_CREATION.SPATIAL_INDEX parameter is specified in
+            options, create_spatial_index is ignored. Defaults to None.
+        transaction_size: Transaction size. Defaults to 50000.
+        preserve_fid: True to make an extra effort to preserve fid's of the source layer
+            to the destination layer. False not to do any effort. None to use the
+            default behaviour of GDAL, that already preserves in some cases. Some file
+            formats don't explicitly store the fid (e.g. shapefile), so they will never
+            be able to preserve fids. Defaults to None.
+        dst_dimensions: Force the dimensions of the destination layer to the value
+            specified. Valid values: "XY", "XYZ", "XYM" or "XYZM". Defaults to None.
+        options: Options to pass to GDAL. Defaults to None.
+        append: True to append to the destination layer if it already exists. Defaults
+            to False.
 
             .. deprecated:: 0.10.0
                Please use `write_mode="append"` instead.
-        force (bool, optional): True to overwrite the output file/layer (depending on
-            `write_mode`) if it already exists. False to just return if the output
-            file/layer exists. Defaults to False.
+        force: True to overwrite the output file/layer (depending on `write_mode`) if it
+            already exists. False to just return if the output file/layer exists.
+            Defaults to False.
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |GDAL_vector_driver_documentation| raw:: html
 
@@ -3314,7 +3289,7 @@ def copy_layer(
     src_layername = src_layer.name if isinstance(src_layer, LayerInfo) else src_layer
 
     # If the source and destination files are GeoPackages, and it involves a simple data
-    # copy, it is faster to copy the data directly in sqlite instead of via GDAL.
+    # copy, it is faster to copy the data directly in SQLite instead of via GDAL.
     if (
         access_mode == "append"
         and not add_fields
@@ -3350,7 +3325,7 @@ def copy_layer(
 
         except Exception as ex:
             logger.info(
-                f"Failed to copy data directly in sqlite, retry with gdal: {ex}"
+                f"Failed to copy data directly in SQLite, retry with GDAL: {ex}"
             )
 
     options = _ogr_util._prepare_gdal_options(options)
@@ -3439,11 +3414,11 @@ def zip_geofile(
     .. versionadded:: 0.11.0
 
     Args:
-        input_path (PathLike): the geofile to zip.
-        output_path (PathLike): the output zip file.
+        input_path: The geofile to zip.
+        output_path: The output zip file.
     """
     if not GDAL_GTE_311:
-        raise RuntimeError("sozip requires gdal>=3.11")
+        raise RuntimeError("sozip requires GDAL>=3.11")
 
     # For some file types, extra files need to be included
     input_info = _geofileinfo.get_geofileinfo(input_path)
@@ -3471,8 +3446,8 @@ def _zip(
     """Zip a file or directory.
 
     Args:
-        src (PathLike): the file or directory to zip.
-        dst (PathLike): the destination zip file.
+        src: The file or directory to zip.
+        dst: The destination zip file.
     """
     # Init input parameters
     src = Path(src)
@@ -3501,11 +3476,11 @@ def unzip_geofile(
     .. versionadded:: 0.11.0
 
     Args:
-        input_path (PathLike): the zip file to unzip.
-        output_path (PathLike): the output directory.
+        input_path: The zip file to unzip.
+        output_path: The output directory.
 
     Returns:
-        Path: The path to the unzipped geofile in the destination directory.
+        The path to the unzipped geofile in the destination directory.
     """
     geo_suffixes = (".gpkg", ".shp", ".geojson", ".json", ".gpkg.zip", ".shp.zip")
     with zipfile.ZipFile(input_path, "r") as zipf:
@@ -3546,13 +3521,13 @@ def _determine_access_mode(
     with the `write_mode` and `force` parameters.
 
     Args:
-        dst (PathLike): the destination file
-        dst_layer (str): the destination layer name
-        write_mode (str): the write mode
-        force (bool): True to force (re)creation of the file/layer.
+        dst: The destination file.
+        dst_layer: The destination layer name.
+        write_mode: The write mode.
+        force: True to force (re)creation of the file/layer.
 
     Returns:
-        str | None: If None, we can just return. If an access mode, one of the following
+        If None, we can just return. If an access mode, one of the following
             values:
               - "create": the destination file doesn't exist, so create a new file.
               - "overwrite": the destination layer exists, overwrite it.
@@ -3632,10 +3607,10 @@ def _vsi_exists(path: Union[str, "os.PathLike[Any]"]) -> bool:
     """Check if a file exists using the VSI file system.
 
     Args:
-        path (str): the path the the file to check if it exists.
+        path: The path the the file to check if it exists.
 
     Returns:
-        bool: True if the file exists.
+        True if the file exists.
     """
     if isinstance(path, Path):
         path = path.as_posix()
@@ -3649,13 +3624,13 @@ def _vsi_exists(path: Union[str, "os.PathLike[Any]"]) -> bool:
 def _launder_column_names(columns: Iterable) -> list[tuple[str, str]]:
     """Launders the column names passed to comply with shapefile restrictions.
 
-    Rationale: normally gdal launders them if needed, but when you append
+    Rationale: normally GDAL launders them if needed, but when you append
     multiple files to a shapefile with columns that need to be laundered
     they are not matched and so are appended with NULL values for these
     columns. Normally the -relaxedFieldNameMatch parameter in ogr2ogr
     should fix this, but it seems that this isn't supported for shapefiles.
 
-    Laundering is based on this text from the gdal shapefile driver
+    Laundering is based on this text from the GDAL shapefile driver
     documentation:
 
     Shapefile feature attributes are stored in an associated .dbf file, and
@@ -3687,9 +3662,10 @@ def _launder_column_names(columns: Iterable) -> list[tuple[str, str]]:
     -   String fields without an assigned width are treated as 80 characters.
 
     Args:
-        columns (Iterable): the columns to launder.
+        columns: The columns to launder.
 
-    Returns: a List of tupples with the original and laundered column names.
+    Returns:
+        A list of tuples with the original and laundered column names.
     """
     laundered = []
     laundered_upper = []

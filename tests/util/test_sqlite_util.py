@@ -124,14 +124,14 @@ def test_connect(use_spatialite):
     try:
         assert isinstance(conn, sqlite3.Connection)
         if use_spatialite:
-            # Verify if spatialite extension is loaded by checking versions
+            # Verify if SpatiaLite extension is loaded by checking versions
             sql = "SELECT spatialite_version(), geos_version()"
             spatialite_version, geos_version = conn.execute(sql).fetchone()
 
             assert spatialite_version is not None
             assert geos_version is not None
         else:
-            # Verify that spatialite is not loaded by checking that the
+            # Verify that SpatiaLite is not loaded by checking that the
             # spatialite_version function does not exist.
             sql = "SELECT spatialite_version();"
             with pytest.raises(sqlite3.OperationalError, match="no such function"):
@@ -259,7 +259,7 @@ def test_sqlite_temp_file_location(tmp_path, sqlite_tmpdir_mode, use_gfo_tmpdir)
                 assert gfo_tmpdir is not None
                 subprocess_env["GFO_TEST_GFO_DIR"] = gfo_tmpdir
 
-            # Starting from SQLite 3.54.0, sqlite uses an anonymous temporary file for
+            # Starting from SQLite 3.54.0, SQLite uses an anonymous temporary file for
             # TEMP storage by default instead of a file starting with "etilqs_".
             subprocess_script = """
 import os
@@ -600,8 +600,8 @@ def test_create_table_as_sql(
         assert gpkg_contents["output"]["max_x"] is not None
         assert gpkg_contents["output"]["max_y"] is not None
 
-    # The gpkg created by spatialite by default include some triggers that have errors
-    # and were removed from the gpkg spec but not removed in spatialite.
+    # The gpkg created by SpatiaLite by default include some triggers that have errors
+    # and were removed from the gpkg spec but not removed in SpatiaLite.
     # These operations give errors if the triggers are still there.
     gfo.drop_column(output_path, column_name="naam")
     gfo.rename_layer(output_path, layer=output_path.stem, new_layer="test_layername")
@@ -884,7 +884,7 @@ def test_load_spatialite():
     try:
         sqlite_util.load_spatialite(conn, enable_gpkg_mode=True)
 
-        # Verify if spatialite extension is loaded by checking versions
+        # Verify if SpatiaLite extension is loaded by checking versions
         sql = "SELECT spatialite_version(), geos_version()"
         spatialite_version, geos_version = conn.execute(sql).fetchone()
 

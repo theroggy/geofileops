@@ -17,7 +17,7 @@ class MissingRuntimeDependencyError(RuntimeError):
     """Exception raised when a geofileops runtime dependency is missing.
 
     Attributes:
-        message (str): Exception message
+        message: Exception message.
     """
 
     def __init__(self, message: str) -> None:
@@ -31,14 +31,14 @@ def align_casing(string_to_align: str, strings_to_align_to: Iterable) -> str:
     If the string is not found in strings_to_align_to, a ValueError is thrown.
 
     Args:
-        string_to_align (str): string to align the casing of to strings_to_align_to.
-        strings_to_align_to (Iterable): strings to align the casing with.
+        string_to_align: String to align the casing of to strings_to_align_to.
+        strings_to_align_to: Strings to align the casing with.
 
     Raises:
-        ValueError: the string was not found in strings_to_align_to.
+        ValueError: The string was not found in strings_to_align_to.
 
     Returns:
-        str: the aligned string.
+        The aligned string.
     """
     return align_casing_list([string_to_align], strings_to_align_to)[0]
 
@@ -51,18 +51,17 @@ def align_casing_list(
     """Search the string caseintensitive in a list of strings.
 
     Args:
-        strings_to_align (List[str]): strings to align the casing of to
-            strings_to_align_to.
-        strings_to_align_to (Iterable): strings to align the casing with.
-        raise_on_missing (bool, optional): if True, a ValueError is raised if a string
-            in ``strings_to_align`` is not found in ``strings_to_align_to``. If False,
-            the casing in ``strings_to_align`` is retained in the output.
+        strings_to_align: Strings to align the casing of to strings_to_align_to.
+        strings_to_align_to: Strings to align the casing with.
+        raise_on_missing: If True, a ValueError is raised if a string in
+            ``strings_to_align`` is not found in ``strings_to_align_to``. If False, the
+            casing in ``strings_to_align`` is retained in the output.
 
     Raises:
-        ValueError: a string in strings_to_align was nog found in strings_to_align_to.
+        ValueError: A string in strings_to_align was not found in strings_to_align_to.
 
     Returns:
-        List[str]: the aligned list of strings.
+        The aligned list of strings.
     """
     strings_to_align_to_upper_dict = {
         string.upper(): string for string in strings_to_align_to
@@ -192,17 +191,15 @@ def retry(
     """Decorator to retry a function a number of times in case of an exception.
 
     Args:
-        max_tries (int): maximum number of times the function is attempted.
-        delay_fixed (float, optional): fixed delay in seconds between retries.
-            If None, no fixed dalay is applied. Defaults to None.
-        delay_incremental (float, optional): delay in seconds that increases between
-            retries like this: delay = `delay_incremental` * <try_count>. If None,
-            no incremental delay is applied. Defaults to None.
-        exceptions (tuple[type[BaseException], ...], optional): types of exceptions to
-            retry on. Defaults to (Exception,).
-        match (Iterable[str] | str, optional): if specified, only exceptions with
-            messages matching the given regular expression(s) are retried.
-            Defaults to None.
+        max_tries: Maximum number of times the function is attempted.
+        delay_fixed: Fixed delay in seconds between retries. If None, no fixed dalay is
+            applied. Defaults to None.
+        delay_incremental: Delay in seconds that increases between retries like this:
+            delay = `delay_incremental` * <try_count>. If None, no incremental delay is
+            applied. Defaults to None.
+        exceptions: Types of exceptions to retry on. Defaults to (Exception,).
+        match: If specified, only exceptions with messages matching the given regular
+            expression(s) are retried. Defaults to None.
     """
     if match is not None and isinstance(match, str):
         match = [match]
@@ -256,7 +253,7 @@ class TempEnv(AbstractContextManager):
     If value is None, the environment variable is deleted within the context.
 
     Args:
-        envs (Dict[str, Any]): dict with environment variables to set.
+        envs: Dict with environment variables to set.
     """
 
     def __init__(self, envs: dict[str, Any]) -> None:

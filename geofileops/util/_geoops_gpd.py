@@ -71,20 +71,20 @@ class ParallelizationConfig:
         geopandas based geo operation.
 
         Args:
-            bytes_basefootprint (int, optional): The base memory usage of a geofileops
-                worker process. Defaults to 50 MB.
-            bytes_per_row (int, optional): The number if bytes needed to store/process
-                one row of data. Defaults to 1000.
-            min_rows_per_batch (int, optional): The minimum number of rows to aim for in
-                one batch. Defaults to 1000.
-            max_rows_per_batch (int, optional): The maximum number of rows to aim for in
-                a batch. Defaults to 100000.
-            bytes_min_per_process (Optional[int], optional): The minimum number of bytes
-                needed for a geofileops worker process. Defaults to None.
-            bytes_usable (Optional[int], optional): the memory available for processing.
-                Defaults to None, then the free memory is automatically determined.
-            cpu_count (int, optional): the number of CPU's available. Defaults to -1,
-                then the cpu_count is determined automatically.
+            bytes_basefootprint: The base memory usage of a geofileops worker process.
+                Defaults to 50 MB.
+            bytes_per_row: The number if bytes needed to store/process one row of data.
+                Defaults to 1000.
+            min_rows_per_batch: The minimum number of rows to aim for in one batch.
+                Defaults to 1000.
+            max_rows_per_batch: The maximum number of rows to aim for in a batch.
+                Defaults to 100000.
+            bytes_min_per_process: The minimum number of bytes needed for a geofileops
+                worker process. Defaults to None.
+            bytes_usable: The memory available for processing. Defaults to None, then
+                the free memory is automatically determined.
+            cpu_count: The number of CPU's available. Defaults to -1, then the cpu_count
+                is determined automatically.
         """
         self.bytes_basefootprint = bytes_basefootprint
         self.bytes_per_row = bytes_per_row
@@ -125,20 +125,20 @@ def _determine_nb_batches(
     """Determines recommended parallelization params.
 
     Args:
-        nb_rows_total (int): The total number of rows that will be processed
-        nb_parallel (int | None, optional): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize (int, optional): indicative number of rows to process per batch.
-            If -1: (try to) determine optimal size automatically using the heuristics in
+        nb_rows_total: The total number of rows that will be processed.
+        nb_parallel: The number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`. Defaults to None.
+        batchsize: Indicative number of rows to process per batch. If -1: (try to)
+            determine optimal size automatically using the heuristics in
             'parallelization_config'. Defaults to -1.
-        parallelization_config (ParallelizationConfig, optional): Configuration
-            parameters to use to suggest parallelisation parameters. If None, default
-            parameters are used. Defaults to None.
+        parallelization_config: Configuration parameters to use to suggest
+            parallelisation parameters. If None, default parameters are used. Defaults
+            to None.
 
     Returns:
-        Tuple[int, int]: Tuple of (nb_parallel, nb_batches)
+        Tuple of (nb_parallel, nb_batches).
     """
     # If 0 or 1 rows to process, one batch
     if nb_rows_total <= 1:
@@ -439,12 +439,12 @@ def apply_vectorized(  # noqa: D417
     For the other arguments, check out the corresponding function in geoops.py.
 
     Args:
-        operation_name (str, optional): The name of the operation. Will be used in
-            logging,... if specified.
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
+        operation_name: The name of the operation. Will be used in logging,... if
+            specified.
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory.
 
     """
     # Init
@@ -737,41 +737,40 @@ def _apply_geooperation_to_layer(
             input for the lambda function. If false, the row is the input.
 
     Args:
-        input_path (Path): [description]
-        output_path (Path): [description]
-        operation (GeoOperation): the geo operation to apply.
-        operation_params (dict, optional): the parameters for the geo operation.
+        input_path: The input file.
+        output_path: The file to write the result to.
+        operation: The geo operation to apply.
+        operation_params: The parameters for the geo operation. Defaults to None.
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
+            layer. Defaults to None.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        input_layer (str, optional): [description]. Defaults to None.
-        output_layer (str, optional): [description]. Defaults to None.
-        columns (List[str], optional): If not None, only output the columns
-            specified. Defaults to None.
-        explodecollections (bool, optional): True to convert all multi-geometries to
-            singular ones during the geooperation. Defaults to False.
-        force_output_geometrytype (GeometryType, optional): The output geometry type to
-            force. If None, a best-effort guess is made. Defaults to None.
-        gridsize (float, optional): the size of the grid the coordinates of the ouput
-            will be rounded to. Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change
-            the precision. Defaults to 0.0.
-        keep_empty_geoms (bool, optional): True to keep rows with empty/null geometries
-            in the output. Defaults to False.
-        where_post (str, optional): sql filter to apply after all other processing,
-            including e.g. explodecollections. It should be in sqlite syntax and
+        columns: If not None, only output the columns specified. Defaults to None.
+        explodecollections: True to convert all multi-geometries to singular ones during
+            the geooperation. Defaults to False.
+        force_output_geometrytype: The output geometry type to force. If None, a
+            best-effort guess is made. Defaults to None.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
+            Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
+            Defaults to 0.0.
+        keep_empty_geoms: True to keep rows with empty/null geometries in the output.
+            Defaults to False.
+        where_post: SQL filter to apply after all other processing, including e.g.
+            explodecollections. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel (int | None): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`.
-        batchsize (int, optional): indicative number of rows to process per
-            batch. A smaller batch size, possibly in combination with a
-            smaller nb_parallel, will reduce the memory usage.
-            Defaults to -1: (try to) determine optimal size automatically.
-        force (bool, optional): [description]. Defaults to False.
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-        parallelization_config (ParallelizationConfig, optional): Defaults to None.
+        nb_parallel: The number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`.
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
+            possibly in combination with a smaller nb_parallel, will reduce the memory
+            usage. Defaults to -1: (try to) determine optimal size automatically.
+        force: Overwrite existing output file(s). Defaults to False.
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory.
+        parallelization_config: Defaults to None.
 
     Technical remarks:
         - Retaining None geometry values in the output files is hard, because when
@@ -782,7 +781,7 @@ def _apply_geooperation_to_layer(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -875,7 +874,7 @@ def _apply_geooperation_to_layer(
 
                 # Remark: this temp file doesn't need spatial index
                 # Remark: because force_output_geometrytype for GeoDataFrame
-                # operations is (a lot) more limited than gdal-based, the gdal version
+                # operations is (a lot) more limited than GDAL-based, the GDAL version
                 # is used later on when the results are merged to the result file.
                 future = calculate_pool.submit(
                     _apply_geooperation,
@@ -1068,7 +1067,7 @@ def _apply_geooperation(
             raise ValueError(f"operation not supported: {operation}")
 
     # If there is an fid column in the dataset, rename it, because the fid column is a
-    # "special case" in gdal that should not be written.
+    # "special case" in GDAL that should not be written.
     columns_lower_lookup = {column.lower(): column for column in data_gdf.columns}
     if "fid" in columns_lower_lookup:
         fid_column = columns_lower_lookup["fid"]

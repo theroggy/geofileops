@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in geoseries_util.
-"""
+"""Tests for functionalities in geoseries_util."""
 
 import geopandas as gpd
 import numpy as np

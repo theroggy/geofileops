@@ -1,13 +1,13 @@
-"""Module with utilities to format sql statements meant for use with ogr."""
+"""Module with utilities to format SQL statements meant for use with OGR."""
 
 import copy
 from collections.abc import Iterable
 
 
 class ColumnFormatter:
-    """Format strings with the columns for use in sql statements.
+    """Format strings with the columns for use in SQL statements.
 
-    There are some specific hacks that are related to specific behaviours of ogr, mainly
+    There are some specific hacks that are related to specific behaviours of OGR, mainly
     regarding the handling of the special "fid" column.
     """
 
@@ -21,26 +21,24 @@ class ColumnFormatter:
         table_alias: str = "",
         column_alias_prefix: str = "",
     ) -> None:
-        """Format strings with column names for use in sql statements.
+        """Format strings with column names for use in SQL statements.
 
         Args:
-            columns_asked (Optional[List[str]]): the column names to read from the
-                file. If None, all available columns in the layer should be read.
-                In addition to standard columns, it is also possible to specify "fid",
-                a unique index available in all input files.
-                Note that the "fid" will be aliased even if column_alias_prefix is "",
-                eg. to "fid_1".
-            columns_in_layer (Iterable[str]): the column names of the columns available
-                in the layer that is being read from.
-            fid_column (str): fid column name as reported by the gdal GetFIDColumn()
-                function. For file types that don't store the fid this is "".
-            table_alias (str, optional): table alias to be used.
-                Defaults to "": no table alias.
-            column_alias_prefix (str, optional): prefix to use for column aliases.
-                Defaults to "": no prefix.
+            columns_asked: The column names to read from the file. If None, all
+                available columns in the layer should be read. In addition to standard
+                columns, it is also possible to specify "fid", a unique index available
+                in all input files. Note that the "fid" will be aliased even if
+                column_alias_prefix is "", eg. to "fid_1".
+            columns_in_layer: The column names of the columns available in the layer
+                that is being read from.
+            fid_column: FID column name as reported by the GDAL GetFIDColumn() function.
+                For file types that don't store the fid this is "".
+            table_alias: Table alias to be used. Defaults to "": no table alias.
+            column_alias_prefix: Prefix to use for column aliases. Defaults to "": no
+                prefix.
 
         Raises:
-            ValueError: if columns are asked that are not available in the layer.
+            ValueError: If columns are asked that are not available in the layer.
         """
         self._columns_in_layer = columns_in_layer
         self._fid_column = fid_column
@@ -87,16 +85,16 @@ class ColumnFormatter:
         """Fix the fid columns.
 
         Useful if the "fid" special column needs some extra treatment:
-            - if the fid_column name as reported by gdal is "", this means that the file
+            - if the fid_column name as reported by GDAL is "", this means that the file
               format doesn't actually save the fid (eg. shapefile) but uses a row number
-              in the file. When using sql in sql_dialect "SQLITE", "rowid" is the
+              in the file. When using SQL in sql_dialect "SQLITE", "rowid" is the
               equivalent.
-            - if the fid_column name as reported by gdal is "fid", ogr will treat the
+            - if the fid_column name as reported by GDAL is "fid", OGR will treat the
               selected column as "fid" in the destination file as well, even if an alias
-              is specified. To stop ogr from doing this, putting a CAST(... AS INT)
-              around it prevents ogr from recognizing it.
+              is specified. To stop OGR from doing this, putting a `CAST(... AS INT)`
+              around it prevents OGR from recognizing it.
               Remark: the ogr2ogr -unsetFid switch didn't help.
-            - if the fid_column name as reported by gdal is some other string, "fid"
+            - if the fid_column name as reported by GDAL is some other string, "fid"
               just needs to be replaced by the fid_column value.
         """
         columns = list(columns)
@@ -226,11 +224,11 @@ def get_unique_fid_alias(alias: str, aliases: list[str]) -> str:
     already in use, the returned alias will be "Fid_3".
 
     Args:
-        alias (str): base alias to use.
-        aliases (List[str]): list of already used aliases.
+        alias: Base alias to use.
+        aliases: List of already used aliases.
 
     Returns:
-        str: unique alias for the fid column.
+        Unique alias for the fid column.
     """
     aliases_lower = {a.lower() for a in aliases}
     for idx in range(1, 100):

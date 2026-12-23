@@ -794,7 +794,7 @@ def test_copy_layer_append_bounds(
     layer1_info = gfo.get_layerinfo(layer1_path, layer=layer1)
     layer2_info = gfo.get_layerinfo(layer2_path, layer=layer2)
 
-    # Append layer2 to layer1 file. To be sure the direct sql path is used, we
+    # Append layer2 to layer1 file. To be sure the direct SQL path is used, we
     # monkeypatch the copy_table function.
     force_output_geometrytype = None if copy_layer_sqlite_direct else "MultiPolygon"
     copy_table_orig = fileops._sqlite_util.copy_table
@@ -987,8 +987,8 @@ def test_copy_layer_append_shp_laundered_columns(tmp_path, testfile):
     # GDAL doesn't seem to handle appending to a shapefile where column laundering is
     # needed very well: all laundered columns get NULL values instead of the actual
     # values.
-    # gfo.append_to bypasses this by laundering the columns beforehand via an sql
-    # statement so gdal doesn't need to do laundering.
+    # gfo.append_to bypasses this by laundering the columns beforehand via an SQL
+    # statement so GDAL doesn't need to do laundering.
     # Start from a gpkg test file, because that can have long column names that need
     # laundering.
     src_path = test_helper.get_testfile(testfile, dst_dir=tmp_path, suffix=".gpkg")
@@ -1114,7 +1114,7 @@ def test_copy_layer_explodecollections(tmp_path, testfile, expected_count):
     src = test_helper.get_testfile(testfile)
     dst = tmp_path / f"{src.stem}.gpkg"
 
-    # copy_layer, with explodecollections. Default behaviour of gdal was to try to
+    # copy_layer, with explodecollections. Default behaviour of GDAL was to try to
     # preserve the fids, but this didn't work with explodecolledtions, this was
     # overruled in #395
     gfo.copy_layer(src, dst, explodecollections=True)
@@ -1151,8 +1151,8 @@ def test_copy_layer_extra_formats(tmp_path, suffix_input, suffix_output):
     "ignore:.*A geometry of type MULTIPOLYGON is inserted into .*"
 )
 def test_copy_layer_force_output_geometrytype(tmp_path, testfile, force_geometrytype):
-    # The conversion is done by ogr, and the "test" is rather written to
-    # explore the behaviour of this ogr functionality:
+    # The conversion is done by OGR, and the "test" is rather written to
+    # explore the behaviour of this OGR functionality:
     # Single-part polygons are converted to the destination types, but multipolygons
     # are kept as they are.
     # Issue opened for this: https://github.com/OSGeo/gdal/issues/11068
@@ -1839,7 +1839,7 @@ def test_get_layerinfo_vsi():
 
 @pytest.mark.parametrize("suffix", SUFFIXES_FILEOPS)
 def test_get_only_layer_one_layer(suffix):
-    # Test Geopackage with 1 layer
+    # Test GeoPackage with 1 layer
     src = test_helper.get_testfile("polygon-parcel", suffix=suffix)
     layer = gfo.get_only_layer(str(src))
     if suffix == ".gpkg":
@@ -1849,7 +1849,7 @@ def test_get_only_layer_one_layer(suffix):
 
 
 def test_get_only_layer_two_layers():
-    # Test Geopackage with 2 layers
+    # Test GeoPackage with 2 layers
     src = test_helper.get_testfile("polygon-twolayers")
     layers = gfo.listlayers(src)
     assert len(layers) == 2
@@ -1911,7 +1911,7 @@ def test_listlayers_one_layer(suffix, only_spatial_layers, expected):
 
 
 def test_listlayers_two_layers():
-    """Test listlayers on geopackage with 2 layers."""
+    """Test listlayers on GeoPackage with 2 layers."""
     src = test_helper.get_testfile("polygon-twolayers")
     layers = gfo.listlayers(str(src))
     assert "parcels" in layers
@@ -2236,7 +2236,7 @@ def test_read_file_fid_as_index(suffix, engine_setter):  # noqa: ARG001
     if _geofileinfo.get_geofileinfo(src).is_fid_zerobased:
         assert read_gdf.index[0] == 5
     else:
-        # Geopackage fid starts at 1
+        # GeoPackage fid starts at 1
         assert read_gdf.index[0] == 6
 
 
@@ -2468,7 +2468,7 @@ def test_execute_sql_invalid(tmp_path):
     # Prepare testfile
     test_path = test_helper.get_testfile("polygon-parcel", dst_dir=tmp_path)
 
-    # Test using execute_sql with invalid sql statement
+    # Test using execute_sql with invalid SQL statement
     with pytest.raises(RuntimeError, match="execute_sql error"):
         gfo.execute_sql(path=test_path, sql_stmt="SELECT abc FROM cde")
 
@@ -2731,7 +2731,7 @@ def test_to_file_append(tmp_path, suffix, engine_setter):  # noqa: ARG001
 
 @pytest.mark.parametrize("suffix", SUFFIXES_FILEOPS)
 def test_to_file_copy_append(suffix, engine_setter):
-    """Test appending to a file after copying the file first using gdal.VectorTranslate.
+    """Test appending to a file after copying it first using `gdal.VectorTranslate`.
 
     First, a file is created by using `copy_file` to a new file, then the same file is
     appended to by using `to_file` with the `append=True` parameter.
@@ -2773,11 +2773,11 @@ def test_to_file_append_different_columns(tmp_path, engine_setter):
 
 
 def test_to_file_attribute_table_gpkg(tmp_path, engine_setter):  # noqa: ARG001
-    """Test writing a DataFrame without geometry to a geopackage."""
+    """Test writing a DataFrame without geometry to a GeoPackage."""
     # Prepare test data
     test_path = test_helper.get_testfile("polygon-parcel", dst_dir=tmp_path)
 
-    # Test writing a DataFrame to geopackage
+    # Test writing a DataFrame to GeoPackage
     test_gdf = gfo.read_file(test_path)
     test_df = test_gdf.drop(columns="geometry")
     assert isinstance(test_df, pd.DataFrame)
@@ -2828,7 +2828,7 @@ def test_to_file_emptyfile(tmp_path, suffix):
         assert isinstance(empty_gdf, gpd.GeoDataFrame)
 
     # Test
-    # Remark: if no force_output_geometrytype is specified, the ouput geometry type in
+    # Remark: if no force_output_geometrytype is specified, the output geometry type in
     # the depends on the file type, eg. Geometry for gpkg, MultiLinestring for shp.
     output_path = tmp_path / f"output-emptyfile{suffix}"
     gfo.to_file(
@@ -2950,7 +2950,7 @@ def test_to_file_geomempty(tmp_path, suffix, engine_setter):  # noqa: ARG001
         assert len(test_read_geometrytypes) == 1
         assert test_read_geometrytypes[0] is GeometryType.MULTILINESTRING
     else:
-        # When written to Geopackage... the empty geometries are actually saved
+        # When written to GeoPackage... the empty geometries are actually saved
         # as None. When read again they are None for fiona and empty for pyogrio.
         assert test_read_gdf.geometry[0] is None or test_read_gdf.geometry[0].is_empty
         assert isinstance(test_read_gdf.geometry[1], Polygon)
@@ -2991,7 +2991,7 @@ def test_to_file_geomnone(tmp_path, suffix, engine_setter):  # noqa: ARG001
     test_read_geometrytypes = _geoseries_util.get_geometrytypes(test_read_gdf.geometry)
     assert len(test_gdf) == len(test_read_gdf)
     if suffix == ".shp":
-        # For shapefile, it depends on the gdal and/or pyogrio version, so don't check
+        # For shapefile, it depends on the GDAL and/or pyogrio version, so don't check
         # the exact result.
         assert test_read_geometrytypes in (
             [GeometryType.MULTIPOLYGON],
@@ -3207,7 +3207,7 @@ def test_to_file_vsi():
     """Test writing to a file in vsimem."""
     # /vsimem is only shared between libraries using the same libgdal. If pyogrio
     # is installed from a wheel it bundles its own GDAL, so a file written via
-    # pyogrio is not visible to the osgeo.gdal bindings (and vice versa).
+    # pyogrio is not visible to the osgeo.GDAL bindings (and vice versa).
     if pyogrio.__gdal_version_string__ != gdal.__version__:
         pytest.skip(
             "pyogrio and osgeo use different GDAL libraries, so /vsimem is not shared"
@@ -3240,7 +3240,7 @@ def test_remove(tmp_path, suffix):
 
 
 @pytest.mark.parametrize("suffix", SUFFIXES_GEOOPS)
-@pytest.mark.skipif(not GDAL_GTE_311, reason="sozip requires gdal>=3.11")
+@pytest.mark.skipif(not GDAL_GTE_311, reason="sozip requires GDAL>=3.11")
 def test_zip_geofile(tmp_path, suffix):
     input_path = test_helper.get_testfile("polygon-parcel", suffix=suffix)
 

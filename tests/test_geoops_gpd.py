@@ -1,3 +1,5 @@
+"""Tests for functionalities in _geoops_gpd."""
+
 import logging
 
 import pytest

@@ -5,7 +5,7 @@ Development
 
 The source code can be found on the |geofileops git repository|.
 
-If you want to do feature requests or file bug reports, that's the place to 
+If you want to do feature requests or file bug reports, that's the place to
 be as well.
 
 Create development environment
@@ -15,7 +15,7 @@ The first step would be to fork and clone the |geofileOps git repository|, to be
 run/debug the code.
 
 The easiest way to install the dependencies of geofileops and run it is to use the
-conda package manager. If you don't have it installed yet, here is a link to the 
+conda package manager. If you don't have it installed yet, here is a link to the
 `miniforge installer`_.
 
 Start the conda prompt and create a new conda environment with the following
@@ -25,8 +25,8 @@ commands: ::
     conda activate geofileops-dev
 
 
-If you use e.g. anaconda or miniconda instead of a miniforge installation, also run
-following commands to specify that all depencencies should be installed from the
+If you use e.g. anaconda or miniconda instead of a miniforge installation, also run the
+following commands to specify that all dependencies should be installed from the
 conda-forge channel. Mixing packages from multiple channels is bound to give problems
 sooner or later: ::
 

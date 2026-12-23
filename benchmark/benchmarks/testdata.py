@@ -29,18 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 class TestFile(enum.Enum):
-    """Class to create benchmarking test files.
-
-    Args:
-        enum (_type_): _description_
-
-    Raises:
-        ValueError: _description_
-        RuntimeError: _description_
-
-    Returns:
-        _type_: _description_
-    """
+    """Class to create benchmarking test files."""
 
     AGRIPRC_2018 = (
         0,
@@ -71,10 +60,10 @@ class TestFile(enum.Enum):
         """Create a test file.
 
         Args:
-            value (_type_): _description_
-            url (_type_): _description_
-            filename (_type_): _description_
-            descr (_type_): _description_
+            value: The value of the enum member.
+            url: The url to download the test file from.
+            filename: The filename to save the downloaded file as.
+            descr: A description of the test file, if available.
         """
         self._value_ = value
         self.url = url
@@ -85,10 +74,10 @@ class TestFile(enum.Enum):
         """Creates the test file.
 
         Args:
-            output_dir (Path): the directory to write the file to.
+            output_dir: The directory to write the file to.
 
         Returns:
-            tuple[Path, str]: The path to the file + a description of the test file.
+            The path to the file + a description of the test file.
         """
         testfile_path = _download_samplefile(
             url=self.url, dst_name=self.filename, dst_dir=output_dir
@@ -116,19 +105,19 @@ def create_testfile(
     """Creates a test file.
 
     Args:
-        bbox (tuple[float, float, float, float]): the bounding box of the test file.
-        geoms (int): the number of geometries to generate.
-        polys_per_geom (int): the number of polygons to use per geometry. If > 1,
+        bbox: The bounding box of the test file.
+        geoms: The number of geometries to generate.
+        polys_per_geom: The number of polygons to use per geometry. If > 1,
             MultiPolygons will be created.
-        points_per_poly (int): indication of the number of points each polygon should
-            consist of.
-        poly_width (float): the width of the polygons. Defaults to 30000.
-        poly_height (float): the height of the polygons. Defaults to 30000.
-        crs (str): the crs of the test file. Defaults to None.
-        dst_dir (Path): the directory to write the file to.
+        points_per_poly: Indication of the number of points each polygon should consist
+            of.
+        poly_width: The width of the polygons. Defaults to 30000.
+        poly_height: The height of the polygons. Defaults to 30000.
+        crs: The crs of the test file. Defaults to None.
+        dst_dir: The directory to write the file to.
 
     Returns:
-        tuple[Path, str]: The path to the file + a description of the test file.
+        The path to the file + a description of the test file.
     """
     # Format file name
     if polys_per_geom == 1:
@@ -379,14 +368,13 @@ def _download_samplefile(url: str, dst_name: str, dst_dir: Path | None = None) -
     the file type as determined by the suffix of dst_name.
 
     Args:
-        url (str): the url of the file to download.
-        dst_name (str): the name of the destination file.
-        dst_dir (Path): the dir to downloaded the sample file to.
-            If it is None, a dir in the default tmp location will be
-            used. Defaults to None.
+        url: The url of the file to download.
+        dst_name: The name of the destination file.
+        dst_dir: The dir to downloaded the sample file to. If it is None, a dir in the
+            default tmp location will be used. Defaults to None.
 
     Returns:
-        Path: the path to the downloaded sample file.
+        The path to the downloaded sample file.
     """
     # If the destination path is a directory, use the default file name
     dst_path = _prepare_dst_path(dst_name, dst_dir)

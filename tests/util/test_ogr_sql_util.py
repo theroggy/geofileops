@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in sql_util.
-"""
+"""Tests for functionalities in sql_util."""
 
 from collections.abc import Iterable
 
@@ -56,7 +54,7 @@ def test_columns_quoted(columns, exp_quoted):
             ["test2", "test3", "test1"],
             "",
             "",
-            "fid",  # Actual" fid" column, eg. geopackage
+            "fid",  # Actual" fid" column, eg. GeoPackage
             ',CAST("fid" AS INT), "test1", "test2"',
             ',CAST("fid" AS INT), "test1", "test2"',
             ',CAST("fid" AS INT) "fid_1", "test1" "test1", "test2" "test2"',
@@ -69,7 +67,7 @@ def test_columns_quoted(columns, exp_quoted):
             ["test2", "test3", "test1"],
             "table_alias1",
             "",
-            "fid",  # Actual "fid" column, eg. geopackage
+            "fid",  # Actual "fid" column, eg. GeoPackage
             ',CAST("fid" AS INT), "test1"',
             ',CAST(table_alias1."fid" AS INT), table_alias1."test1"',
             ',CAST(table_alias1."fid" AS INT) "fid_1", table_alias1."test1" "test1"',
@@ -82,7 +80,7 @@ def test_columns_quoted(columns, exp_quoted):
             ["test2", "test3", "test1"],
             "table_alias1",
             "l1_",
-            "ogc_fid",  # Actual fid column named "ogc_fid", eg. sqlite
+            "ogc_fid",  # Actual fid column named "ogc_fid", eg. SQLite
             ',"ogc_fid", "test1"',
             ',table_alias1."ogc_fid", table_alias1."test1"',
             ',table_alias1."ogc_fid" "l1_fid", table_alias1."test1" "l1_test1"',

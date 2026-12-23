@@ -17,10 +17,10 @@ def validate_agg_columns(agg_columns: dict) -> None:
     Typically used in dissolve functions.
 
     Args:
-        agg_columns (dict): the agg_columns parameter value dict to check.
+        agg_columns: The agg_columns parameter value dict to check.
 
     Raises:
-        ValueError: if any error is encountered.
+        ValueError: If any error is encountered.
     """
     # Check agg_columns param
     if agg_columns is None:
@@ -112,19 +112,17 @@ def validate_params_single_layer(
     """Validate the input parameters, return the layer names.
 
     Args:
-        input_path (Path): path to the input file
-        output_path (Path): path to the output file
-        input_layer (Optional[Union[str, LayerInfo]]): the layer name or the LayerInfo
-            of the input file
-        output_layer (Optional[str]): the layer name of the output file
-        operation_name (str): the operation name, used to get clearer errors.
+        input_path: Path to the input file.
+        output_path: Path to the output file.
+        input_layer: The layer name or the LayerInfo of the input file.
+        output_layer: The layer name of the output file.
+        operation_name: The operation name, used to get clearer errors.
 
     Raises:
-        ValueError: when an invalid parameter was passed.
+        ValueError: When an invalid parameter was passed.
 
     Returns:
-        a tuple with the layers:
-        input_layer (LayerInfo), output_layer (str)
+        A tuple with the layers: input_layer, output_layer.
     """
     if output_path == input_path:
         raise ValueError(f"{operation_name}: output_path must not equal input_path")
@@ -156,22 +154,19 @@ def validate_params_two_layers(
     """Validate the input parameters, return the layer names.
 
     Args:
-        input1_path (Path): path to the 1st input file
-        input2_path (Path, optional): path to the 2nd input file
-        output_path (Path): path to the output file
-        input1_layer (Optional[Union[str, LayerInfo]]): the layer name or the LayerInfo
-            of the 1st input file
-        input2_layer (Optional[Union[str, LayerInfo]]): the layer name or the LayerInfo
-            of the 2nd input file
-        output_layer (Optional[str]): the layer name of the output file
-        operation_name (str): the operation name, used to get clearer errors.
+        input1_path: Path to the 1st input file.
+        input2_path: Path to the 2nd input file.
+        output_path: Path to the output file.
+        input1_layer: The layer name or the LayerInfo of the 1st input file.
+        input2_layer: The layer name or the LayerInfo of the 2nd input file.
+        output_layer: The layer name of the output file.
+        operation_name: The operation name, used to get clearer errors.
 
     Raises:
-        ValueError: when an invalid parameter was passed.
+        ValueError: When an invalid parameter was passed.
 
     Returns:
-        a tuple with the layers:
-        input1_layer (LayerInfo), input2_layer (LayerInfo), output_layer (str)
+        A tuple with the layers: input1_layer, input2_layer, output_layer.
     """
     if output_path in (input1_path, input2_path):
         raise ValueError(

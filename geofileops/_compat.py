@@ -14,7 +14,7 @@ from geofileops.util import _sqlite_util
 gdal.UseExceptions()
 
 # Determine the versions of the runtime dependencies
-# gdal.__version__ includes a "dev-..." suffix for master/development versions. This
+# `gdal.__version__` includes a "dev-..." suffix for master/development versions. This
 # must be dropped for the version checks here.
 GDAL_BASE_VERSION = version.parse(gdal.__version__.split("-")[0]).base_version
 GDAL_GTE_39 = version.parse(GDAL_BASE_VERSION) >= version.parse("3.9")

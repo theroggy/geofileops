@@ -212,36 +212,37 @@ def save_chart(
     """Render and save a chart.
 
     Args:
-        df (pd.DataFrame): The data to plot. The index should be the x axis values.
-        secondary_y_df (pd.DataFrame, optional): Data to plot on a secondary y axis.
-        title (str): The title of the chart.
-        output_path (Path): _description_
-        yscale (Literal["linear", "log", "symlog", "logit"], optional): y scale to use.
-        y_value_formatter (str, optional): a formatter for the y axes and
-            labels. Examples:
+        df: The data to plot. The index should be the x axis values.
+        secondary_y_df: Data to plot on a secondary y axis.
+        title: The title of the chart.
+        output_path: The path to write the chart to.
+        yscale: Y scale to use.
+        y_value_formatter: A formatter for the y axes and labels. Examples:
+
               - {0:.2%} for a percentage.
               - {0:.2f} for a float with two decimals.
             Defaults to None.
-        print_labels_on_points (bool, optional): _description_. Defaults to False.
-        point_labels_to_right (bool, optional): place point labels to the right.
-            Defaults to False.
-        size (Tuple[float, float], optional): _description_. Defaults to (8, 4).
-        plot_kind (str, optional): _description_. Defaults to "line".
-        gridlines (str, optional): where to draw grid lines:
+        print_labels_on_points: True to print labels on the points. Defaults to False.
+        point_labels_to_right: Place point labels to the right. Defaults to False.
+        size: The size of the chart. Defaults to (8, 4).
+        plot_kind: The kind of plot to render, passed as `kind` to the pandas plot
+            function. Defaults to "line".
+        gridlines: Where to draw grid lines:
 
                 - 'x': draw grid lines on the x axis
                 - 'y': draw grid lines on the x axis
                 - 'both': draw grid lines on both axes
             If None, the default for the style used is used. Defaults to None.
-        linestyle (Optional[str], optional): _description_. Defaults to None.
-        y_value_limit (float, optional): values above this limit are omitted from
-            the plotted series and marked at the top of the chart. Defaults to
-            None.
-        overflow_axes_top (float, optional): top of the axes when overflow values
-            are shown. Defaults to 0.79.
+        linestyle: The linestyle to use. Defaults to None.
+        y_value_limit: Values above this limit are omitted from the plotted series and
+            marked at the top of the chart. Defaults to None.
+        overflow_axes_top: Top of the axes when overflow values are shown. Defaults to
+            0.79.
 
     Raises:
-        Exception: _description_
+        Exception: If `df` or `secondary_y_df` contains non-numeric columns.
+        ValueError: If `secondary_y_df` has a different index than `df`, or if
+            `y_value_limit` is not a positive finite number.
     """
     # Init
     # Check input

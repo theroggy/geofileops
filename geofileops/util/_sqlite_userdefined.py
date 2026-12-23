@@ -30,22 +30,21 @@ def gfo_difference_collection(
     can contain complex geometries as well you can use `gfo_subdivide` on it/them.
 
     Args:
-        geom_wkb (bytes): geometry to substract geom_to_subtract_wkb from in wkb format.
-        geom_to_subtract_wkb (bytes): geometry to substract from geom in wkb format.
-            This can be a GeometryCollection containing many other geometries.
-        keep_geom_type (int, optional): 1 to only retain geometries in the results of
-            the same geometry type/dimension as the input. Eg. if input is a Polygon,
-            remove LineStrings and Points from the difference result before returning.
-            Defaults to 0.
-        subdivide_coords (int, optional): if > 0, the input geometry will be
-            subdivided to parts with about this number of points which can speed up
-            processing for complex geometries. Subdividing can result in extra collinear
-            points being added to the boundaries of the output. If <= 0, no subdividing
-            is applied. Defaults to 2000.
+        geom_wkb: Geometry to substract geom_to_subtract_wkb from in wkb format.
+        geom_to_subtract_wkb: Geometry to substract from geom in wkb format. This can be
+            a GeometryCollection containing many other geometries.
+        keep_geom_type: 1 to only retain geometries in the results of the same geometry
+            type/dimension as the input. Eg. if input is a Polygon, remove LineStrings
+            and Points from the difference result before returning. Defaults to 0.
+        subdivide_coords: If > 0, the input geometry will be subdivided to parts with
+            about this number of points which can speed up processing for complex
+            geometries. Subdividing can result in extra collinear points being added to
+            the boundaries of the output. If <= 0, no subdividing is applied. Defaults
+            to 2000.
 
     Returns:
-        Optional[bytes]: return the difference. If geom was completely removed due to
-            the difference applied, NULL is returned.
+        Return the difference. If geom was completely removed due to the difference
+            applied, NULL is returned.
     """
     try:
         # Check/prepare input
@@ -83,7 +82,7 @@ def gfo_difference_collection(
 
         # If an empty result, return None
         # Remark: tried to return empty geometry an empty GeometryCollection, but
-        # apparentle ST_IsEmpty of spatialite doesn't work (in combination with gpkg
+        # apparentle ST_IsEmpty of SpatiaLite doesn't work (in combination with gpkg
         # and/or wkb?).
         if result is None or result.is_empty:
             return None
@@ -111,13 +110,12 @@ def gfo_reduceprecision(geom_wkb: bytes | None, gridsize: int) -> bytes | None:
     after makevalid applying makevalid.
 
     Args:
-        geom_wkb (bytes): geometry to reduce precision from in wkb format.
-        gridsize (int): the size of the grid the coordinates of the ouput will be
-            rounded to. Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the
-            precision.
+        geom_wkb: Geometry to reduce precision from in wkb format.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
+            Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
 
     Returns:
-        Optional[bytes]: return the geometry with the precision reduced.
+        Return the geometry with the precision reduced.
     """
     try:
         # Check/prepare input
@@ -143,7 +141,7 @@ def gfo_reduceprecision(geom_wkb: bytes | None, gridsize: int) -> bytes | None:
         assert isinstance(result, BaseGeometry)
 
         # If an empty result, return None
-        # Remark: apparently ST_IsEmpty of spatialite doesn't work (in combination with
+        # Remark: apparently ST_IsEmpty of SpatiaLite doesn't work (in combination with
         # gpkg and/or wkb?).
         if result is None or result.is_empty:
             return None
@@ -163,12 +161,12 @@ def gfo_split(
     """Applies a split in the geom using the blade specified.
 
     Args:
-        geom_wkb (bytes): geometry to substract geom_to_subtract_wkb from in wkb format.
-        blade_wkb (bytes): geometry to use as a blade in wkb format.
+        geom_wkb: Geometry to substract geom_to_subtract_wkb from in wkb format.
+        blade_wkb: Geometry to use as a blade in wkb format.
 
     Returns:
-        Optional[bytes]: return the geopetry split by the blade. If geom was completely
-            removed due to the split being applied, NULL is returned.
+        Return the geometry split by the blade. If geom was completely removed due to
+            the split being applied, NULL is returned.
     """
     try:
         # Check/prepare input
@@ -207,7 +205,7 @@ def gfo_split(
 
         # If an empty result, return None
         # Remark: tried to return empty geometry an empty GeometryCollection, but
-        # apparentle ST_IsEmpty of spatialite doesn't work (in combination with gpkg
+        # apparentle ST_IsEmpty of SpatiaLite doesn't work (in combination with gpkg
         # and/or wkb?).
         if result is None or result.is_empty:
             return None
@@ -223,15 +221,15 @@ def gfo_subdivide(geom_wkb: bytes | None, coords: int = 2000) -> bytes | None:
     """Divide the input geometry to smaller parts using rectilinear lines.
 
     Args:
-        geom_wkb (geometry): the geometry to subdivide in wkb format.
-        coords (int): number of coordinates per subdivision to aim for. In the current
+        geom_wkb: The geometry to subdivide in wkb format.
+        coords: Number of coordinates per subdivision to aim for. In the current
             implementation, coords will be the average number of coordinates the
-            subdividions will consist of. If <= 0, no subdividing is applied.
-            Defaults to 2000.
+            subdividions will consist of. If <= 0, no subdividing is applied. Defaults
+            to 2000.
 
     Returns:
-        geometry wkb: if geometry has < coords coordinates, the input geometry is
-            returned. Otherwise the subdivisions as a GeometryCollection.
+        If geometry has < coords coordinates, the input geometry is returned. Otherwise
+            the subdivisions as a GeometryCollection.
     """
     try:
         # Check/prepare input
@@ -262,8 +260,8 @@ def gfo_subdivide(geom_wkb: bytes | None, coords: int = 2000) -> bytes | None:
             return shapely.to_wkb(result[0])
 
         # Explode because
-        #   - they will be exploded anyway by spatialite.ST_Collect
-        #   - spatialite.ST_AsBinary and/or spatialite.ST_GeomFromWkb don't seem to
+        #   - they will be exploded anyway by `spatialite.ST_Collect`
+        #   - `spatialite.ST_AsBinary` and/or `spatialite.ST_GeomFromWkb` don't seem to
         #     handle nested collections well.
         return shapely.to_wkb(
             shapely.GeometryCollection(shapely.get_parts(result).tolist())

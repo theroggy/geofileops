@@ -1,4 +1,4 @@
-"""Tests for operations that are executed using a sql statement on two layers."""
+"""Tests for operations that are executed using a SQL statement on two layers."""
 
 import math
 import os
@@ -233,7 +233,7 @@ def test_difference_empty(tmp_path, subdivide_coords):
 
     In `gfo.difference` all geometries from input2 are ST_Union'ed before performing the
     ST_Difference with input1. Hence, for this rare case, the geometry to difference
-    with becomes empty (or NULL in spatialite). Because ST_difference(..., NULL) returns
+    with becomes empty (or NULL in SpatiaLite). Because ST_difference(..., NULL) returns
     NULL, the resulting geometry becomes NULL as well.
     Because the ST_Union problem typically happens with very small or very close
     vertices, it is more logical to retain the original input1 polygon rather than
@@ -396,7 +396,7 @@ def test_difference_subdivide_multipolygons(tmp_path, suffix):
     Test if difference with subdivide also works if the input2 layer contains
     multipolygons.
 
-    It seems spatialite function ST_AsBinary, ST_GeomFromWKB and/or ST_Collect have
+    It seems SpatiaLite function ST_AsBinary, ST_GeomFromWKB and/or ST_Collect have
     issues processing nested multi-types (e.g. a GeometryCollection containing e.g.
     MultiPolygons).
     """
@@ -1525,8 +1525,8 @@ def test_join_nearest(tmp_path, suffix, epsg):
     "kwargs, error",
     [
         ({"expand": True}, "distance is mandatory"),
-        ({"expand": False}, "distance is mandatory with spatialite >= 5.1"),
-        ({"distance": 1000}, "expand is mandatory with spatialite >= 5.1"),
+        ({"expand": False}, "distance is mandatory with SpatiaLite >= 5.1"),
+        ({"distance": 1000}, "expand is mandatory with SpatiaLite >= 5.1"),
         ({"distance": 1000, "expand": True}, None),
     ],
 )

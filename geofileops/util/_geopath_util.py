@@ -14,7 +14,7 @@ class GeoPath:
         """Initialize the GeoPath object.
 
         Args:
-            path (PathLike): The path to work with.
+            path: The path to work with.
         """
         self._path = Path(path)
 
@@ -23,7 +23,7 @@ class GeoPath:
         """Return True if the path has a geo multi-suffix.
 
         Returns:
-            bool: True if the path has a geo multi-suffix.
+            True if the path has a geo multi-suffix.
         """
         name_lower = self._path.name.lower()
         for multi_suffix in GEO_MULTI_SUFFIXES:
@@ -42,7 +42,7 @@ class GeoPath:
         """Return the name of a path, removing a .zip suffix if present.
 
         Returns:
-            str: The name of the path without a .zip suffix.
+            The name of the path without a .zip suffix.
         """
         if self._path.suffix.lower() == ".zip":
             return self._path.name[: -len(".zip")]
@@ -53,10 +53,10 @@ class GeoPath:
         """Return the stem of a path, supporting multi-suffixes for geo formats.
 
         Args:
-            path (PathLike): The path to get the stem of.
+            path: The path to get the stem of.
 
         Returns:
-            str: the stem of the path.
+            The stem of the path.
         """
         name_lower = self._path.name.lower()
         for suffixes in GEO_MULTI_SUFFIXES:
@@ -71,7 +71,7 @@ class GeoPath:
         """Return the suffixes of a path, supporting multi-suffixes for geo formats.
 
         Returns:
-            str: The suffixes of the path.
+            The suffixes of the path.
         """
         # If there are multiple "."s in the name, check if it is a geo multi-suffix
         name_lower = self._path.name.lower()
@@ -86,7 +86,7 @@ class GeoPath:
         """Return the suffixes of a path, removing a .zip suffix if present.
 
         Returns:
-            str: The suffixes of the path without a .zip suffix.
+            The suffixes of the path without a .zip suffix.
         """
         suffix_tmp = self.suffix_full
         if suffix_tmp.lower().endswith(".zip"):
@@ -101,10 +101,10 @@ class GeoPath:
         the output will be a Path.
 
         Args:
-            stem (str): The new stem to set.
+            stem: The new stem to set.
 
         Returns:
-            Path: The path with the new stem.
+            The path with the new stem.
 
         """
         # Determine if the filename has a geo multi-suffix (case insensitive)
@@ -140,10 +140,10 @@ class GeoPath:
         the output will be a Path.
 
         Args:
-            stem_suffix (str): The suffix to add to the stem.
+            stem_suffix: The suffix to add to the stem.
 
         Returns:
-            Path: The path with the new stem.
+            The path with the new stem.
 
         """
         return self._path.parent / f"{self.stem}{stem_suffix}{self.suffix_full}"

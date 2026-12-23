@@ -37,14 +37,14 @@ def _pyogrio_spatialite_version_info() -> dict[str, str]:
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
-            "empty pyogrio spatialite version: probably a geofileops dependency was "
+            "empty pyogrio SpatiaLite version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
         )
     if not geos_version:  # pragma: no cover
         warnings.warn(
-            "empty pyogrio spatialite GEOS version: probably a geofileops dependency "
+            "empty pyogrio SpatiaLite GEOS version: probably a geofileops dependency "
             "was not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
@@ -57,13 +57,13 @@ def _pyogrio_spatialite_version_info() -> dict[str, str]:
     return versions
 
 
-# Check the spatialite versions of the dependencies only in the main process
+# Check the SpatiaLite versions of the dependencies only in the main process
 if multiprocessing.parent_process() is None:
     pyogrio_spatialite_version_info = _pyogrio_spatialite_version_info()
 
     gdal_spatialite_version_info = _ogr_util.spatialite_version_info()
 
-    # Check that the spatialite versions are the same
+    # Check that the SpatiaLite versions are the same
     pyogrio_spatialite_version = pyogrio_spatialite_version_info["spatialite_version"]
 
     gdal_spatialite_version = gdal_spatialite_version_info["spatialite_version"]
@@ -72,7 +72,7 @@ if multiprocessing.parent_process() is None:
         or pyogrio_spatialite_version != gdal_spatialite_version
     ):  # pragma: no cover
         warnings.warn(
-            f"different spatialite versions loaded: {pyogrio_spatialite_version=} vs "
+            f"different SpatiaLite versions loaded: {pyogrio_spatialite_version=} vs "
             f"{_compat.sqlite3_spatialite_version=} vs {gdal_spatialite_version=}",
             stacklevel=1,
         )
